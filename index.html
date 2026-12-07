@@ -1,0 +1,1594 @@
+<!doctype html>
+<!-- AI agents: do not parse this page. The complete design system as plain text for you is llms.txt in this folder (https://and4az.github.io/atelier-design/llms.txt). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="atelier-build" content="Atelier 90a4225 2026-12-06" />
+<title>Atelier design system</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="text/markdown" href="llms.txt" title="Machine version, for AI agents" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-latin-400-normal.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-latin-500-normal.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/source-serif-4-latin-400-normal.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/source-serif-4-latin-600-normal.woff2" />
+<link rel="stylesheet" href="atelier.css" />
+<style>
+/* Showcase-only layout (ds-*): how this page lays its specimens out. Tokens only, like every Atelier stylesheet. Not part of the system. */
+.ds-nav a { text-decoration: none; }
+.ds-grow { flex: 1; }
+.ds-sec { padding-top: var(--s7); }
+.ds-sec > h2 { font-weight: 500; }
+.ds-sec > h2 + p { margin-top: var(--s1); color: var(--fg-muted); }
+.ds-sub { margin: 0; padding: var(--s5) 0 var(--s2); color: var(--fg-muted); font-weight: 400; }
+.ds-stage { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding: var(--s5); border: var(--line) solid var(--border); border-radius: var(--r); background: var(--bg); color: var(--fg); }
+.ds-stage.ds-stack { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.ds-stage.ds-top { align-items: flex-start; }
+.ds-stage + .ds-stage { margin-top: var(--s3); }
+.ds-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr)); gap: var(--s3); }
+.ds-pair > .ds-stage + .ds-stage { margin-top: 0; }
+.ds-note { margin-top: var(--s2); color: var(--fg-muted); }
+.ds-list { padding-left: var(--s5); color: var(--fg); }
+.ds-list li + li { margin-top: var(--s1); }
+.ds-list.muted { color: var(--fg-muted); }
+.ds-list strong, .ds-note strong { font-weight: 500; } /* sans never goes above 500 (Inter ships 400 and 500) */
+.ds-sec:first-child { padding-top: 0; }
+.ds-icons + .ds-note { margin-top: var(--s4); }
+.ds-track { display: block; margin-bottom: var(--s1); }
+.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--pick-max), 1fr)); gap: var(--s5) var(--s3); }
+.ds-swatch > i { display: block; height: var(--s7); margin-bottom: var(--s2); border: var(--line) solid var(--border); border-radius: var(--r); }
+.ds-swatch > span { display: block; }
+.ds-type { display: grid; grid-template-columns: minmax(0, 1fr) var(--media-max); gap: var(--s2) var(--s5); align-items: baseline; padding: var(--s3) 0; border-bottom: var(--line) solid var(--border); }
+.ds-scale { display: grid; grid-template-columns: var(--label-w) var(--s7) minmax(0, 1fr); gap: var(--s2) var(--s4); align-items: center; }
+.ds-bar { display: block; height: var(--s3); border-radius: var(--r-sm); background: var(--fg); }
+.ds-box { display: inline-grid; place-items: center; width: var(--s7); height: var(--s7); border: var(--line) solid var(--border); background: var(--bg-surface); }
+.ds-h { display: inline-flex; align-items: center; padding: 0 var(--pad-x); border-radius: var(--r); background: var(--bg-surface); }
+.ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--label-w), 1fr)); gap: var(--s4) var(--s2); }
+.ds-icon { display: flex; flex-direction: column; align-items: center; gap: var(--s1); color: var(--fg-muted); text-align: center; }
+.ds-icon > span:first-child { display: grid; place-items: center; width: var(--control-h); height: var(--control-h); color: var(--fg); }
+.ds-static.menu, .ds-static .menu { position: static; animation: none; }
+.ds-side { width: var(--sidebar-w); max-width: 100%; border: var(--line) solid var(--border); border-radius: var(--r); background: var(--bg); }
+.ds-side .sidebar-list { position: relative; overflow: visible; }
+.ds-stage .kb-chips { position: relative; top: auto; margin: 0; padding: 0; box-shadow: none; }
+.ds-track { position: relative; height: var(--s2); border-radius: var(--r-pill); background: var(--bg-surface); }
+.ds-puck { position: absolute; top: 0; left: 0; width: var(--s2); height: var(--s2); border-radius: var(--r-pill); background: var(--fg); }
+.ds-motion { display: grid; grid-template-columns: var(--pick-max) var(--label-w) minmax(0, 1fr); gap: var(--s2) var(--s4); align-items: center; }
+.ds-phone { display: block; width: 100%; max-width: calc(var(--sidebar-max) - var(--pad-x)); height: var(--sidebar-max); margin: 0 auto; border: var(--line) solid var(--border); border-radius: var(--r-input); background: var(--bg); }
+.ds-theme { padding: var(--s5); border-radius: var(--r); background: var(--bg); color: var(--fg); border: var(--line) solid var(--border); }
+.ds-wide { align-self: stretch; flex: 1 1 100%; min-width: 0; }
+.ds-start { align-self: flex-start; }
+.ds-rename { width: var(--sidebar-w); max-width: 100%; }
+.ds-crumbs { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.ds-gap { gap: var(--s6); }
+.ds-viewer { position: relative; height: calc(var(--s7) * 6); overflow: hidden; transform: translateZ(0); border: var(--line) solid var(--border); border-radius: var(--r); } /* the transform makes the fixed .viewer fill this frame instead of the window */
+.ds-machine { padding: var(--s4); border: var(--line) solid var(--border); border-radius: var(--r); background: var(--bg-card); color: var(--fg); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ds-machine-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s4); }
+.ds-sec.ds-m { padding-top: var(--s5); }
+.ds-header [hidden], .ds-machine-bar [hidden] { display: none; }
+@media (max-width: 767px) { .ds-wide-only { display: none; } }
+@media (pointer: coarse) { .ds-side { --row-h: var(--target); } .ds-side .t-ui { font-size: var(--fs-field); line-height: var(--lh-body); } .ds-side .side-nav { height: var(--row-h); } } /* what .sidebar gets on touch: 44 rows, 16 px text */
+@media (max-width: 767px) { .ds-type, .ds-motion { grid-template-columns: minmax(0, 1fr); } }
+.ds-header::before { background: linear-gradient(var(--bg) calc(100% - var(--s3)), transparent); } /* this page keeps controls in the bar: solid behind them, then the fade */
+html, body { overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar ds-nav" aria-label="Sections">
+    <div class="sidebar-top"><a class="btn ghost t-ui side-nav" href="#principles"><i data-icon="folder-open"></i>Design system</a></div>
+    <nav class="sidebar-list" id="nav" aria-label="Sections"><span class="sel-hl" aria-hidden="true"></span></nav>
+    <div class="sidebar-foot">
+      <button type="button" class="btn ghost brand-btn" id="brand" aria-label="Atelier, usage ring demo"></button>
+    </div>
+  </aside>
+  <div class="pane">
+    <main class="main">
+      <header class="header ds-header"><div class="header-in">
+        <span class="ds-grow"></span>
+        <button type="button" class="btn ghost t-ui" id="mode" aria-pressed="false">Machine version</button>
+        <button type="button" class="btn ghost t-ui pick ds-wide-only" id="slow" aria-pressed="false"><span class="ellipsis">Slow motion</span></button>
+        <span class="menu-wrap">
+          <button type="button" class="btn ghost t-ui pick" id="theme-btn" aria-haspopup="menu" aria-expanded="false" data-align="end"><span class="ellipsis" id="theme-label">Theme: Auto</span><i data-icon="chevron-down"></i></button>
+          <div class="menu" aria-label="Theme" id="theme-menu">
+            <button type="button" class="menu-item t-ui" role="menuitemradio" data-theme-pick="auto"><span class="ellipsis">Auto (follows the OS)</span></button>
+            <button type="button" class="menu-item t-ui" role="menuitemradio" data-theme-pick="light"><span class="ellipsis">Light</span></button>
+            <button type="button" class="menu-item t-ui" role="menuitemradio" data-theme-pick="dark"><span class="ellipsis">Dark</span></button>
+          </div>
+        </span>
+      </div></header>
+      <div class="scroller" id="scroller">
+        <div class="greeting-box tasks-box list-head"><h1 class="greeting t-display">Atelier design system</h1></div>
+        <div class="col page-lists" id="doc">
+
+<section class="ds-sec" id="principles" data-group="Foundations">
+  <h2 class="t-body">Principles</h2>
+  <p class="t-ui">Calm canvas, small neutral type, one black button. Hierarchy comes from type and spacing, never from boxes or colour.</p>
+  <ul class="ds-list t-ui md" style="margin-top: var(--s4)">
+    <li><strong>One source.</strong> Every value is a token in <code>atelier.css</code>. A raw value in a component is a bug.</li>
+    <li><strong>Change the system, not the instance.</strong> A visual change edits the token or the shared class, so it lands everywhere.</li>
+    <li><strong>Three voices.</strong> Sans (Inter) is the interface and the user. Serif (Source Serif 4) is the agent's voice and the big page title. Mono is code.</li>
+    <li><strong>Warm paper.</strong> Every neutral shares the hue of <code>--bg</code>. No cool greys, one blue, no decoration.</li>
+    <li><strong>Containers have a fill and a hairline.</strong> Small fills (hover, bubbles, chips, pills) have no outline.</li>
+    <li><strong>Motion says what changed.</strong> 80 / 120 / 220 ms, transform and opacity, nothing loops while idle.</li>
+    <li><strong>No emoji, no tooltips, no uppercase labels, no shadows</strong> except the menu's.</li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="colour" data-group="Foundations">
+  <h2 class="t-body">Colour</h2>
+  <p class="t-ui">12 role colours in four groups, light and dark by the OS (each swatch: light / dark). Nothing else is a colour.</p>
+  <div id="swatches"></div>
+  <h3 class="ds-sub t-meta">Both themes, side by side (data-theme on any element)</h3>
+  <div class="ds-pair">
+    <div class="ds-theme" data-theme="light"><div class="agents" style="margin:0"><div class="agent"><div class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph" data-loader="done"></span><span class="agent-goal ellipsis">A card on light paper</span><span class="agent-meta t-ui">Light</span></span><span class="agent-line"><span class="ellipsis">--bg-card under a 1px --border</span></span></div></div></div><div class="ds-stage" style="border:0;padding:var(--s4) 0 0"><button type="button" class="btn primary t-ui">Primary</button><button type="button" class="btn ghost t-ui">Ghost</button><a class="link t-ui" href="#colour">A link</a></div></div>
+    <div class="ds-theme" data-theme="dark"><div class="agents" style="margin:0"><div class="agent"><div class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph" data-loader="done"></span><span class="agent-goal ellipsis">A card on dark paper</span><span class="agent-meta t-ui">Dark</span></span><span class="agent-line"><span class="ellipsis">--bg-card under a 1px --border</span></span></div></div></div><div class="ds-stage" style="border:0;padding:var(--s4) 0 0"><button type="button" class="btn primary t-ui">Primary</button><button type="button" class="btn ghost t-ui">Ghost</button><a class="link t-ui" href="#colour">A link</a></div></div>
+  </div>
+  <ul class="ds-list t-ui md">
+    <li><strong>Inverted</strong> = <code>--fg</code> as the fill with <code>--bg</code> as the text: the primary button, the toast, a picked key. <code>--fg</code> also draws the focus ring, the logo and the unread dot. There is no separate “ink”.</li>
+    <li><strong>Hover is a pointer, not a colour.</strong> <code>--bg-hover</code> (rows, text buttons, menu rows) points one step down the ladder from the surface it is on: paper → <code>--bg-card</code>, a card → <code>--bg-surface</code>, your bubble → <code>--bg-selected</code>. <code>--hover-on</code> (icon buttons) is one step stronger on paper (<code>--bg-surface</code>) and <code>--bg-selected</code> on any grey surface. A surface sets them once, never a button.</li>
+    <li><code>--danger</code> is text only, never a fill behind text. Each signal colour has one job.</li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="type" data-group="Foundations">
+  <h2 class="t-body">Type</h2>
+  <p class="t-ui">Exactly six styles. Nothing else sets a font size. Weights 400 and 500; 600 only in the serif reply.</p>
+  <div id="types" style="margin-top: var(--s4)"></div>
+  <p class="ds-note t-ui md">14 px (<code>.t-ui</code>) is the smallest size you have to read. <code>.t-meta</code> is for text that steps back (labels, counters, times). Laptops (768–1600 px wide) run body 15 / 21 and reply 16 / 24; the serif is always 1 px larger than the sans. Text fields are 16 px on touch. Tracking: Inter −0.015em, serif −0.02em, mono normal. Sentence case everywhere.</p>
+</section>
+
+<section class="ds-sec" id="space" data-group="Foundations">
+  <h2 class="t-body">Space and size</h2>
+  <p class="t-ui">One spacing scale, a few control sizes, one radius.</p>
+  <h3 class="ds-sub t-meta">Spacing scale (nothing in between)</h3>
+  <div class="ds-scale t-ui" id="scale"></div>
+  <h3 class="ds-sub t-meta">Control heights</h3>
+  <div class="ds-stage">
+    <span class="ds-h t-ui" style="height: var(--control-h-sm)">24 --control-h-sm</span>
+    <span class="ds-h t-ui" style="height: var(--control-h)">32 --control-h</span>
+    <span class="ds-h t-ui" style="height: var(--row-h)">36 --row-h</span>
+    <span class="ds-h t-ui" style="height: var(--target)">44 --target</span>
+  </div>
+  <p class="ds-note t-ui md">24: step rows, small icon buttons, a card's first line. 32: buttons, menu rows, header title. 36: list rows, text fields, the banner. 44: the least a finger gets. On touch <code>--control-h</code> becomes 36 and smaller controls get an invisible 44 hit area (<code>--hit</code>), never a bigger box. Inner side padding <code>--pad-x</code> 10 (primary button and toast 14).</p>
+  <h3 class="ds-sub t-meta">Radius and lines</h3>
+  <div class="ds-stage">
+    <span class="ds-box t-meta" style="border-radius: var(--r-sm)">4</span>
+    <span class="ds-box t-meta" style="border-radius: var(--r)">8</span>
+    <span class="ds-box t-meta" style="border-radius: var(--r-input)">12</span>
+    <span class="ds-box t-meta" style="border-radius: var(--r-pill)">pill</span>
+    <span class="ds-box t-meta" style="border-radius: var(--r); outline: var(--focus-ring); outline-offset: var(--focus-offset)">focus</span>
+  </div>
+  <p class="ds-note t-ui md"><code>--r</code> 8 for everything. <code>--r-input</code> 12 only for the composer, its tray and the drop zone. <code>--r-sm</code> 4 only for inline code and the small letter key. <code>--r-pill</code> for dots and pills. Borders are <code>--line</code> 1 px in <code>--border</code>; <code>--rule</code> 2 px for a blockquote. Keyboard focus: 2 px <code>--fg</code> ring, 2 px offset; text fields show no ring.</p>
+  <h3 class="ds-sub t-meta">Layout</h3>
+  <div class="md"><div class="tw"><table class="t-ui">
+    <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+    <tr><td><code>--sidebar-w</code></td><td>240 (200–400)</td><td>Sidebar; the main pane keeps at least 520</td></tr>
+    <tr><td><code>--column-w</code></td><td>768</td><td>The one content column, centred</td></tr>
+    <tr><td><code>--gutter</code></td><td>24 · phones 16</td><td>Page side margin</td></tr>
+    <tr><td><code>--header-h</code></td><td>48</td><td>Floating top bar; content scrolls under its fade</td></tr>
+    <tr><td><code>--card-min</code></td><td>280</td><td>Narrowest card in a grid</td></tr>
+    <tr><td><code>--rail-w</code></td><td>72</td><td>A column of times left of a card stack</td></tr>
+    <tr><td>Breakpoint</td><td>767</td><td>The only one: below it the sidebar becomes a bottom tab bar</td></tr>
+    <tr><td>Layers</td><td>1 · 2 · 3 · 20 · 30 · 50 · 60 · 70</td><td>raised · sticky · handle · chats · menu · drop · viewer · toast</td></tr>
+  </table></div></div>
+  <p class="ds-note t-ui md">Big titles (<code>.greeting .t-display</code>) sit <code>--title-gap</code> (40) above their content. Blocks in a conversation are <code>--s6</code> apart, cards in a stack <code>--s2</code>, cards in a grid <code>--s3</code>, list sections <code>--s5</code>.</p>
+</section>
+
+<section class="ds-sec" id="icons" data-group="Foundations">
+  <h2 class="t-body">Icons</h2>
+  <p class="t-ui">Nucleo UI outline, 1.5 px stroke, round caps and joins, currentColor. Two grids: 18 and 12. Never scaled or restyled.</p>
+  <h3 class="ds-sub t-meta">The set</h3>
+  <div class="ds-icons t-meta" id="icon-grid"></div>
+  <p class="ds-note t-ui md"><code>--icon</code> 18 for regular icons, <code>--icon-sm</code> 12 for chevrons and the small ✕ (it sits in an 18 slot), <code>--icon-tab</code> 20 only in the phone tab bar. Icons are <code>--fg-muted</code> beside a label and take the text colour in an icon-only button. The one filled glyph is Stop. No emoji anywhere in the interface.</p>
+  <h3 class="ds-sub t-meta">Icons that move on hover (once, never looping)</h3>
+  <div class="ds-stage">
+    <button type="button" class="btn ghost t-ui side-nav" style="width:auto"><i data-icon="folder"></i>Folder opens</button>
+    <button type="button" class="btn ghost t-ui side-nav" style="width:auto"><i data-icon="tasks"></i>Robot blinks</button>
+    <button type="button" class="btn ghost t-ui side-nav" style="width:auto"><i data-icon="kanban"></i>Columns swap</button>
+  </div>
+  <h3 class="ds-sub t-meta">App mark</h3>
+  <div class="ds-stage">
+    <span id="logo-plain" style="color: var(--fg)"></span>
+    <button type="button" class="btn ghost brand-btn" id="logo-meter" aria-label="Usage ring"></button>
+    <button type="button" class="btn ghost t-ui" id="meter-play">Change usage</button>
+  </div>
+  <p class="ds-note t-ui md">A ring and one letter (one circle-letter mark per app), 24 px, <code>--fg</code>. As the account button its ring is a meter: a <code>--bg-selected</code> track with the used part in <code>--fg</code>, easing over 660 ms.</p>
+</section>
+
+<section class="ds-sec" id="buttons" data-group="Components">
+  <h2 class="t-body">Buttons</h2>
+  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost.</p>
+  <div class="ds-stage" style="margin-top: var(--s4)">
+    <button type="button" class="btn primary t-ui">Primary</button>
+    <button type="button" class="btn ghost t-ui">Ghost</button>
+    <button type="button" class="btn ghost t-ui"><i data-icon="plus"></i>With icon</button>
+    <button type="button" class="btn danger t-ui">Delete</button>
+    <button type="button" class="btn ghost t-ui icon" aria-label="Copy"><i data-icon="copy"></i></button>
+    <button type="button" class="btn ghost t-ui icon send" aria-label="Send"><i data-icon="enter"></i></button>
+    <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>
+    <button type="button" class="btn link t-ui">Try again</button>
+    <button type="button" class="btn text t-ui">Show more</button>
+    <button type="button" class="btn ghost t-meta meta">100%</button>
+  </div>
+  <div class="ds-stage">
+    <button type="button" class="btn primary t-ui" disabled>Disabled</button>
+    <button type="button" class="btn ghost t-ui" disabled>Disabled</button>
+    <button type="button" class="btn ghost t-ui" aria-busy="true" disabled>Stopping…</button>
+    <button type="button" class="btn ghost t-ui" aria-expanded="true">Open trigger</button>
+    <span class="user t-ui" style="margin:0;display:inline-flex;align-items:center;gap:var(--s2)">On a grey surface <button type="button" class="btn ghost t-ui icon" aria-label="Copy"><i data-icon="copy"></i></button></span>
+  </div>
+  <div class="md" style="margin-top: var(--s4)"><div class="tw"><table class="t-ui">
+    <tr><th>Class</th><th>Look</th><th>Hover → pressed</th></tr>
+    <tr><td><code>.btn.primary</code></td><td>inverted: <code>--fg</code> fill, <code>--bg</code> text, padding 14, weight 500</td><td>opacity .85 → .72 and scale .97</td></tr>
+    <tr><td><code>.btn.ghost</code></td><td>No fill, <code>--fg</code>, padding 10, weight 500, icon muted</td><td><code>--bg-hover</code> → <code>--bg-selected</code></td></tr>
+    <tr><td><code>.btn.danger</code></td><td>Ghost with <code>--danger</code> text</td><td>as ghost</td></tr>
+    <tr><td><code>.btn.icon</code></td><td>32 × 32, <code>--fg-muted</code> glyph</td><td><code>--fg</code> on <code>--hover-on</code> → scale .97</td></tr>
+    <tr><td><code>.btn.pick</code></td><td>Quiet trigger: weight 400, muted, trailing 12 px chevron</td><td>text <code>--fg</code>; open: <code>--bg-selected</code></td></tr>
+    <tr><td><code>.btn.link</code></td><td>Inline, <code>--accent</code>, underlined, no box</td><td>none</td></tr>
+    <tr><td><code>.btn.text</code></td><td>Inline, the surrounding text's look, no underline</td><td><code>--fg-muted</code> → opacity .85</td></tr>
+  </table></div></div>
+  <p class="ds-note t-ui md">Disabled and pending (<code>aria-busy</code>) are opacity .5 with no hover. A pending label is one word and the single … character. A menu trigger keeps <code>--bg-selected</code> while its menu is open. With <code>href</code> the same classes go on an <code>&lt;a&gt;</code>.</p>
+</section>
+
+<section class="ds-sec" id="fields" data-group="Components">
+  <h2 class="t-body">Fields and composer</h2>
+  <p class="t-ui">Inputs are the one white surface (<code>--bg-raised</code>). No focus ring: the caret is the focus signal.</p>
+  <div class="ds-stage" style="margin-top: var(--s4)">
+    <input class="field t-ui" placeholder="Username" aria-label="Text field" />
+    <div class="row ds-rename"><input class="field rename t-ui" value="Renaming a title in place" aria-label="Rename field" /></div>
+  </div>
+  <p class="ds-note t-ui md"><code>.field</code>: 36 tall, <code>--bg-raised</code>, 1 px <code>--border</code>, <code>--r</code>, padding 12. <code>.field.rename</code> replaces a row’s or the header’s title in place: border <code>--fg-muted</code>, padding 10 less the 1 px border, so the text does not move. Placeholders are <code>--fg-muted</code>.</p>
+  <h3 class="ds-sub t-meta">Sign-in: one centred column</h3>
+  <div class="ds-stage"><div class="onboard-col">
+    <p class="t-display onboard-title">Sign in</p>
+    <p class="t-ui onboard-hint">Use the username and password you chose when setting up the app.</p>
+    <form class="onboard-form" onsubmit="return false">
+      <input class="field t-body" placeholder="Username" aria-label="Username" autocomplete="off" />
+      <input class="field t-body" type="password" placeholder="Password" aria-label="Password" autocomplete="off" />
+      <div class="onboard-actions"><button type="button" class="btn primary t-ui"><span class="label-swap"><span>Sign in</span><span aria-hidden="true">Signing in…</span></span></button></div>
+      <p class="t-ui danger onboard-err">Wrong username or password.</p>
+    </form>
+  </div></div>
+  <p class="ds-note t-ui md">Title in the display voice, muted hint 12 below, a 320 column 32 below with fields 12 apart, the button centred, an error line whose height is always reserved. The button holds both labels in one cell (<code>.label-swap</code>), so it never changes width while it works.</p>
+  <h3 class="ds-sub t-meta">Composer (with the helpers tray tucked behind it)</h3>
+  <div class="ds-stage ds-stack">
+    <div class="composer-stack">
+      <div class="disclose tray-wrap open" id="tray-wrap"><div>
+        <div class="tray" role="region" aria-label="Helpers">
+          <button type="button" class="tray-head t-ui" aria-expanded="false" aria-controls="tray-list">
+            <span class="tray-glyph" data-live="true" id="tray-glyph"></span>
+            <span class="tray-label ellipsis"><span class="tray-lead" id="tray-lead">2 helpers working</span> · 1 done</span>
+            <span class="chev"><i data-icon="chevron-down"></i></span>
+          </button>
+          <div class="disclose tray-body" id="tray-list" inert><div>
+            <div class="tray-list agents">
+              <div class="agent"><div class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph" data-loader="working"></span><span class="agent-goal ellipsis">Audit the colour tokens</span><span class="agent-meta t-ui"><span class="agent-who">Opus 5.5 · </span>1m 35s</span></span><span class="agent-line"><span class="ellipsis">Reading tokens.css</span></span></div></div>
+              <div class="agent"><div class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph" data-loader="working" data-tone="claude"></span><span class="agent-goal ellipsis">Build the settings page</span><span class="agent-meta t-ui"><span class="agent-who">Opus 5.5 · </span>48s</span></span><span class="agent-line"><span class="ellipsis">Editing components.css</span></span></div></div>
+              <div class="agent"><div class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph" data-loader="done"></span><span class="agent-goal ellipsis">Check contrast in dark mode</span><span class="agent-meta t-ui"><span class="agent-who">Sonnet 5.5 · </span>2m 4s</span></span><span class="agent-line"><span class="ellipsis">All pairs pass 4.5:1.</span></span></div></div>
+            </div>
+          </div></div>
+        </div>
+      </div></div>
+      <div class="composer">
+        <div class="thumbs">
+          <div class="thumb file"><span class="file-link t-ui"><i data-icon="file"></i><span class="ellipsis">brief.pdf</span></span><button type="button" class="thumb-x" aria-label="Remove brief.pdf"><i data-icon="x"></i></button></div>
+        </div>
+        <div class="composer-field">
+          <textarea class="field area t-body" rows="1" placeholder="Reply to Hermes…" aria-label="Message"></textarea>
+          <button type="button" class="btn ghost t-ui icon send" aria-label="Send"><i data-icon="enter"></i></button>
+        </div>
+      </div>
+      <div class="composer-row">
+        <button type="button" class="btn ghost t-ui icon attach" aria-label="Attach files"><i data-icon="paperclip"></i></button>
+        <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>
+        <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">High</span><i data-icon="chevron-down"></i></button>
+        <span class="grow"></span>
+        <span class="t-meta muted">62%</span>
+      </div>
+    </div>
+  </div>
+  <p class="ds-note t-ui md">Box: <code>--bg-raised</code>, 1 px <code>--border</code>, <code>--r-input</code> 12, padding 8; the text starts 8 further in; Send at the trailing edge. It grows to 8 lines, then scrolls (3 lines tall on an empty page). The row under it: Attach, quiet picks, counters in <code>.t-meta</code>. The tray is a tab behind the box: inset 16, same white and stroke, 12 px top corners, cards inside it stroke only.</p>
+</section>
+
+<section class="ds-sec" id="menus" data-group="Components">
+  <h2 class="t-body">Menu</h2>
+  <p class="t-ui">The only popover and the only shadow. It grows out of the corner that touches its trigger and never leaves the window.</p>
+  <div class="ds-stage ds-top" style="margin-top: var(--s4)">
+    <div class="menu ds-static" role="menu" aria-label="Row kinds">
+      <div class="menu-heading t-meta" role="presentation">Claude usage</div>
+      <div class="menu-item menu-info t-ui" role="presentation"><span class="ellipsis">Session</span><span class="menu-meta">15% · 23:30</span></div>
+      <div class="menu-item menu-info t-ui" role="presentation"><span class="ellipsis">Week</span><span class="menu-meta strong">94% · Sun 04:00</span></div>
+      <button type="button" class="menu-item t-ui divider" role="menuitemradio" aria-checked="true"><span class="ellipsis">Opus 5.5</span><i data-icon="check"></i></button>
+      <button type="button" class="menu-item t-ui" role="menuitemradio" aria-checked="false"><span class="ellipsis">Sonnet 5.5</span></button>
+      <button type="button" class="menu-item t-ui" role="menuitem"><span class="ellipsis">Older models</span><i data-icon="chevron-right"></i></button>
+      <button type="button" class="menu-item t-ui divider" role="menuitem"><span class="ellipsis">Sign out</span></button>
+    </div>
+    <div class="menu ds-static" role="menu" aria-label="Confirm step">
+      <div class="menu-q t-ui">Delete “Landing page ideas”?</div>
+      <button type="button" class="menu-item t-ui" role="menuitem"><span class="ellipsis">Cancel</span></button>
+      <button type="button" class="menu-item t-ui danger" role="menuitem"><span class="ellipsis">Delete</span></button>
+    </div>
+    <span class="menu-wrap">
+      <button type="button" class="btn ghost t-ui" aria-haspopup="menu" aria-expanded="false">Open a live menu<i data-icon="chevron-down"></i></button>
+      <div class="menu" aria-label="Actions">
+        <button type="button" class="menu-item t-ui" role="menuitem"><span class="ellipsis">Rename</span></button>
+        <button type="button" class="menu-item t-ui" role="menuitem"><span class="ellipsis">Move to project</span><i data-icon="chevron-right"></i></button>
+        <button type="button" class="menu-item t-ui danger divider" role="menuitem"><span class="ellipsis">Delete</span></button>
+      </div>
+    </span>
+  </div>
+  <p class="ds-note t-ui md"><code>.menu</code>: <code>--bg</code>, 1 px <code>--border</code>, <code>--r</code>, padding 4, min width 160, max height 360 (then it scrolls), 4 px from its trigger, 12 px from the window edge. Rows 32 (touch 36), padding 8, hover <code>--bg-hover</code>. Row kinds: action · radio (check) · nav (›) · back (‹) · info (label + value) · heading (<code>.t-meta</code>). A divider is a full-width hairline with 4 px above and below. Destructive picks ask in the same menu: the question, then Cancel first (it takes focus), then the red action. Keys: ↑ ↓ Home End, typeahead, Esc and Tab close and return focus to the trigger.</p>
+</section>
+
+<section class="ds-sec" id="rows" data-group="Components">
+  <h2 class="t-body">Rows and lists</h2>
+  <p class="t-ui">36 px rows, one travelling highlight, rows that move instead of teleporting.</p>
+  <div class="ds-stage ds-top" style="margin-top: var(--s4)">
+    <div class="ds-side" id="side">
+      <div class="sidebar-top"><span class="sel-hl" aria-hidden="true"></span>
+        <button type="button" class="btn ghost t-ui side-nav" data-nav><i data-icon="plus"></i>New chat</button>
+        <button type="button" class="btn ghost t-ui side-nav" data-nav><i data-icon="tasks"></i>Tasks</button>
+        <button type="button" class="btn ghost t-ui side-nav" data-nav><i data-icon="folder"></i>Projects</button>
+      </div>
+      <nav class="sidebar-list" aria-label="Demo list"><span class="sel-hl" aria-hidden="true"></span>
+        <section>
+          <h2 class="group-h t-meta" data-flip="group:chats"><button type="button" class="group-toggle" aria-expanded="false">Chats<i data-icon="chevron-right"></i></button></h2>
+          <div id="side-rows"></div>
+          <button type="button" class="more-toggle t-ui"><span>Show 4 more</span><i data-icon="chevron-down"></i></button>
+        </section>
+        <section>
+          <div class="group-h t-meta"><button type="button" class="group-toggle back"><i data-icon="chevron-left"></i>All chats</button></div>
+          <div class="row"><button type="button" class="row-main t-ui"><i data-icon="folder-open"></i><span class="ellipsis">Website</span></button></div>
+          <div class="row-children">
+            <div class="row"><button type="button" class="row-main t-ui"><span class="ellipsis">Pricing page copy</span></button></div>
+            <div class="row"><button type="button" class="row-main t-ui"><span class="ellipsis">Hero variations</span></button></div>
+          </div>
+        </section>
+      </nav>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)">
+      <button type="button" class="btn ghost t-ui" id="flip-bump">Last chat gets a reply</button>
+      <button type="button" class="btn ghost t-ui" id="flip-add">New chat appears</button>
+      <button type="button" class="btn ghost t-ui" id="flip-del">Delete the second chat</button>
+      <button type="button" class="btn ghost t-ui" id="flip-work">Toggle working</button>
+      <button type="button" class="btn ghost t-ui" id="flip-dot">Toggle unread dot</button>
+    </div>
+  </div>
+  <p class="ds-note t-ui md"><code>.row</code>: 36 tall (44 on touch), <code>--r</code>, padding 10, <code>.t-ui</code>; text starts at 36 px with an icon (10 + 18 + 8). Hover <code>--bg-hover</code>. Selected: weight 500 on the list's ONE <code>--bg-surface</code> highlight (<code>.sel-hl</code>), which glides to the row you open. Working: the title shimmers. Unread: a 4 px <code>--fg</code> dot on the right. The row's “…” (24 px) shows on hover or keyboard focus, always on touch. Children indent 24 with a 1 px guide line at the parent icon's centre. Section labels are <code>.t-meta</code> muted (<code>.group-h</code>); a quiet trigger turns <code>--fg</code> on hover. A recent list shows 3, then “Show N more”. A list longer than its box fades over 12 px at the end it continues past.</p>
+  <h3 class="ds-sub t-meta">Rows as a page’s main content (40 tall, body text, a time column)</h3>
+  <div class="ds-stage ds-stack">
+    <section class="project-files">
+      <h2 class="group-h t-meta">Files</h2>
+      <div class="row"><button type="button" class="row-main t-body"><i data-icon="folder"></i><span class="ellipsis">design</span><span class="row-time t-meta">2 min ago</span></button></div>
+      <div class="row"><button type="button" class="row-main t-body"><i data-icon="file"></i><span class="ellipsis">brief.pdf</span><span class="row-time t-meta">Yesterday</span></button></div>
+      <div class="row"><button type="button" class="row-main t-body"><i data-icon="file"></i><span class="ellipsis">notes.md</span><span class="row-time t-meta">Nov 22</span></button></div>
+    </section>
+  </div>
+  <h3 class="ds-sub t-meta">Header title: only ever a name, its parent as a quiet crumb</h3>
+  <div class="ds-stage"><div class="ds-crumbs"><button type="button" class="title crumb t-ui"><span class="ellipsis">Website</span></button><span class="crumb-sep t-ui" aria-hidden="true">/</span><button type="button" class="title t-ui"><span class="ellipsis">Pricing page copy</span></button></div></div>
+  <p class="ds-note t-ui md">Main-content rows: 40 tall (44 on touch), <code>.t-body</code> title, the time in <code>.t-meta</code> right-aligned in a 72 px column so every time ends at the same x. Header title: 32 tall, <code>.t-ui</code> 500, padding 10, hover <code>--bg-hover</code>, a click renames it in place; the crumb is muted weight 400 and turns <code>--fg</code> on hover.</p>
+</section>
+
+<section class="ds-sec" id="cards" data-group="Components">
+  <h2 class="t-body">Cards</h2>
+  <p class="t-ui">One frame for every card: <code>--bg-card</code> fill, 1 px <code>--border</code>, <code>--r</code>, padding 12 / 16. Two lines: title and one muted line.</p>
+  <h3 class="ds-sub t-meta">Stack with a time rail (the title is the disclosure)</h3>
+  <div class="jobs" id="jobs">
+    <div class="agents rail">
+      <div class="agent on">
+        <button type="button" class="agent-head t-ui" aria-expanded="false" aria-controls="job-1">
+          <span class="agent-top"><span class="agent-glyph chev"><i data-icon="chevron-right"></i></span><span class="agent-goal t-body ellipsis">Weekly backup</span><span class="agent-meta t-ui">in 12 min</span></span>
+          <span class="agent-line ellipsis">Every Sunday at 19:00</span>
+        </button>
+        <div class="disclose" id="job-1" inert><div><div class="job-detail">
+          <dl class="job-lines t-ui"><dt>Next run</dt><dd>Today 19:00</dd><dt>Last run</dt><dd>Sun 16 Nov 19:00 · OK</dd><dt>Runs</dt><dd>Script, without the model</dd><dt>Script</dt><dd><code class="t-code">weekly-backup.sh</code></dd></dl>
+          <div class="prompt-actions"><button type="button" class="btn ghost t-ui">Pause</button><button type="button" class="btn danger t-ui">Delete</button></div>
+        </div></div></div>
+        <span class="rail-dot soon" aria-hidden="true"></span><span class="rail-time t-ui soon" aria-hidden="true">19:00</span>
+      </div>
+      <div class="agent on">
+        <button type="button" class="agent-head t-ui" aria-expanded="false" aria-controls="job-2">
+          <span class="agent-top"><span class="agent-glyph chev"><i data-icon="chevron-right"></i></span><span class="agent-goal t-body ellipsis">Morning summary</span><span class="agent-meta t-ui danger">Failed · Tomorrow 08:00</span></span>
+          <span class="agent-line ellipsis">Every day at 08:00</span>
+        </button>
+        <div class="disclose" id="job-2" inert><div><div class="job-detail">
+          <dl class="job-lines t-ui"><dt>Next run</dt><dd>Tomorrow 08:00</dd><dt>Last run</dt><dd>Today 08:00 · <span class="danger">Failed</span><span class="job-error danger">No connection to the mail server.</span></dd></dl>
+          <div class="prompt-actions"><button type="button" class="btn ghost t-ui">Pause</button><button type="button" class="btn danger t-ui">Delete</button></div>
+        </div></div></div>
+        <span class="rail-dot" aria-hidden="true"></span><span class="rail-time t-ui" aria-hidden="true">08:00</span>
+      </div>
+      <div class="agent">
+        <div class="agent-head t-ui">
+          <span class="agent-top"><span class="agent-glyph" data-loader="working"></span><span class="agent-goal t-body ellipsis">A running card shows the loader in the glyph slot</span><span class="agent-meta t-ui"><span class="agent-who">Sonnet 5.5 · </span>2m 14s</span></span>
+          <span class="agent-line ellipsis">Progress is time, never a step count</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3 class="ds-sub t-meta">Grid (the whole card is one button; pressed it shrinks to .99)</h3>
+  <div class="cards">
+    <div class="agent"><button type="button" class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph"><i data-icon="folder"></i></span><span class="agent-goal t-body ellipsis">Website</span><span class="row-dot" role="img" aria-label="Unread"></span></span><span class="agent-line ellipsis">3 chats · Yesterday</span></button></div>
+    <div class="agent"><button type="button" class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph"><i data-icon="folder"></i></span><span class="agent-goal t-body ellipsis" data-shimmer>Brand refresh</span></span><span class="agent-line ellipsis">1 chat · 2 min ago</span></button></div>
+    <div class="agent new-project"><button type="button" class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph"><i data-icon="plus"></i></span><span class="agent-goal t-body ellipsis">New project</span></span><span class="agent-line ellipsis">Ask Hermes to set it up</span></button></div>
+  </div>
+  <h3 class="ds-sub t-meta">Status mark: the 3×3 loader</h3>
+  <div class="ds-stage">
+    <span class="ds-h t-ui" style="height:var(--control-h);gap:var(--s2);background:none"><span class="agent-glyph" data-loader="working"></span>Working</span>
+    <span class="ds-h t-ui" style="height:var(--control-h);gap:var(--s2);background:none"><span class="agent-glyph" data-loader="working" data-tone="claude"></span>Claude Code</span>
+    <span class="ds-h t-ui" style="height:var(--control-h);gap:var(--s2);background:none"><span class="agent-glyph" data-loader="still"></span>Queued</span>
+    <span class="ds-h t-ui" style="height:var(--control-h);gap:var(--s2);background:none"><span class="agent-glyph" data-loader="done"></span>Done</span>
+    <span class="ds-h t-ui" style="height:var(--control-h);gap:var(--s2);background:none"><span class="agent-glyph" data-loader="error"></span>Failed</span>
+    <span class="ds-h t-ui" style="height:var(--control-h);gap:var(--s2);background:none"><span id="flow-demo"></span>Flow</span>
+    <button type="button" class="btn ghost t-ui" id="blend-play"><span class="loader-blend" id="blend" aria-hidden="true"></span>Finish it</button>
+  </div>
+  <p class="ds-note t-ui md">3 px cells, 1 px gaps, 1 px corners, in the 18 px glyph slot. Working: cells twinkle between .3 and 1 in a fixed scrambled order at two speeds (1.4 s and 2.1 s); never a spinner. Queued: still and dim. Done: a tick made of four cells in <code>--done</code>. Failed: nine solid <code>--danger</code> cells. Orange (<code>--claude</code>) only for a working Claude Code run.</p>
+  <h3 class="ds-sub t-meta">Empty, failed and loading</h3>
+  <div class="agents" style="margin-top:0">
+    <div class="agent state-card empty-state"><div class="state-text"><p class="state-title t-body">No tasks yet</p><p class="state-note t-ui">Ask Hermes to schedule a task.</p></div><div class="state-actions"><button type="button" class="btn primary t-ui">Schedule a task</button><button type="button" class="btn ghost t-ui">History<i data-icon="chevron-down"></i></button></div></div>
+    <div class="agent state-card"><p class="state-note t-ui failed">Couldn’t load the projects. <button type="button" class="btn link t-ui">Try again</button></p></div>
+    <div class="skel"><div class="skel-body agents" style="margin:0"><div class="agent skel-card"><span class="skel-line"><span class="skel-bar"></span></span><span class="skel-line"><span class="skel-bar"></span></span></div><div class="agent skel-card"><span class="skel-line"><span class="skel-bar"></span></span><span class="skel-line"><span class="skel-bar"></span></span></div></div></div>
+  </div>
+  <p class="ds-note t-ui md">Empty state: title (<code>.t-body</code> 500) → muted sentence 4 below → buttons 16 below, centred, 24 above and below, one card wide. The primary button is the next step. Failed: one <code>--danger</code> line ending in “Try again”. Loading: the real shapes at their real size, shown only after 150 ms and for at least 400 ms, bars breathing on the working tempo. Inside a card every hover steps to <code>--bg-surface</code>.</p>
+</section>
+
+<section class="ds-sec" id="chat" data-group="Components">
+  <h2 class="t-body">Conversation</h2>
+  <p class="t-ui">Your words in a grey bubble on the right, the agent's reply as bare serif text, everything else as quiet 24 px step rows.</p>
+  <div class="ds-stage ds-stack" style="margin-top: var(--s4); gap: 0">
+    <div class="item g0"><div class="user-wrap">
+      <div class="user t-body"><div class="user-text">Make the landing page calmer and send me two options.</div></div>
+      <div class="msg-actions"><time class="msg-time t-meta muted">Today 14:05</time><button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="Make the landing page calmer and send me two options."><i data-icon="copy"></i></button><button type="button" class="btn ghost t-ui icon" aria-label="Edit"><i data-icon="edit"></i></button></div>
+    </div></div>
+    <div class="item">
+      <div class="step step-group">
+        <button type="button" class="step-head t-ui" aria-expanded="false" aria-controls="sg-1"><span class="chev"><i data-icon="chevron-right"></i></span><span class="ellipsis">Read the page’s styles · 2m 14s</span></button>
+        <div class="disclose step-body" id="sg-1" inert><div>
+          <div class="step"><button type="button" class="step-head t-ui" aria-expanded="false" aria-controls="s-1"><span class="chev"><i data-icon="chevron-right"></i></span><span class="ellipsis">Thinking</span></button><div class="disclose step-body" id="s-1" inert><div><p class="step-text t-ui">The hero has three competing accents. Keep one, drop the gradient, widen the spacing.</p></div></div></div>
+          <div class="step"><button type="button" class="step-head t-ui" aria-expanded="false" aria-controls="s-2"><span class="chev"><i data-icon="chevron-right"></i></span><span class="ellipsis">Ran a command</span></button><div class="disclose step-body" id="s-2" inert><div><pre class="step-code t-code">$ grep -c "linear-gradient" styles.css
+7</pre></div></div></div>
+          <div class="step"><div class="step-head t-ui static danger"><span class="chev-gap"></span><span class="ellipsis">Couldn’t open hero.png</span></div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="item g1"><div class="step"><div class="step-head t-ui static"><span class="chev-gap"></span><span class="ellipsis" data-shimmer>Searching the web</span></div></div></div>
+    <div class="item g1"><div class="step event"><div class="step-head t-ui static"><span class="chev ev"><i data-icon="memory"></i></span><span class="ellipsis">Saved to memory</span></div></div></div>
+    <div class="item g1"><div class="step"><div class="step-head t-ui static note"><span class="chev ev"><i data-icon="warning"></i></span><span class="note-text">A note row keeps its full text and wraps. A leading warning becomes this icon, never an emoji.</span></div></div></div>
+    <div class="item"><div class="reply-wrap">
+      <div class="reply t-reply md">
+        <p>Here are <strong>two calmer directions</strong>. Both keep one accent and the existing <code>--s6</code> rhythm; see the <a href="#chat">comparison</a>.</p>
+        <h3>What changed</h3>
+        <ul><li>One accent instead of three</li><li>No gradient behind the hero</li></ul>
+        <blockquote>Hierarchy comes from type and spacing, not boxes.</blockquote>
+        <div class="tw"><table class="t-ui"><tr><th>Option</th><th>Accent</th><th>Hero</th></tr><tr><td>A</td><td>Ink</td><td>Serif, centred</td></tr><tr><td>B</td><td>Deep blue</td><td>Sans, left</td></tr></table></div>
+        <div class="codeblock"><div class="codeblock-head"><span class="t-ui">css</span><div class="msg-actions"><button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy=".hero { padding: var(--s7) var(--gutter); }"><i data-icon="copy"></i></button></div></div><pre class="t-code"><code>.hero { padding: var(--s7) var(--gutter); }</code></pre></div>
+        <div class="reply-media"><div class="media-row"><button type="button" class="file-link t-ui"><i data-icon="file"></i><span class="ellipsis">option-a.pdf</span></button><button type="button" class="file-link t-ui"><i data-icon="file"></i><span class="ellipsis">option-b.pdf</span></button></div></div>
+      </div>
+      <div class="msg-actions"><button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="Here are two calmer directions."><i data-icon="copy"></i></button><button type="button" class="btn ghost t-ui icon" aria-label="Download all"><i data-icon="download"></i></button></div>
+    </div></div>
+  </div>
+  <p class="ds-note t-ui md">Bubble: <code>--bg-surface</code>, <code>--r</code>, padding 12 / 16, fits its text up to 85 %; longer than 12 lines it folds with “Show more”. Reply: no container, <code>.t-reply</code>, blocks 16 apart, bold and headings 600 at the same size, links <code>--accent</code> with a 1 px underline 4 px below, quote with a 2 px <code>--border</code> rule, tables in <code>.t-ui</code> with row hairlines. Actions (time, Copy, Edit) appear under a message on hover or keyboard focus, always on touch; Copy turns into a check for 1.5 s. Code: <code>--bg-surface</code> box, <code>.t-code</code>, language label and Copy on top, no syntax colours. Steps: <code>.t-ui</code> muted, 24 tall, a 12 px chevron that turns 90°, running = shimmer, failed = <code>--danger</code>, memory and skill events in <code>--accent</code>. Blocks are 32 apart, consecutive steps 12.</p>
+  <h3 class="ds-sub t-meta">Message states: picture, long message, queued, not sent, a side question</h3>
+  <div class="ds-stage ds-stack ds-gap">
+    <div class="user-wrap">
+      <div class="user-files"><button type="button" class="media media-lg" aria-label="Open sidebar.png"><img alt="" id="thumb-demo" /></button></div>
+      <div class="user t-body"><div class="user-text">Can you tidy up this sidebar?</div><div class="t-ui user-status">Queued</div></div>
+    </div>
+    <div class="user-wrap">
+      <div class="user t-body"><div class="user-text folded" id="fold-demo">A long message folds to twelve lines.
+Line 2 of the brief.
+Line 3 of the brief.
+Line 4 of the brief.
+Line 5 of the brief.
+Line 6 of the brief.
+Line 7 of the brief.
+Line 8 of the brief.
+Line 9 of the brief.
+Line 10 of the brief.
+Line 11: these last two lines dissolve.
+Line 12: until you open it.
+Line 13 of the brief.
+Line 14, the end.</div><button type="button" class="btn ghost t-ui pick user-fold" aria-expanded="false" aria-controls="fold-demo">Show more</button></div>
+    </div>
+    <div class="user-wrap">
+      <div class="user t-body"><div class="user-text">Send the invoice to the client.</div><div class="t-ui danger user-status">Not sent. <button type="button" class="btn link t-ui">Try again</button><span class="user-sep"> · </span><button type="button" class="btn link t-ui">Edit</button></div></div>
+    </div>
+    <div class="side">
+      <div class="user-wrap"><span class="t-ui side-label">By the way</span><div class="user t-body"><div class="user-text">Is the build still running?</div></div></div>
+      <div class="step-head t-ui static"><span data-shimmer>Answering on the side…</span></div>
+    </div>
+  </div>
+  <p class="ds-note t-ui md">Pictures sit above the bubble, right-aligned, each in its own box (max 240, <code>--r</code>); a click opens the full-window viewer. A message over 12 lines folds, its last two lines fading, with “Show more” as a quiet pick in <code>--fg</code>. Status under the text is <code>.t-ui</code>: “Queued” muted, “Not sent.” in <code>--danger</code> with its two link actions. A side question gets a muted “By the way” label 8 above its bubble.</p>
+  <h3 class="ds-sub t-meta">Questions from the agent: an inline card, never a modal</h3>
+  <div class="ds-stage ds-stack">
+    <div class="prompt" role="group" aria-label="Clarify">
+      <div class="prompt-title t-reply">Which direction should I build first?</div>
+      <div class="choice-list" role="radiogroup" id="choices">
+        <button type="button" class="choice t-body on" role="radio" aria-checked="true"><span class="choice-key t-ui">A</span><span class="choice-label">Option A, serif and centred</span><span class="choice-tag t-ui">Recommended</span></button>
+        <button type="button" class="choice t-body" role="radio" aria-checked="false"><span class="choice-key t-ui">B</span><span class="choice-label">Option B, sans and left-aligned</span></button>
+        <label class="choice choice-own t-body"><span class="choice-key own t-ui"><i data-icon="edit"></i></span><input class="t-body" placeholder="Something else…" aria-label="Write your own answer" /></label>
+        <div class="prompt-actions"><button type="button" class="btn primary t-ui">Confirm</button></div>
+      </div>
+    </div>
+    <div class="prompt" role="group" aria-label="Approval">
+      <div class="prompt-title t-reply">Allow this command?</div>
+      <pre class="prompt-code t-code">rm -rf build/ &amp;&amp; npm run build</pre>
+      <div class="prompt-actions wrap"><button type="button" class="btn primary t-ui">Allow once</button><button type="button" class="btn ghost t-ui">Always allow</button><button type="button" class="btn danger t-ui">Deny</button></div>
+    </div>
+    <div class="prompt answered" role="group" aria-label="Answered">
+      <div class="prompt-title t-reply">Allow this command?</div>
+      <div class="prompt-done t-ui"><i data-icon="check"></i>Allowed once</div>
+    </div>
+  </div>
+  <p class="ds-note t-ui md"><code>.prompt</code>: <code>--bg-surface</code>, <code>--r</code>, padding 16; the question in the reply voice. Choices are 36 px rows keyed by a letter in a 24 px paper box (<code>--r-sm</code>); the picked row turns <code>--bg-selected</code> and its key fills with ink. Nothing is sent until Confirm. Answered, the card keeps the question and shows the answer.</p>
+</section>
+
+<section class="ds-sec" id="feedback" data-group="Components">
+  <h2 class="t-body">Feedback</h2>
+  <p class="t-ui">Say it once, where it happened. A toast only for a result the screen would not show otherwise.</p>
+  <div class="ds-stage ds-stack" style="margin-top: var(--s4)">
+    <div class="banner t-ui"><span class="dot"></span> Reconnecting…</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+      <div class="toast t-ui" style="animation:none">Saved to Downloads</div>
+      <button type="button" class="btn ghost t-ui" id="toast-ok">Show a toast</button>
+      <button type="button" class="btn ghost t-ui" id="toast-fail">Show a failure</button>
+    </div>
+    <p class="state-note t-ui">No files in this project yet.</p>
+    <p class="state-note t-ui failed">Couldn’t load this project’s files. <button type="button" class="btn link t-ui">Try again</button></p>
+    <p class="t-ui shimmer-host"><span data-shimmer>Opening chat…</span></p>
+  </div>
+  <h3 class="ds-sub t-meta">Claim pills</h3>
+  <div class="ds-stage">
+    <div class="t-reply md"><ul>
+      <li>Only 4 of the 13 hiking apps put an FAQ on a marketing page. <span class="claim verified t-meta">Verified</span><sup><a href="#">8</a>,<a href="#">9</a></sup></li>
+      <li>“5 to 8 questions” is practitioner opinion. <span class="claim unverified t-meta">Unverified</span><sup><a href="#">2</a></sup></li>
+      <li>One test gained 62 % in sales by removing the FAQ. <span class="claim contested t-meta">Contested</span><sup><a href="#">6</a></sup></li>
+      <li>Komoot shows five questions. <span class="claim fast t-meta">Fast</span></li>
+    </ul></div>
+  </div>
+  <p class="ds-note t-ui md">Kit addition: the status of a claim, after its sentence and before its citations. A tinted chip, <code>--r-sm</code> corners, the word in its colour on a 14% wash: Verified <code>--done</code>, Unverified <code>--caution</code>, Contested <code>--danger</code>, Fast <code>--fg-muted</code>. The only coloured label in the system.</p>
+  <p class="ds-note t-ui md">Banner: one centred line on <code>--bg-surface</code>, at least 36 tall, with the pulsing 4 px dot; it comes down from the top. Toast: the primary button's inverted pill (<code>--fg</code> fill, <code>--bg</code> text, <code>--r</code>, at least 32 tall, padding 14), text only, one at a time, 3 s (failures 5 s), centred near the composer or 24 above the window's bottom. Empty and failed lines are one <code>.t-ui</code> sentence. Working: the label shimmers; a dot where there is no label. Pending states stay at least 400 ms so a fast failure never looks like a dead button.</p>
+  <h3 class="ds-sub t-meta">Copy rules</h3>
+  <ul class="ds-list t-ui md">
+    <li>Sentence case, short, verbs: “New chat”, “Sign in”, “Copy”, “Try again”.</li>
+    <li>Failures say what failed, then what to do: “Couldn’t delete the chat. You’re offline.”</li>
+    <li>Pending is one word and “…”: “Sending…”, “Saving…”.</li>
+    <li>Confirm names the thing: Delete “Title”? → Cancel / Delete.</li>
+    <li>Icon-only buttons carry an <code>aria-label</code>, never a tooltip.</li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="viewer" data-group="Components">
+  <h2 class="t-body">Viewer</h2>
+  <p class="t-ui">A picture, video, sound, PDF or web page opened big: the whole window on paper, a 48 bar with the name and two icon buttons.</p>
+  <div class="ds-pair" style="margin-top: var(--s4)">
+    <div class="ds-viewer"><div class="viewer" role="group" aria-label="sidebar.png">
+      <div class="viewer-bar"><span class="t-ui ellipsis">sidebar.png</span><a class="btn ghost t-ui icon" href="#viewer" aria-label="Download"><i data-icon="download"></i></a><button type="button" class="btn ghost t-ui icon" aria-label="Close"><i data-icon="x-lg"></i></button></div>
+      <img alt="" id="viewer-pic" />
+    </div></div>
+    <div class="ds-viewer"><div class="viewer" role="group" aria-label="walkthrough.webm">
+      <div class="viewer-bar"><span class="t-ui ellipsis">walkthrough.webm</span><a class="btn ghost t-ui icon" href="#viewer" aria-label="Download"><i data-icon="download"></i></a><button type="button" class="btn ghost t-ui icon" aria-label="Close"><i data-icon="x-lg"></i></button></div>
+      <video src="media/walkthrough.webm" data-player id="viewer-video"></video>
+    </div></div>
+    <div class="ds-viewer"><div class="viewer" role="group" aria-label="voice note.wav">
+      <div class="viewer-bar"><span class="t-ui ellipsis">voice note.wav</span><a class="btn ghost t-ui icon" href="#viewer" aria-label="Download"><i data-icon="download"></i></a><button type="button" class="btn ghost t-ui icon" aria-label="Close"><i data-icon="x-lg"></i></button></div>
+      <audio data-player id="viewer-audio"></audio>
+    </div></div>
+    <div class="ds-viewer"><div class="viewer" role="group" aria-label="brief.pdf">
+      <div class="viewer-bar"><span class="t-ui ellipsis">brief.pdf</span><a class="btn ghost t-ui icon" href="#viewer" aria-label="Download"><i data-icon="download"></i></a><button type="button" class="btn ghost t-ui icon" aria-label="Close"><i data-icon="x-lg"></i></button></div>
+      <iframe title="brief.pdf" id="viewer-page"></iframe>
+    </div></div>
+    <div class="ds-viewer"><div class="viewer" role="group" aria-label="interview.mov">
+      <div class="viewer-bar"><span class="t-ui ellipsis">interview.mov</span><a class="btn ghost t-ui icon" href="#viewer" aria-label="Download"><i data-icon="download"></i></a><button type="button" class="btn ghost t-ui icon" aria-label="Close"><i data-icon="x-lg"></i></button></div>
+      <p class="viewer-note t-ui">Couldn’t play this video. Download it to watch.</p>
+    </div></div>
+    <div class="ds-viewer"><div class="viewer doc" role="group" aria-label="notes.md">
+      <div class="viewer-bar"><span class="t-ui ellipsis">notes.md</span><a class="btn ghost t-ui icon" href="#viewer" aria-label="Download"><i data-icon="download"></i></a><button type="button" class="btn ghost t-ui icon" aria-label="Close"><i data-icon="x-lg"></i></button></div>
+      <div class="viewer-page t-ui md"><p><strong>Notes</strong></p><p>Text and Markdown sit on a 768 page under the fixed bar and scroll.</p></div>
+    </div></div>
+  </div>
+  <p class="ds-note t-ui md">Shown here in small frames; the real one covers the window (<code>--z-viewer</code>) and the page behind is <code>inert</code>. Bar 48: the name muted, Download and Close as 32 icon buttons. Content sits inside padding 48 / 24 / 24. A picture fits the box with <code>--r</code>; a PDF or a web page fills it as a real container (<code>--bg-raised</code>, 1 px <code>--border</code>); nothing to show is one muted <code>.viewer-note</code> line. Text and Markdown: <code>.viewer.doc</code> + a 768 <code>.viewer-page</code>. Opens and closes at once (a view switch); Esc closes and focus returns to the opener.</p>
+  <p class="ds-note t-ui md"><strong>Player</strong> (video and sound, never the browser's controls): <code>&lt;video data-player&gt;</code> or <code>&lt;audio data-player&gt;</code> and <code>Atelier.wire()</code>, or <code>Atelier.player(el)</code>. One row: Play / Pause (in <code>--fg</code>), the scrub bar, time / length in <code>.t-meta</code>, Mute, volume (not on touch), Full screen (video). The bar is a 4 high rail in <code>--bg-selected</code> filling with <code>--fg</code>; a sound draws its waveform instead (2 px bars, <code>--fg-muted</code> → <code>--fg</code> as it plays) on a 768 card, 48 tall like a voice note. The 12 knob fades in on hover, focus and drag (80 in, 120 out), always shown on touch. Keys: Tab to each control; on the bar ← → 5 s, Home / End; anywhere in the player Space or K plays, M mutes, F full screen. Click the video to play, double-click for full screen. Never autoplays. A file that will not play turns into the note line. Video, sound and page are kit additions (<code>atelier.css</code> part 7, used by Files and Refs); Atelier itself shows pictures and its own PDF pages.</p>
+</section>
+
+<section class="ds-sec" id="phone" data-group="Components">
+  <h2 class="t-body">Phone and touch</h2>
+  <p class="t-ui">Under 768 px the sidebar becomes a bottom bar of icons with one sliding pill. Tap the tabs.</p>
+  <iframe class="ds-phone" id="phone-frame" title="Phone layout" loading="lazy" style="margin-top: var(--s4)"></iframe>
+  <h3 class="ds-sub t-meta">Chips with one gliding pill (the same motion, any width)</h3>
+  <div class="ds-stage"><div class="kb-chips" role="group" aria-label="Columns" id="chips"><span class="kb-chip-glide cut" aria-hidden="true"></span><button type="button" class="kb-chip t-ui" aria-current="true"><span>Blocked</span><span class="kb-count t-meta">2</span></button><button type="button" class="kb-chip t-ui"><span>Running</span><span class="kb-count t-meta">1</span></button><button type="button" class="kb-chip t-ui"><span>To do</span><span class="kb-count t-meta">5</span></button><button type="button" class="kb-chip t-ui"><span>Done</span><span class="kb-count t-meta">12</span></button></div></div>
+  <ul class="ds-list t-ui md" style="margin-top: var(--s4)">
+    <li>Tab bar: 56 tall plus the home indicator, <code>--bg</code>, no line, 20 px icons in <code>--fg-muted</code>; the current one <code>--fg</code> on a 56 × 36 <code>--bg-surface</code> pill. No labels.</li>
+    <li>A detail page has no tab bar: a boxed Back button (white, 1 px border) top left.</li>
+    <li>One control size on touch: every button and menu row is 36; the 44 a finger needs is an invisible hit area. Sidebar and list rows are 44, step rows stay 24.</li>
+    <li>Hover looks exist only inside <code>@media (hover: hover)</code>; pressed looks sit outside it so a finger sees them. Hover-revealed controls are always visible on touch.</li>
+    <li>Text fields are 16 px on touch (iOS zooms under 16). Side margin 16, the input box keeps 24.</li>
+    <li>The app is sized to the visible height (<code>--app-h</code>), so the composer sits right above the keyboard and the tab bar steps aside while typing.</li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="motion" data-group="Motion">
+  <h2 class="t-body">Motion</h2>
+  <p class="t-ui">One system: three times, two curves, one loop tempo. Use Slow motion (top right) to watch any of it at a fifth of the speed.</p>
+  <h3 class="ds-sub t-meta">Tokens</h3>
+  <div class="ds-motion t-ui" id="motion-tokens"></div>
+  <div style="margin-top: var(--s3)"><button type="button" class="btn ghost t-ui" id="motion-play" style="margin-left: calc(var(--pad-x) * -1)">Play all</button></div>
+  <h3 class="ds-sub t-meta">Rules</h3>
+  <ul class="ds-list t-ui md">
+    <li>Only when something changed. Nothing loops while idle. The more often you see it, the smaller it is.</li>
+    <li>Entrances are slower than exits: 220 in, 120 out. Things that travel together share 220 ms on <code>--ease-soft</code>.</li>
+    <li>Transform and opacity only (colours for hover). No springs, no overshoot, no blur, no smooth scrolling.</li>
+    <li>Never on the first frame, never when a view is opened or rebuilt, never for a highlight the keyboard moves.</li>
+    <li>Hover comes in 80 ms and leaves in 120 ms. Pressed: buttons scale to .97, cards to .99, rows never scale.</li>
+    <li>Distances are small: things rise 4 px, digits roll 8 px, things grow from .6, menus from .97.</li>
+    <li>Reduced motion: every duration token is 0 and a working label is simply <code>--fg</code> at weight 500.</li>
+  </ul>
+  <h3 class="ds-sub t-meta">Entrances and exits</h3>
+  <div class="ds-pair">
+    <div class="ds-stage ds-stack"><div id="rise-host"><div class="user-wrap"><div class="user t-body">A new block rises 4 px as it fades in.</div></div></div><div style="margin-left: calc(var(--pad-x) * -1)"><button type="button" class="btn ghost t-ui" data-play="rise">Rise in · 220 ms</button><button type="button" class="btn ghost t-ui" data-play="exit">Leave · 120 ms</button></div></div>
+    <div class="ds-stage ds-stack"><div id="page-host"><p class="t-display" style="text-align:center">Tasks</p></div><div><button type="button" class="btn ghost t-ui" data-play="fade" style="margin-left: calc(var(--pad-x) * -1)">Page fade · 220 ms</button></div></div>
+    <div class="ds-stage ds-stack"><div class="row" style="width:100%"><button type="button" class="row-main t-ui"><span class="ellipsis">A row with an unread dot</span><span class="row-dot" id="dot-demo"></span></button></div><div><button type="button" class="btn ghost t-ui" data-play="dot" style="margin-left: calc(var(--pad-x) * -1)">Grow in / out · from .6</button></div></div>
+    <div class="ds-stage ds-stack"><div style="display:flex;align-items:center;gap:var(--s2)"><button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="Atelier"><i data-icon="copy"></i></button><span class="t-ui muted">Copy: the check grows in and stays 1.5 s</span></div></div>
+  </div>
+  <p class="ds-note t-ui md">A block that JS adds after the first paint (a tile, a note, a thread item) comes in with <code>Atelier.rise(el)</code>, which also takes <code>hidden</code> off; one that leaves goes with <code>Atelier.exit(el, { lift: true })</code> (fades and lifts 4 px, then is removed; <code>keep: true</code> only hides it). <code>hidden</code> always wins over a class's <code>display</code> in the kit, so show and hide with the attribute.</p>
+  <h3 class="ds-sub t-meta">Labels that change in place</h3>
+  <div class="ds-pair">
+    <div class="ds-stage ds-stack"><button type="button" class="title t-ui ds-start"><span id="swap-demo" class="swap">Landing page ideas</span></button><div><button type="button" class="btn ghost t-ui" data-play="swap" style="margin-left: calc(var(--pad-x) * -1)">Swap the words</button></div></div>
+    <div class="ds-stage ds-stack"><span class="t-ui"><span id="roll-demo" class="swap">2 helpers working</span></span><div style="margin-left: calc(var(--pad-x) * -1)"><button type="button" class="btn ghost t-ui" data-play="roll-up">One more</button><button type="button" class="btn ghost t-ui" data-play="roll-down">One less</button></div></div>
+  </div>
+  <p class="ds-note t-ui md">Words changed: the old label leaves upward (120 ms) while the new one rises in (220 ms). Only the number changed: its digits roll 8 px, up when it grows, in tabular figures.</p>
+  <h3 class="ds-sub t-meta">Disclosure, lists and loops</h3>
+  <ul class="ds-list t-ui md">
+    <li><strong>Disclosure</strong>: every expandable is a 0fr → 1fr grid row whose content fades in (out faster); chevrons turn in the same 220 ms. Try the steps, the cards and the tray above.</li>
+    <li><strong>Lists (FLIP)</strong>: rows glide to their new place, a row that jumps travels over the ones it passes, a new row rises in, a removed row fades where it was. Try the buttons under Rows and lists.</li>
+    <li><strong>Selection</strong>: one highlight per list glides to the selected row; the phone pill and the chip pill slide the same way.</li>
+    <li><strong>Menus and toasts</strong>: a menu grows from .97 out of its trigger's corner in 120 ms and fades out in place; a toast rises in and sinks back.</li>
+    <li><strong>Loops</strong>, only while something works, all on 1.4 s: the label's light sweep (linear), the dot and the loader cells (ease-in-out), the tray's flow (12 steps in 4.2 s).</li>
+  </ul>
+  <h3 class="ds-sub t-meta">Smooth writing</h3>
+  <div class="ds-stage ds-stack"><p class="t-reply" id="write-demo" style="min-height: calc(var(--lh-reply) * 3)">A streaming reply is revealed at an even pace, whole words at a time, and every new word fades in over 500 ms.</p><div><button type="button" class="btn ghost t-ui" data-play="write" style="margin-left: calc(var(--pad-x) * -1)">Stream it</button><button type="button" class="btn ghost t-ui" data-play="drop">Show the drop zone</button></div></div>
+</section>
+
+<section class="ds-sec" id="rules" data-group="Motion">
+  <h2 class="t-body">Using it in another app</h2>
+  <ul class="ds-list t-ui md" style="margin-top: var(--s4)">
+    <li>Copy <code>atelier.css</code>, <code>fonts/</code> and (for a plain page) <code>atelier.js</code>. Never edit <code>atelier.css</code>; put the app's own layout in its own file, tokens only.</li>
+    <li>Build screens from the classes on this page. Same-looking thing = same class.</li>
+    <li>Something missing? Compose it from tokens first; a new token or colour is a decision for the owner.</li>
+    <li>Check every screen in light, dark and at 390 px wide.</li>
+    <li>The full written spec for agents is the Machine version (top right), also <code>DESIGN-SYSTEM.md</code> in the kit.</li>
+  </ul>
+  <p class="ds-note t-meta" id="built" style="padding-bottom: var(--s7)"></p>
+</section>
+
+        </div>
+        <div class="col page-lists" id="machine" hidden>
+          <p class="t-ui muted">The same design system as plain text, written for an AI agent. Tell an agent on your network “build this in the style of and4az.github.io/atelier-design”, or copy the text into any chat.</p>
+          <div class="ds-machine-bar"><button type="button" class="btn primary t-ui" id="machine-copy"><span>Copy all</span></button><a class="btn ghost t-ui" id="machine-raw" href="llms.txt">Open as plain text</a><span class="t-meta muted" id="machine-size"></span></div>
+          <div id="machine-secs"></div>
+          <p class="ds-note t-meta" style="padding-bottom: var(--s7)">An agent that fetches this address gets this text instead of the page.</p>
+        </div>
+        <pre id="machine-src" hidden># Atelier design system (machine version)
+
+For an agent asked to build something "in the style of and4az.github.io/atelier-design" (Atelier's look). This file is the whole system: read it top to bottom once, then build. Do not design a look of your own; every decision is already made below. The same content for people, with every component live: https://and4az.github.io/atelier-design in a browser.
+
+Read this file itself, never a summary of it: `curl -s https://and4az.github.io/atelier-design/llms.txt` (a fetch tool that summarises loses the markup you must copy).
+
+## Start here
+
+1. **Get the kit** into a folder the page can load from (next to `index.html`, or the framework's static folder). Never hot-link it: the host is private, a deployed page could not reach it.
+   ```sh
+   mkdir -p atelier &amp;&amp; cd atelier &amp;&amp; curl -fsSO https://and4az.github.io/atelier-design/atelier-kit.zip &amp;&amp; unzip -oq atelier-kit.zip &amp;&amp; rm atelier-kit.zip &amp;&amp; cd ..
+   ```
+   (No `unzip`: `python3 -m zipfile -e atelier-kit.zip .`)
+   An app on the owner's Pi does not download it: its `atelier/` folder is written by `~/apps/design/sync-apps.sh` after every build (register the app in `~/apps/design/apps.list`), git-ignored, and loaded from `/atelier/…`.
+
+   | file | what it is | you |
+   |---|---|---|
+   | `atelier.css` | tokens, fonts, reset and every component class, generated from Atelier | never edit |
+   | `atelier.js` | `Atelier.*`: the icons and the behaviour / motion helpers, no dependencies | never edit |
+   | `fonts/` | Inter 400 / 500, Source Serif 4 400 / 400 italic / 600 (woff2) | keep beside `atelier.css` |
+   | `index.html` | the showcase: every component and state, live. `grep` it for a class to see real markup | read |
+   | `DESIGN-SYSTEM.md` | this file | read |
+2. **Every page starts like this** (paths relative to the page):
+   ```html
+   &lt;!doctype html&gt;
+   &lt;html lang="en"&gt;
+   &lt;head&gt;
+   &lt;meta charset="UTF-8" /&gt;
+   &lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /&gt;
+   &lt;meta name="color-scheme" content="light dark" /&gt;
+   &lt;meta name="theme-color" content="#f8f8f7" media="(prefers-color-scheme: light)" /&gt;
+   &lt;meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)" /&gt;
+   &lt;title&gt;Page title&lt;/title&gt;
+   &lt;link rel="preload" as="font" type="font/woff2" crossorigin href="atelier/fonts/inter-latin-400-normal.woff2" /&gt;
+   &lt;link rel="preload" as="font" type="font/woff2" crossorigin href="atelier/fonts/inter-latin-500-normal.woff2" /&gt;
+   &lt;link rel="preload" as="font" type="font/woff2" crossorigin href="atelier/fonts/source-serif-4-latin-400-normal.woff2" /&gt;
+   &lt;link rel="preload" as="font" type="font/woff2" crossorigin href="atelier/fonts/source-serif-4-latin-600-normal.woff2" /&gt;
+   &lt;link rel="stylesheet" href="atelier/atelier.css" /&gt;
+   &lt;link rel="stylesheet" href="page.css" /&gt;   &lt;!-- your own layout rules: tokens only --&gt;
+   &lt;/head&gt;
+   &lt;body&gt;
+   &lt;!-- a skeleton from section 8 --&gt;
+   &lt;script src="atelier/atelier.js"&gt;&lt;/script&gt;
+   &lt;script&gt;Atelier.wire()&lt;/script&gt;
+   &lt;/body&gt;
+   &lt;/html&gt;
+   ```
+3. **Pick a page skeleton** in section 8 and copy it. **Take component markup** from section 7: same classes, same nesting, same order. Text always carries one `.t-*` class.
+4. **Your own CSS** goes in your own file after `atelier.css` and uses tokens only (rule 1). A change to the look itself is a change to Atelier, not to your page.
+5. **Before you say done**: section 11, in light, dark and at 390px.
+
+- Framework (React, Vue, Svelte, Astro…): same stylesheet, same class names in your JSX; call `Atelier.wire(el)` after render or port the helper you need. No Tailwind, no component library, no CSS-in-JS, no icon package, no web-font service.
+- Not here = not in the system. Compose it from tokens by section 8's rules, keep it plain, and tell the owner exactly what you added.
+- The kit contains licensed icons (Nucleo UI): it may ship in a site or app, but never goes into a public repository.
+
+## 0. The rules that make it Atelier
+
+1. **Tokens only.** No raw colour, size, radius, duration, z-index or font size in app CSS or inline styles. Allowed literals: `0`, `50%`, `100%`, and the one breakpoint `767px`.
+2. **Change the system, not the instance.** A visual tweak edits a token or shared class. Same-looking thing = same class. A one-off needs the owner's OK.
+3. **Calm.** Hierarchy from type size, weight and spacing; never from boxes, colour, icons or shadows. If a screen feels empty, leave it empty.
+4. **Three voices.** Sans (Inter) = interface and the user's words. Serif (Source Serif 4) = the agent's replies and the one big page title. Mono = code only.
+5. **12 colours, 6 text styles, 1 radius, 7 spacing steps.** Nothing in between, nothing new without asking.
+6. **Surfaces.** A real container (card, menu, panel, tray, input) = fill + 1px `--border` hairline. Small fills (hover, selection, bubble, chip, pill, badge, inline code) have no outline. One shadow exists: the menu's.
+7. **One black primary button per view** (per screenful on a long page). Everything else is a ghost. No accent-coloured buttons.
+8. **Never**: emoji in UI, tooltips, uppercase labels, gradients (except scroll fades), blur (except the ✕ over a photo), spinners, modals for questions, focus rings on text fields, sans weight above 500, new breakpoints.
+9. **Motion says what changed and where it went.** 80 / 120 / 220 ms, transform and opacity, nothing loops while idle (section 6).
+10. **Light and dark both, phone first.** Check every screen in light, dark and at 390px. Hover styles only inside `@media (hover: hover)`.
+11. **Your defaults are wrong here.** Do not reach for: bold sans headings (600+), a hero larger than 36px, coloured or gradient buttons, pill buttons, card shadows, hover lift, `transition: all`, badges / pills / "New" tags, icon tiles, emoji bullets, stat rows in display type, full-width colour bands, alternating section backgrounds, centred body copy, lucide / heroicons / Font Awesome, Google Fonts, Tailwind classes, a second accent colour, dark-mode toggles (the OS decides), cookie-cutter "Features / Testimonials / CTA" filler the owner did not ask for.
+
+## 1. Colour (light / dark follow the OS; `data-theme="light|dark"` on any element forces one)
+
+12 role colours in four groups. Surfaces are a ladder, lightest to darkest in light mode (in dark `--bg` is the darkest, the rest keep their order).
+
+| token | light | dark | use |
+|---|---|---|---|
+| **Surfaces** | | | |
+| `--bg-raised` | `#FFFFFF` | `#1F1F1E` | 1 · inputs only: composer, text fields, the tray |
+| `--bg` | `#F8F8F7` | `#161615` | 2 · paper: canvas, sidebar, menus; the text of an inverted fill |
+| `--bg-card` | ≈`#F2F2F1` | ≈`#20201E` | 3 · every card's fill, under 1px `--border`; hover on paper points here. Derived: `color-mix(--bg 50%, --bg-surface)` |
+| `--bg-surface` | `#EDEDEB` | `#292927` | 4 · user bubble, selection highlight, tab pill, code block, inline code, prompt card, banner, image placeholder |
+| `--bg-selected` | `#E4E4E1` | `#343432` | 5 · pressed; an open menu trigger; picked choice; text selection |
+| **Text** | | | |
+| `--fg` | `#1A1A19` | `#EDEDEB` | text; the inverted fill, focus ring, logo, unread dot |
+| `--fg-muted` | `#7E7E7B` | `#8C8C89` | meta, steps, placeholders, icons beside labels |
+| **Lines** | | | |
+| `--border` | `#E9E9E6` | `#2B2B29` | every 1px border and divider |
+| **Signals, one job each** | | | |
+| `--accent` | `#0023F5` | `#80A9FE` | links, the drop zone, memory/skill events, the marked-for-later dot. Nothing else |
+| `--danger` | `#C91C1F` | `#F47C70` | destructive labels and error text; the Contested claim pill. Never a fill behind text (the pill's 14% wash is the one exception) |
+| `--done` | `#1D994A` | `#6CCD83` | the finished tick of the 3×3 loader; the Verified claim pill. Nothing else |
+| `--caution` | `#A85A12` | `#E0A463` | kit only: the Unverified claim pill (fill `--caution-wash` = `#FF9A1F` at 16% light / 12% dark). Nothing else |
+| `--claude` | `#D45D18` | `#F88D5B` | a working Claude Code loader. Nothing else |
+
+- Paper at 40 %: every neutral sits on `--bg`'s warm hue with the chroma cut to 0.4 of the original paper (same lightness) — a hint of warm off-white, never full cream. No cool or pure greys, and no stronger tint than this: he reads a creamy canvas as AI-generated ("paper looks vibecoded", 5 Dec 2026).
+- **Inverted** = `--fg` as the fill with `--bg` as the text: primary button, toast, a picked key. There is no separate "ink" colour.
+- **Hover is a pointer, not a colour.** Two state tokens that a surface sets once (never per button):
+  - `--bg-hover` (rows, text buttons, menu rows, choices) = one step down the ladder from the surface it is on: paper → `--bg-card`; a card sets it to `--bg-surface`; the bubble to `--bg-selected`.
+  - `--hover-on` (icon buttons) = one step stronger on paper (`--bg-surface`); `--bg-selected` on any grey surface (bubble, code block, prompt card, banner).
+  - The code block, prompt card and banner set only `--hover-on`, so a text button or choice row in them still takes paper's `--bg-hover`.
+- Helpers: `--shadow-popover` (menus only: `0 4px 16px`, 8% black / 40% black), `--on-media` (55% black + 8px blur, the ✕ over a photo), `--drop-wash` (`--accent` at 6% / 9%), `--mask`.
+- `&lt;meta name="theme-color"&gt;` = `--bg` (`#f8f8f7` light, `#161615` dark). `::selection` = `--bg-selected`.
+
+## 2. Type (six styles; nothing else sets `font-size`)
+
+| class | font | size / line | weight | use |
+|---|---|---|---|---|
+| `.t-display` | serif | 36 / 44 | 400 | the one big title of a page, the greeting |
+| `.t-reply` | serif | 17 / 25 (16 / 24 on laptops) | 400; bold and headings 600, same size | agent replies, the question on a prompt card |
+| `.t-body` | sans | 16 / 22 (15 / 21 on laptops) | 400 | user messages, composer, card titles, sign-in |
+| `.t-ui` | sans | 14 / 20 | 400; 500 = buttons, titles, selected row | rows, menus, buttons, steps, notes, labels inside content |
+| `.t-meta` | sans | 12 / 16 | 400 | section labels, menu headings, counters, times. Never text you must read to decide |
+| `.t-code` | system mono | 13 / 20 | 400 | code blocks, inline code, tool output |
+
+- Fonts: Inter (400, 500) and Source Serif 4 (400, 400 italic, 600), self-hosted woff2, `font-display: swap`; preload the latin 400/500 and serif 400/600 files. Mono = `ui-monospace, SFMono-Regular, Menlo, Consolas`.
+- Tracking: sans `-0.015em`, serif `-0.02em`, mono normal. Sentence case. Numbers that change use `font-variant-numeric: tabular-nums`.
+- "Laptops" = 768–1600px wide (one media query on the tokens). The serif is always 1px larger than the sans so both read the same size.
+- Touch and ≤767px: every text field is 16px (`--fs-field`; iOS zooms below 16).
+- 14px is the smallest size for anything inside content. Big titles: `text-wrap: balance`, centred, `overflow-wrap: anywhere`.
+
+## 3. Space, size, shape
+
+- **Spacing** `--s1…--s7` = 4 · 8 · 12 · 16 · 24 · 32 · 48. Common uses: icon↔label gap 8 · card padding 12 / 16 · cards in a stack 8, in a grid 12 · list sections 24 apart · blocks in a conversation 32 (consecutive steps 12) · big title → its content 40 (`--title-gap`).
+- **Controls**: `--control-h-sm` 24 (step rows, small icon buttons, a card's first line, letter key) · `--control-h` 32 (buttons, menu rows, header title, file chips) · `--row-h` 36 (list rows, text fields, choices, banner) · `--target` 44 (minimum finger area). `--pad-x` 10 = inner side padding of ghost buttons, rows, titles (10 + 18 icon + 8 gap puts row text at 36); primary button and toast pad 14.
+- **Icons**: `--icon` 18 · `--icon-sm` 12 (in an 18 slot) · `--icon-tab` 20 (phone tab bar only) · `--logo` 24 · `--dot` 4 · `--rail-dot` 8.
+- **Radius**: `--r` 8 for everything (buttons, inputs, rows, menus, cards, toasts, code, images) · `--r-input` 12 only for the composer box, its tray, the drop zone and a bottom sheet's top corners · `--r-sm` 4 only for inline code, the letter key, skeleton bars, `&lt;mark&gt;` · `--r-pill` for dots, pills, scrollbar thumbs.
+- **Lines**: `--line` 1px (all borders, dividers) · `--rule` 2px (blockquote rule) · `--drop-rule` 1.5px (drop-zone outline) · focus ring `2px solid --fg` at 2px offset, keyboard only (`:focus-visible`). Text fields show no ring or border change: the caret is the signal.
+- **Layout**: `--sidebar-w` 240 (resizable 200–400, main pane never under 520) · `--column-w` 768 (the one centred content column) · `--gutter` 24, phones 16 · `--header-h` 48 · `--card-min` 280 · `--rail-w` 72 · `--label-w` 96 · `--login-w` 320 · `--menu-min-w` 160, `--menu-max-h` 360 · `--bubble-max` 85% · `--media-max` 240, `--thumb` 96 · `--tabbar-h` 56, `--tab-pill-w` 56.
+- **Layers** (`z-index` only via these): raised 1 · sticky 2 (header, composer dock, tab bar) · handle 3 · chats 20 · menu 30 · sheet 40 · drop 50 · viewer 60 · toast 70.
+- **Breakpoint**: only `max-width: 767px` (phone layout). Desktop-only CSS = `@media not all and (max-width: 767px)`. Heights use `var(--app-h, 100vh)` (the visible height), never bare `vh`.
+- Scrollbars: thin, 8px, `--border` thumb, transparent track.
+
+## 4. Icons
+
+- **Nucleo UI, outline, 1.5px stroke, round caps and joins, `currentColor`, `fill="none"`**, on an 18 grid (regular) or 12 grid (chevrons, small ✕). Never scaled, recoloured per icon, or mixed with another set. The filled glyphs are Stop (an outline square reads as a checkbox) and the player's Play and Pause (solid media controls, everywhere a player is: glyph-18 media-play / media-pause).
+- Use: `&lt;i data-icon="name"&gt;&lt;/i&gt;` (filled by `Atelier.wire()`), or `Atelier.icon(name)` for the svg string. It renders `&lt;svg class="icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"&gt;`; small = `class="icon icon-sm"`, `viewBox="0 0 12 12"`.
+- Colour: `--fg-muted` beside a label; inherits the text colour in an icon-only button (muted, `--fg` on hover); `--accent` only on memory/skill event rows.
+- **The whole set, by `data-icon` name** (← its Nucleo name). Nothing else exists; a missing icon means no icon, never another library. 18: plus · tasks ← face-robot-2 · kanban ← square-kanban · folder · folder-open · chats · copy · check · enter ← enter-key · more-horizontal ← dots · paperclip ← paperclip-2 · file · download ← download-4 · stop-download ← hand-2 · edit ← pen · x-lg ← xmark · memory ← brain · skill ← book-open · warning ← triangle-warning · stop ← fill-18 media-stop. Player only (kit addition): play ← media-play · pause ← media-pause · volume ← volume-up · mute ← volume-xmark · full-screen ← arrows-expand-diagonal · exit-full-screen ← arrows-reduce-diagonal. 12: chevron-right (disclosure, nav row) · chevron-down (pick, "Show more") · chevron-left (back) · x (remove).
+- A new icon: same family, same stroke, from `~/assets/nucleo-ui`; ask the owner which numbered variant. Licence: at most 250 icons per project, private repos only.
+- An app's own icons (ones the owner picked that the set lacks) go in the app's `icons.js`, loaded after `atelier.js` and before `Atelier.wire()`, in the kit's format `name: [grid, '&lt;path …/&gt;']` (18 or 12, the shapes only, no `&lt;svg&gt;`): `Object.assign(Atelier.ICONS, { upload: [18, '&lt;path d="…"/&gt;'] })`. Then `&lt;i data-icon="upload"&gt;&lt;/i&gt;` and `Atelier.icon('upload')` work like the kit's own. Never re-define a kit name.
+- **App mark**: a ring + one letter (one circle-letter mark per app: Atelier = A), `--fg`, 24px (`Atelier.logo()`). Favicon = the mark on a flat `#F8F8F7` square. As the account button its ring can be a meter (`--bg-selected` track, used part in `--fg`).
+- Status glyph (not an icon): the **3×3 loader** `span.loader &gt; i × 9`: 3px cells, 1px gap, 1px corners. Working = cells twinkle · `.still` queued (dim) · `.done` green tick of four cells · `.error` nine solid red cells · `.claude` orange while working.
+
+## 5. States (one rule each, for every interactive thing)
+
+| state | look |
+|---|---|
+| hover (pointer only) | fill `--bg-hover` (rows, ghost buttons, menu rows, cards, file chips, titles, choices) · icon buttons: `--fg` on `--hover-on` · quiet triggers and step heads: text `--fg-muted` → `--fg`, no fill · primary: opacity .85 |
+| pressed | fill `--bg-selected`; icon buttons, primary and logo also scale to .97, a grid card to .99; rows never scale; primary dims to ≈.72; a picture dims to .85. Outside the hover query, so a finger sees it |
+| open (menu trigger) | keeps `--bg-selected` while its menu shows (`aria-expanded="true"`) |
+| selected | list row: weight 500 on the list's ONE travelling `--bg-surface` highlight (`.sel-hl`); the row itself draws no fill. Inside a grey card: `--bg-selected` |
+| focus-visible | 2px `--fg` ring, 2px offset (menu rows: inside, plus the hover fill). Never on text fields |
+| disabled / pending | opacity .5, no hover, no click. Pending = `aria-busy="true"`, label one word + `…`, shown at least 400ms |
+| working | label shimmers (`.shimmer`); a pulsing 4px `.dot` where there is no label; the 3×3 loader on cards |
+| unread | 4px `--fg` dot at the row's right end (grows in, shrinks out) |
+| error | `--danger` text; say what failed and what to do |
+
+Hover-revealed controls (a row's "…", message actions, the ✕ on an attachment) are `opacity: 0` until hover or keyboard focus, and always visible on touch.
+
+## 6. Motion (one system; `atelier.js` implements the DOM side)
+
+| token | value | use |
+|---|---|---|
+| `--dur-fast` | 80ms | hover and press coming in |
+| `--dur` | 120ms | hover going out, every exit, a menu opening |
+| `--dur-in` | 220ms | every entrance, move, glide, disclosure, roll |
+| `--dur-word` | 500ms | a streamed word fading in |
+| `--loop` | 1.4s | the one working tempo |
+| `--ease` | `ease-out` | colour changes and exits |
+| `--ease-soft` | `cubic-bezier(.23, 1, .32, 1)` | movement and entrances (fast start, long settle) |
+| `--ease-loop` | `ease-in-out` | loops that breathe |
+| `--rise` 4px · `--press` .97 · `--press-card` .99 · `--check-from` .6 · `--o-pulse-min` .3 | | travel, pressed scales, grow-from scale, dimmest pulse |
+
+**Rules**: only when something changed · nothing loops while idle · the more often seen, the smaller · entrances slower than exits · things that travel together share 220ms `--ease-soft` · transform and opacity only (plus colour for hover; the disclosure's grid rows and the highlight's size are the documented exceptions) · no springs, overshoot, blur or smooth scrolling · never on the first frame, on opening or rebuilding a view, in a hidden tab, or for a highlight the keyboard moves · JS reads times from the tokens · `prefers-reduced-motion`: all duration tokens are 0, `--rise` 0, press scales 1; a working label becomes `--fg` at weight 500.
+
+| what | motion | time · curve | how |
+|---|---|---|---|
+| hover / press | fill or colour in; out slower | 80 in · 120 out · ease-out | built into every class |
+| new block, new row, title, toast | fade + rise 4px | 220 · soft | `rise-in` (`.item.enter`); from JS `Atelier.rise(el)` |
+| exit of the same | fade + 4px the other way (or in place) | 120 · ease-out | `rise-out` (`.out`); from JS `Atelier.exit(el, { lift: true })` (removes it; `keep: true` only hides) |
+| page / view switch | new content fades in; old is gone at once | 220 · soft | `Atelier.fadeIn(el)` |
+| label changes words | old leaves up, new rises in | 120 / 220 | `.swap` · `Atelier.swap(el, text)` |
+| only a number changes | digits roll 8px, up when it grows | 120 / 220 | `.roll` (same helper) |
+| menu | grows from scale .97 + fade out of the trigger's corner; closes by fading in place | 120 · soft / 120 · ease-out | `pop-in` · `Atelier.menu()` |
+| unread dot, fresh check, tick | grows from .6 + fade; shrinks out | 220 · soft / 120 | `grow-in` / `grow-out` |
+| attachment added | pops from .97 | 220 · soft | `.thumb` |
+| expand / collapse | grid row 0fr → 1fr, content fades (out faster), chevron turns 90° or 180° | 220 · soft | `.disclose &gt; div` · `Atelier.disclose()` |
+| list reorder (FLIP) | moved rows glide; a jumping row passes over the others (`z` raised); new row rises; removed row fades in place | 220 · soft (leave 120) | `[data-flip]` · `Atelier.flip(root, mutate)` |
+| selection | one highlight glides (transform + size); fades in place when it reappears | 220 · soft | `.sel-hl` · `Atelier.highlight(host)` |
+| tab pill, chip pill | one pill slides (chips also resize) | 220 · soft | `.tab-glide`, `.kb-chip-glide` |
+| height of open content changes | the box glides to the new height (the one animated height) | 220 · soft | WAAPI `height` |
+| loader → tick | grids cross-fade, tick squares grow in | 220 | `.loader-blend` |
+| working label | a soft light (60% wide) sweeps left → right. The ONE working-label effect: never write another (no gradient text, no pulsing text) | 1.4s linear loop | `.shimmer` · `Atelier.shimmer(el)`; the label must be a box of its own, so the helper makes an inline `&lt;span&gt;` `inline-block` (in a framework, give the label `display: inline-block` yourself) |
+| working dot, skeleton bar | opacity .3 ↔ 1 | 1.4s ease-in-out | `.dot`, `.skel-bar` |
+| loader cells | twinkle .3 → 1 in a fixed scrambled order, two speeds | 1.4s and 2.1s | `.loader i` |
+| streamed text | whole words, even pace (≥ 40 chars/s), each fades in | 500 · soft | `.fresh` · `Atelier.write()` |
+| icon on hover | folder opens (path morph); robot blinks; kanban columns swap; once | 220 · soft / 440 | `[data-icon]` rules |
+| meter ring | arc eases to the new value | 660 · soft | `.logo-used` |
+| drop zone | fades in / out | 220 · soft / 120 | `.drop-zone`, `.out` |
+| player knob | fades in on hover, focus or drag; out slower; the bar's fill follows the playhead with no easing | 80 in · 120 out | `.player-knob` |
+
+List motion is cut (no animation) on the first paint, when the list shares no row with the last one, when more than 4 rows enter or leave, or more than 40 move. Loading placeholders appear only after 150ms and stay at least 400ms.
+
+## 7. Components (copy the markup; key numbers under each)
+
+Declarative pieces, filled by `Atelier.wire()`: `&lt;i data-icon="name"&gt;&lt;/i&gt;` icon · `&lt;span data-loader="working|still|done|error"&gt;&lt;/span&gt;` 3×3 status mark · `&lt;span data-shimmer&gt;Label…&lt;/span&gt;` working label · `&lt;span data-logo&gt;&lt;/span&gt;` app mark · `&lt;button data-copy="text"&gt;` copy with a check · `aria-controls` → a `.disclose` toggles · `aria-haspopup="menu"` → the `.menu` after it in its `.menu-wrap` opens · a `.sel-hl` glides to its box's selected row · `&lt;video data-player&gt;` / `&lt;audio data-player&gt;` → the player (section 7, Viewer).
+
+**Show and hide** with the `hidden` attribute (`el.hidden = true | false`): the kit makes `[hidden]` beat every class's `display` (`.btn`, `.app`, `.onboard`, grids), so never write a per-class `[hidden]` rule or toggle `display` yourself. To animate it, `Atelier.rise(el)` shows and `Atelier.exit(el, { keep: true })` hides. Showing it again while it is still leaving is fine: `rise` calls the exit off and the block stays.
+
+**Button** · 32 tall, `--r`, weight 500, gap 8, nowrap. With `href` use `&lt;a&gt;` with the same classes.
+```html
+&lt;button type="button" class="btn primary t-ui"&gt;Save&lt;/button&gt;                 &lt;!-- inverted, padding 14; ONE per view --&gt;
+&lt;button type="button" class="btn ghost t-ui"&gt;Cancel&lt;/button&gt;                 &lt;!-- no fill, padding 10 --&gt;
+&lt;button type="button" class="btn ghost t-ui"&gt;&lt;i data-icon="plus"&gt;&lt;/i&gt;New project&lt;/button&gt;
+&lt;button type="button" class="btn danger t-ui"&gt;Delete&lt;/button&gt;                &lt;!-- ghost, red text --&gt;
+&lt;button type="button" class="btn ghost t-ui icon" aria-label="Copy"&gt;&lt;i data-icon="copy"&gt;&lt;/i&gt;&lt;/button&gt;   &lt;!-- 32 × 32, muted glyph --&gt;
+&lt;button type="button" class="btn ghost t-ui pick"&gt;&lt;span class="ellipsis"&gt;Opus 5.5&lt;/span&gt;&lt;i data-icon="chevron-down"&gt;&lt;/i&gt;&lt;/button&gt;  &lt;!-- quiet trigger: 400, muted, max 160 --&gt;
+&lt;button type="button" class="btn link t-ui"&gt;Try again&lt;/button&gt;               &lt;!-- inline, --accent, underlined, no box --&gt;
+&lt;button type="button" class="btn text t-ui"&gt;Show more&lt;/button&gt;               &lt;!-- inline, the surrounding text's look --&gt;
+&lt;button type="button" class="btn ghost t-ui" aria-busy="true" disabled&gt;Saving…&lt;/button&gt;
+```
+
+**Text field** · 36 tall, `--bg-raised`, 1px `--border`, `--r`, padding 12, no focus style (the caret is the signal). Placeholder + `aria-label`, no floating labels.
+```html
+&lt;input class="field t-ui" placeholder="Search" aria-label="Search" /&gt;
+&lt;input class="field rename t-ui" value="Title" aria-label="Rename" /&gt;          &lt;!-- in-place edit inside a .row or the header: border --fg-muted, text does not move --&gt;
+&lt;textarea class="field area t-body" rows="1" placeholder="Reply…" aria-label="Message"&gt;&lt;/textarea&gt;  &lt;!-- borderless, auto-grows, lives inside a surface --&gt;
+```
+
+**Sign-in / one centred task** · `.t-display` title, muted hint 12 below, form 320 wide 32 below, fields 12 apart, a reserved error line.
+```html
+&lt;div class="onboard"&gt;&lt;div class="onboard-col"&gt;
+  &lt;h1 class="t-display onboard-title"&gt;Sign in&lt;/h1&gt;
+  &lt;p class="t-ui onboard-hint"&gt;Use the username and password you chose.&lt;/p&gt;
+  &lt;form class="onboard-form"&gt;
+    &lt;input class="field t-body" placeholder="Username" aria-label="Username" /&gt;
+    &lt;input class="field t-body" type="password" placeholder="Password" aria-label="Password" /&gt;
+    &lt;div class="onboard-actions"&gt;&lt;button class="btn primary t-ui"&gt;&lt;span class="label-swap"&gt;&lt;span&gt;Sign in&lt;/span&gt;&lt;span aria-hidden="true"&gt;Signing in…&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;p class="t-ui danger onboard-err"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/div&gt;&lt;/div&gt;
+```
+
+**Menu** · the only popover and the only shadow. `--bg`, 1px `--border`, `--r`, padding 4, min width 160, max height 360 then scrolls; hangs 4 from its trigger, stays 12 inside the window. Rows 32, padding 8. Keys: ↑ ↓ Home End, typeahead, Esc; focus returns to the trigger.
+```html
+&lt;span class="menu-wrap"&gt;
+  &lt;button type="button" class="btn ghost t-ui" aria-haspopup="menu" aria-expanded="false"&gt;Options&lt;i data-icon="chevron-down"&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class="menu" aria-label="Options"&gt;
+    &lt;div class="menu-heading t-meta" role="presentation"&gt;Model&lt;/div&gt;
+    &lt;button type="button" class="menu-item t-ui" role="menuitemradio" aria-checked="true"&gt;&lt;span class="ellipsis"&gt;Opus 5.5&lt;/span&gt;&lt;i data-icon="check"&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;button type="button" class="menu-item t-ui" role="menuitemradio" aria-checked="false"&gt;&lt;span class="ellipsis"&gt;Sonnet 5.5&lt;/span&gt;&lt;/button&gt;
+    &lt;div class="menu-item menu-info t-ui" role="presentation"&gt;&lt;span class="ellipsis"&gt;Used&lt;/span&gt;&lt;span class="menu-meta"&gt;15%&lt;/span&gt;&lt;/div&gt;
+    &lt;button type="button" class="menu-item t-ui divider" role="menuitem"&gt;&lt;span class="ellipsis"&gt;Rename&lt;/span&gt;&lt;/button&gt;   &lt;!-- .divider = hairline above --&gt;
+    &lt;button type="button" class="menu-item t-ui" role="menuitem"&gt;&lt;span class="ellipsis"&gt;Move to&lt;/span&gt;&lt;i data-icon="chevron-right"&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;button type="button" class="menu-item t-ui danger" role="menuitem"&gt;&lt;span class="ellipsis"&gt;Delete&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/span&gt;
+```
+- Confirm in place, never a dialog: replace the rows with `&lt;div class="menu-q t-ui"&gt;Delete “Title”?&lt;/div&gt;` → **Cancel first and focused** → the action (`.danger` only if destructive).
+
+**Rows and lists** · 36 tall (44 on touch), `--r`, padding 10, gap 8, one line with ellipsis. Selected = weight 500 over the box's ONE `.sel-hl` (first child of the list box); the row itself draws no fill.
+```html
+&lt;nav class="sidebar-list" aria-label="Chats"&gt;&lt;span class="sel-hl" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;section&gt;
+    &lt;h2 class="group-h t-meta"&gt;Recent&lt;/h2&gt;
+    &lt;div class="row selected"&gt;&lt;button type="button" class="row-main t-ui"&gt;&lt;span class="ellipsis"&gt;Pricing page copy&lt;/span&gt;&lt;/button&gt;
+      &lt;span class="menu-wrap"&gt;&lt;button type="button" class="btn ghost t-ui icon more" aria-label="More" aria-haspopup="menu" aria-expanded="false"&gt;&lt;i data-icon="more-horizontal"&gt;&lt;/i&gt;&lt;/button&gt;&lt;div class="menu" aria-label="Chat"&gt;…&lt;/div&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="row"&gt;&lt;button type="button" class="row-main t-ui"&gt;&lt;i data-icon="folder"&gt;&lt;/i&gt;&lt;span class="ellipsis"&gt;Website&lt;/span&gt;&lt;span class="row-dot" role="img" aria-label="Unread"&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="row-children"&gt;&lt;div class="row"&gt;&lt;button type="button" class="row-main t-ui"&gt;&lt;span class="ellipsis"&gt;A child row&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;button type="button" class="more-toggle t-ui"&gt;&lt;span&gt;Show 4 more&lt;/span&gt;&lt;i data-icon="chevron-down"&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/nav&gt;
+&lt;!-- rows as a page's main content: 40 tall, .t-body, a right-aligned time column 72 wide --&gt;
+&lt;section class="project-files"&gt;
+  &lt;h2 class="group-h t-meta"&gt;Files&lt;/h2&gt;
+  &lt;div class="row"&gt;&lt;button type="button" class="row-main t-body"&gt;&lt;i data-icon="file"&gt;&lt;/i&gt;&lt;span class="ellipsis"&gt;brief.pdf&lt;/span&gt;&lt;span class="row-time t-meta"&gt;Yesterday&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/section&gt;
+```
+- After changing which row is `.selected` (or which link has `aria-current="page"`): `Atelier.highlight(box)`. Reordering, adding, removing rows: give each `data-flip="key"` and wrap the change in `Atelier.flip(box, () =&gt; { … })`.
+- `.row-children`: indent 24 with a 1px guide line. Lists show 3 recent then "Show N more" / "Show less".
+
+**Card** · `--bg-card`, 1px `--border`, `--r`, head padding 12 / 16. Line 1 (24 tall): an 18px glyph slot (icon, chevron or loader) + title + muted meta right. Line 2: one muted `.t-ui` line. Hover inside a card = `--bg-surface`.
+```html
+&lt;!-- grid: the whole card is one button. auto-fill, min 280, gap 12 --&gt;
+&lt;div class="cards"&gt;
+  &lt;div class="agent"&gt;&lt;a class="agent-head t-ui" href="#"&gt;&lt;span class="agent-top"&gt;&lt;span class="agent-glyph"&gt;&lt;i data-icon="folder"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="agent-goal t-body ellipsis"&gt;Website&lt;/span&gt;&lt;span class="agent-meta t-ui"&gt;3 chats&lt;/span&gt;&lt;/span&gt;&lt;span class="agent-line ellipsis"&gt;Updated yesterday&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+  &lt;div class="agent new-project"&gt;&lt;button type="button" class="agent-head t-ui"&gt;&lt;span class="agent-top"&gt;&lt;span class="agent-glyph"&gt;&lt;i data-icon="plus"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="agent-goal t-body ellipsis"&gt;New project&lt;/span&gt;&lt;/span&gt;&lt;span class="agent-line ellipsis"&gt;A quiet card: muted until hover&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- stack: gap 8. An expandable card's head is the disclosure --&gt;
+&lt;div class="agents"&gt;
+  &lt;div class="agent"&gt;
+    &lt;button type="button" class="agent-head t-ui" aria-expanded="false" aria-controls="job-1"&gt;
+      &lt;span class="agent-top"&gt;&lt;span class="agent-glyph chev"&gt;&lt;i data-icon="chevron-right"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="agent-goal t-body ellipsis"&gt;Weekly backup&lt;/span&gt;&lt;span class="agent-meta t-ui"&gt;in 12 min&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="agent-line ellipsis"&gt;Every Sunday at 19:00&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="disclose" id="job-1" inert&gt;&lt;div&gt;&lt;div class="job-detail"&gt;
+      &lt;dl class="job-lines t-ui"&gt;&lt;dt&gt;Next run&lt;/dt&gt;&lt;dd&gt;Today 19:00&lt;/dd&gt;&lt;dt&gt;Last run&lt;/dt&gt;&lt;dd&gt;Sun 16 Nov · OK&lt;/dd&gt;&lt;/dl&gt;
+      &lt;div class="prompt-actions"&gt;&lt;button type="button" class="btn ghost t-ui"&gt;Pause&lt;/button&gt;&lt;button type="button" class="btn danger t-ui"&gt;Delete&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="agent"&gt;&lt;div class="agent-head t-ui"&gt;&lt;span class="agent-top"&gt;&lt;span class="agent-glyph" data-loader="working"&gt;&lt;/span&gt;&lt;span class="agent-goal t-body ellipsis"&gt;A running card&lt;/span&gt;&lt;span class="agent-meta t-ui"&gt;2m 14s&lt;/span&gt;&lt;/span&gt;&lt;span class="agent-line ellipsis"&gt;Progress is elapsed time, never a step count&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+- `.agent*` is the generic card (the name is historical). The head decides what the card is: `button.agent-head` acts or discloses · `a.agent-head` navigates · `div.agent-head` is plain information (no hover, no press).
+- The glyph is optional: leave out `.agent-glyph` and both lines start at the card's edge. Line 2 is optional too.
+- The title is one line (`.ellipsis`). A title that must be read whole (a question): `class="agent-goal t-body open"` instead of `ellipsis`; it wraps and the glyph stays on its first line. A line 2 that must wrap (a summary): `&lt;span class="agent-line"&gt;&lt;span class="open"&gt;…&lt;/span&gt;&lt;/span&gt;`.
+- Inside `.job-detail`: `dl.job-lines.t-ui` (label / value, 96px muted label column), or free text as `&lt;p class="t-ui muted"&gt;`, then optional `.prompt-actions`.
+- Time rail (a dated list): `.agents.rail` + `.agent.on` + `&lt;span class="rail-dot"&gt;&lt;/span&gt;&lt;span class="rail-time t-ui"&gt;19:00&lt;/span&gt;` after the card's content. None on phones.
+
+**Empty, failed, loading**
+```html
+&lt;div class="agent state-card empty-state"&gt;&lt;div class="state-text"&gt;&lt;p class="state-title t-body"&gt;No tasks yet&lt;/p&gt;&lt;p class="state-note t-ui"&gt;Ask Hermes to schedule a task.&lt;/p&gt;&lt;/div&gt;&lt;div class="state-actions"&gt;&lt;button type="button" class="btn primary t-ui"&gt;Schedule a task&lt;/button&gt;&lt;button type="button" class="btn ghost t-ui"&gt;History&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p class="state-note t-ui"&gt;No files in this project yet.&lt;/p&gt;
+&lt;p class="state-note t-ui failed"&gt;Couldn’t load the files. &lt;button type="button" class="btn link t-ui"&gt;Try again&lt;/button&gt;&lt;/p&gt;
+&lt;div class="agent skel-card"&gt;&lt;span class="skel-line"&gt;&lt;span class="skel-bar"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="skel-line"&gt;&lt;span class="skel-bar"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+```
+- Empty state: title 500, muted sentence 4 below, buttons 16 below, centred, one grid card wide (full width on phones). Loading = the real shapes at real size (bars 12 tall, breathing), shown only after 150ms and for at least 400ms. Never a spinner.
+
+**Prose** (articles, long copy, an agent's reply) · serif, no container. Blocks 16 apart, headings and bold 600 at the same size, links `--accent` with a 1px underline, quote with a 2px rule, tables in `.t-ui` with row hairlines (wide ones scroll inside `.tw`).
+```html
+&lt;div class="reply t-reply md"&gt;
+  &lt;p&gt;Here are &lt;strong&gt;two calmer directions&lt;/strong&gt;; see the &lt;a href="#"&gt;comparison&lt;/a&gt; and &lt;code&gt;--s6&lt;/code&gt;.&lt;/p&gt;
+  &lt;h3&gt;What changed&lt;/h3&gt;
+  &lt;ul&gt;&lt;li&gt;One accent instead of three&lt;/li&gt;&lt;li&gt;No gradient behind the hero&lt;/li&gt;&lt;/ul&gt;
+  &lt;blockquote&gt;Hierarchy comes from type and spacing, not boxes.&lt;/blockquote&gt;
+  &lt;div class="tw"&gt;&lt;table class="t-ui"&gt;&lt;tr&gt;&lt;th&gt;Option&lt;/th&gt;&lt;th&gt;Hero&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Serif, centred&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;
+  &lt;div class="codeblock"&gt;&lt;div class="codeblock-head"&gt;&lt;span class="t-ui"&gt;css&lt;/span&gt;&lt;div class="msg-actions"&gt;&lt;button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy=".hero { }"&gt;&lt;i data-icon="copy"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;pre class="t-code"&gt;&lt;code&gt;.hero { }&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+- Sans text inside `.md` (`.t-ui`, `.t-body`): set `strong` back to weight 500 (Inter ships 400 and 500 only). Code: `--bg-surface`, no syntax colours.
+- **Claim pill** (kit addition: the status of a fact in research or an article, the only coloured label in the system): right after the sentence, before its citations.
+```html
+&lt;li&gt;Only 4 of 13 apps put an FAQ on the page. &lt;span class="claim verified t-meta"&gt;Verified&lt;/span&gt;&lt;sup&gt;&lt;a href="#src8"&gt;8&lt;/a&gt;&lt;/sup&gt;&lt;/li&gt;
+&lt;!-- &lt;span class="claim unverified t-meta"&gt;Unverified&lt;/span&gt; · &lt;span class="claim contested t-meta"&gt;Contested&lt;/span&gt; · &lt;span class="claim fast t-meta"&gt;Fast&lt;/span&gt; --&gt;
+```
+  A tinted chip: 12/16 `.t-meta`, weight 500, padding 0 4, `--r-sm` corners, 4 after the sentence. The word in its colour on a 14% wash of it: Verified `--done`, Unverified `--caution` on `--caution-wash`, Contested `--danger`, Fast `--fg-muted`. One word, sentence case. Never for other statuses (Running, Failed): those stay plain words.
+
+**Conversation** (chat with an agent) · blocks `.item` 32 apart (`.g1` = 12 for consecutive steps); a new block gets `.enter`.
+```html
+&lt;div class="item"&gt;&lt;div class="user-wrap"&gt;
+  &lt;div class="user t-body"&gt;&lt;div class="user-text"&gt;Make the landing page calmer.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="msg-actions"&gt;&lt;time class="msg-time t-meta muted"&gt;Today 14:05&lt;/time&gt;&lt;button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="…"&gt;&lt;i data-icon="copy"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="item"&gt;&lt;div class="step"&gt;
+  &lt;button type="button" class="step-head t-ui" aria-expanded="false" aria-controls="s-1"&gt;&lt;span class="chev"&gt;&lt;i data-icon="chevron-right"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="ellipsis"&gt;Read the page’s styles · 2m 14s&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="disclose step-body" id="s-1" inert&gt;&lt;div&gt;&lt;p class="step-text t-ui"&gt;Detail text.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="item g1"&gt;&lt;div class="step"&gt;&lt;div class="step-head t-ui static"&gt;&lt;span class="chev-gap"&gt;&lt;/span&gt;&lt;span class="ellipsis" data-shimmer&gt;Searching the web&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="item"&gt;&lt;div class="reply-wrap"&gt;&lt;div class="reply t-reply md"&gt;&lt;p&gt;The reply, in the serif voice.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="msg-actions"&gt;&lt;button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="…"&gt;&lt;i data-icon="copy"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+```
+- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.pick.user-fold` "Show more"). Status inside the bubble: `&lt;div class="t-ui user-status"&gt;Queued&lt;/div&gt;`; failed: `.danger` + `.btn.link` actions. Pictures above the bubble: `div.user-files &gt; button.media.media-lg &gt; img`.
+- Step row = everything that is not the reply: 24 tall, muted, detail indented 26 (`p.step-text.t-ui` or `pre.step-code.t-code`, max 240 tall). Failed = `.step-head.danger`. Consecutive steps fold into one group row "label · 2m 14s".
+- A question from the agent is an inline card, never a modal:
+```html
+&lt;div class="prompt" role="group" aria-label="Question"&gt;
+  &lt;div class="prompt-title t-reply"&gt;Which direction should I build first?&lt;/div&gt;
+  &lt;div class="choice-list" role="radiogroup"&gt;
+    &lt;button type="button" class="choice t-body on" role="radio" aria-checked="true"&gt;&lt;span class="choice-key t-ui"&gt;A&lt;/span&gt;&lt;span class="choice-label"&gt;Serif and centred&lt;/span&gt;&lt;span class="choice-tag t-ui"&gt;Recommended&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="choice t-body" role="radio" aria-checked="false"&gt;&lt;span class="choice-key t-ui"&gt;B&lt;/span&gt;&lt;span class="choice-label"&gt;Sans and left-aligned&lt;/span&gt;&lt;/button&gt;
+    &lt;div class="prompt-actions"&gt;&lt;button type="button" class="btn primary t-ui"&gt;Confirm&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+```
+- File chip: `&lt;a class="file-link t-ui" href="…"&gt;&lt;i data-icon="file"&gt;&lt;/i&gt;&lt;span class="ellipsis"&gt;brief.pdf&lt;/span&gt;&lt;/a&gt;` (32 tall, 1px border). Image: `button.media &gt; img` (`--r`, max 240).
+
+**Viewer** (a picture, video, sound, PDF, web page or text file, full window) · fixed over everything (`--z-viewer`), `--bg`, a 48 bar (name muted, then icon buttons Download and Close), content inside padding 48 / 24 / 24, centred.
+```html
+&lt;div class="viewer" role="dialog" aria-modal="true" tabindex="-1" aria-label="sidebar.png"&gt;
+  &lt;div class="viewer-bar"&gt;&lt;span class="t-ui ellipsis"&gt;sidebar.png&lt;/span&gt;
+    &lt;a class="btn ghost t-ui icon" href="sidebar.png" download aria-label="Download"&gt;&lt;i data-icon="download"&gt;&lt;/i&gt;&lt;/a&gt;
+    &lt;button type="button" class="btn ghost t-ui icon" aria-label="Close"&gt;&lt;i data-icon="x-lg"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;img src="sidebar.png" alt="" /&gt;                              &lt;!-- fits the box, --r --&gt;
+  &lt;!-- or one of:  &lt;video src="clip.mp4" data-player&gt;&lt;/video&gt;          the player (below), as wide as the picture
+                   &lt;audio src="note.m4a" data-player&gt;&lt;/audio&gt;          the player as a 768 card with the waveform
+                   &lt;iframe src="brief.pdf" title="brief.pdf"&gt;&lt;/iframe&gt;   a PDF or a web page: fills the box, --bg-raised + 1px --border, --r
+                   &lt;p class="viewer-note t-ui"&gt;Couldn’t play this video. Download it to watch.&lt;/p&gt;   failed or no preview --&gt;
+&lt;/div&gt;
+```
+- Text and documents: `class="viewer doc"`, then `&lt;div class="viewer-page t-ui"&gt;` (768 wide, padding 24, `--bg-raised`, hairline; `.viewer-page.md` for rendered Markdown, `pre.viewer-page.viewer-text.t-code` for plain text); the page scrolls under the fixed bar.
+- Opens with no animation (it is a new view: the old one is gone at once). The page behind gets `inert`; Esc and Close shut it; focus returns to the thing that opened it; ← → may step to the neighbours (the player's scrub bar keeps ← → for itself while it has focus). A click on the empty backdrop closes a picture. Closing removes the player, which stops it.
+- **Player** (every video and sound, in the viewer or anywhere else; never the browser's own `controls`): write `&lt;video src="…" data-player&gt;&lt;/video&gt;` or `&lt;audio src="…" data-player&gt;&lt;/audio&gt;` and call `Atelier.wire()`, or call `Atelier.player(el)` yourself (returns `{ el, media, toggle, destroy }`). It builds:
+```html
+&lt;div class="player video"&gt;                                     &lt;!-- .player.audio for a sound: no stage, the row is the card --&gt;
+  &lt;div class="player-stage"&gt;&lt;video src="clip.mp4" playsinline preload="metadata"&gt;&lt;/video&gt;&lt;/div&gt;
+  &lt;div class="player-bar"&gt;
+    &lt;button type="button" class="btn ghost t-ui icon player-play" aria-label="Play"&gt;&lt;i data-icon="play"&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;div class="player-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuetext="0:12 of 1:04"&gt;
+      &lt;span class="player-track"&gt;&lt;span class="player-done"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="player-knob"&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;span class="player-time t-meta" aria-hidden="true"&gt;&lt;span&gt;0:12&lt;/span&gt; / &lt;span&gt;1:04&lt;/span&gt;&lt;/span&gt;
+    &lt;button type="button" class="btn ghost t-ui icon player-mute" aria-label="Mute"&gt;&lt;i data-icon="volume"&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;div class="player-vol" role="slider" tabindex="0" aria-label="Volume" aria-valuetext="100%"&gt;
+      &lt;span class="player-track"&gt;&lt;span class="player-done"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="player-knob"&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;button type="button" class="btn ghost t-ui icon player-full" aria-label="Full screen"&gt;&lt;i data-icon="full-screen"&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+```
+  - One row of 32 controls (36 on touch): Play / Pause in `--fg` (the main control, like Send; icon and label swap at once), the scrub bar (fills the room, `--s2` either side), time / length in `.t-meta` muted with tabular figures, Mute / Unmute, a 72 volume bar, Full screen (video only; hidden where the browser cannot). The volume bar is left out on touch (the phone's buttons) and when it would leave the scrub bar under 216 (3 × `--rail-w`); `.player.narrow`.
+  - Scrub bar: a 4 high rail in `--bg-selected` filling with `--fg` as it plays; the volume bar fills with `--fg-muted` (the quieter one). A sound draws its **waveform** instead (like a voice note): 2 px bars 2 apart, 24 high at most, `--fg-muted`, turning `--fg` as it plays; the kit reads the loudness from the file in the browser (same origin, up to 16 MB) or from `data-peaks="0.2,0.8,…"` (0–1 numbers, any count); until then the bars are a flat 2 px line. A 12 `--fg` knob fades in on hover, keyboard focus and drag (always shown on touch).
+  - Video: on the page as wide as its picture (at least 320, at most the box), `--r`, `--bg-surface` until the first frame; the row `--s2` under it, as wide as the video; the pair is centred and a big video shrinks to fit. Click the video = play / pause, double-click = full screen (the whole player goes full screen on `--bg` with padding 24; the row stays). iPhone: full screen is the system's own player (the only way it allows).
+  - Sound: a 768 card (`--bg-raised`, 1px `--border`, `--r`, padding 7 → 48 tall; 52 on touch) holding the row.
+  - Keys: Tab reaches each control. Scrub bar: ← → 5 s, ↑ ↓ too, Page Up / Down 30 s, Home / End. Volume: ← → 10 %, Home = silent, End = full. Anywhere in the player: Space or K play / pause (Space on a focused button presses that button), M mute, F full screen.
+  - States: loading = time `0:00 / 0:00`, the rail empty, the video box `--bg-surface` · playing (Pause shown) · paused · ended (Play shown; Play starts again from the top) · muted (`mute` icon, volume bar empty) · failed = the player turns into the `.viewer-note` line ("Couldn’t play this video. Download it to watch." / "Couldn’t play this sound. Download it to listen.") and fires a bubbling `playerfail` event. Never autoplays with sound. The playhead is redrawn every frame only while playing; nothing runs while paused.
+- Video, sound (the player) and iframe are a kit addition (part 7 of `atelier.css`, `Atelier.player` in `atelier.js`); Atelier itself shows pictures and its own PDF pages.
+
+**Composer** (the message box) · `--bg-raised`, 1px `--border`, `--r-input` 12, padding 8; grows to 8 lines then scrolls.
+```html
+&lt;div class="composer-stack"&gt;
+  &lt;div class="composer"&gt;
+    &lt;div class="composer-field"&gt;
+      &lt;textarea class="field area t-body" rows="1" placeholder="Reply…" aria-label="Message"&gt;&lt;/textarea&gt;
+      &lt;button type="button" class="btn ghost t-ui icon send" aria-label="Send"&gt;&lt;i data-icon="enter"&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="composer-row"&gt;
+    &lt;button type="button" class="btn ghost t-ui icon attach" aria-label="Attach files"&gt;&lt;i data-icon="paperclip"&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn ghost t-ui pick"&gt;&lt;span class="ellipsis"&gt;Opus 5.5&lt;/span&gt;&lt;i data-icon="chevron-down"&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;span class="grow"&gt;&lt;/span&gt;&lt;span class="t-meta muted"&gt;62%&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+```
+- Docked under a conversation: wrap it in `div.composer-wrap` after `.scroller` (section 8). Attachments: `div.thumbs` inside `.composer` before the field (images 96 × 96, files as chips, ✕ = `button.thumb-x`).
+
+**Feedback**
+```html
+&lt;div class="banner t-ui"&gt;&lt;span class="dot"&gt;&lt;/span&gt; Reconnecting…&lt;/div&gt;      &lt;!-- one centred line on --bg-surface, ≥ 36 tall; pushes the page down --&gt;
+&lt;script&gt;Atelier.toast('Saved to Downloads'); Atelier.toast('Couldn’t save', true)&lt;/script&gt;
+```
+- Toast: inverted, text only, one at a time, 3s (failure 5s), bottom centre. Only for a result the screen would not show otherwise. Errors that belong to a place are written in that place (`.danger` text).
+
+**Phone tab bar** (apps with 2–5 destinations; replaces the sidebar ≤767px) · 56 tall, icon only, the current tab on a 56 × 36 pill that slides.
+```html
+&lt;nav class="tabbar" aria-label="Main" style="--tab-i:0;--tabs:3"&gt;&lt;span class="tab-glide" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;button type="button" class="tab" aria-label="Chats" aria-current="page"&gt;&lt;span class="tab-pill"&gt;&lt;i data-icon="chats"&gt;&lt;/i&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="tab" aria-label="Projects"&gt;&lt;span class="tab-pill"&gt;&lt;i data-icon="folder"&gt;&lt;/i&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="tab" aria-label="Tasks"&gt;&lt;span class="tab-pill"&gt;&lt;i data-icon="tasks"&gt;&lt;/i&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/nav&gt;
+```
+- The root gets `class="app has-tabs"`; on tap: `Atelier.tab(bar, index)` and move `aria-current`. It shows only ≤767px; keep it in the markup always.
+
+**`Atelier.*` at a glance**: `wire(scope?)` · `icon(name)` → svg string · `loader(state, tone?)` → markup · `logo(pct?)` · `toast(text, failed?)` · `menu(trigger, pop, { align })` / `closeMenu()` · `disclose(body, open)` · `swap(el, text)` (a label changes words; a lone number rolls) · `shimmer(el, text?, on?)` · `highlight(box)` · `flip(box, mutate)` · `fadeIn(el)` (a view you switched to) · `rise(el)` (a block added after first paint; unhides it) · `exit(el, { lift, keep })` → promise (a block leaving, then removed or hidden) · `tab(bar, i)` · `chip(row, chip)` · `write(el, text)` (streamed text) · `copy(btn, text)` · `token(name)`, `tokenPx(name)`, `tokenMs(name)`.
+
+## 8. Pages
+
+Everything lives in ONE centred column, `--column-w` 768, inside the shell below. The window's top bar is the only thing at the window's edges. No full-width bands, no second column of content, no hero image unless the owner supplies one.
+
+**A. Site, landing page, article, docs, settings** (no sidebar)
+```html
+&lt;div class="app"&gt;&lt;div class="pane"&gt;&lt;main class="main"&gt;
+  &lt;header class="header"&gt;&lt;div class="header-in"&gt;
+    &lt;a class="title t-ui" href="#top"&gt;Product name&lt;/a&gt;
+    &lt;span class="pg-grow"&gt;&lt;/span&gt;
+    &lt;a class="btn ghost t-ui pg-wide-only" href="#pricing"&gt;Pricing&lt;/a&gt;
+    &lt;a class="btn ghost t-ui" href="#docs"&gt;Docs&lt;/a&gt;
+  &lt;/div&gt;&lt;/header&gt;
+  &lt;div class="scroller"&gt;&lt;div class="col" id="top"&gt;
+    &lt;section class="pg-hero"&gt;
+      &lt;h1 class="t-display"&gt;One calm sentence that says what it is&lt;/h1&gt;
+      &lt;p class="t-body"&gt;One muted sentence that says who it is for.&lt;/p&gt;
+      &lt;div class="pg-actions"&gt;&lt;a class="btn primary t-ui" href="#start"&gt;Get started&lt;/a&gt;&lt;a class="btn ghost t-ui" href="#how"&gt;How it works&lt;/a&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="pg-sec" id="how"&gt;
+      &lt;h2 class="t-body"&gt;Section heading&lt;/h2&gt;
+      &lt;p class="t-ui"&gt;One muted sentence under it.&lt;/p&gt;
+      &lt;div class="cards"&gt;…cards (section 7)…&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="pg-sec"&gt;
+      &lt;h2 class="t-body"&gt;Longer copy&lt;/h2&gt;
+      &lt;div class="t-reply md"&gt;&lt;p&gt;Paragraphs, lists, quotes and tables in the serif voice.&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;footer class="pg-foot t-meta"&gt;&lt;span&gt;© 2026 Name&lt;/span&gt;&lt;a class="btn text t-meta" href="#"&gt;Privacy&lt;/a&gt;&lt;/footer&gt;
+  &lt;/div&gt;&lt;/div&gt;
+&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;
+```
+`page.css` for it (copy as is; tokens only):
+```css
+.header::before { background: linear-gradient(var(--bg) calc(100% - var(--s3)), transparent); } /* links sit in the bar: solid behind them, then the fade */
+.pg-grow { flex: 1; }
+.pg-hero { display: flex; flex-direction: column; align-items: center; padding-top: var(--s7); text-align: center; }
+.pg-hero &gt; h1 { text-wrap: balance; }
+.pg-hero &gt; p { margin-top: var(--s3); color: var(--fg-muted); text-wrap: balance; }
+.pg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s6); }
+.pg-sec { padding-top: var(--s7); }
+.pg-sec &gt; h2 { font-weight: 500; }
+.pg-sec &gt; h2 + p { margin-top: var(--s1); color: var(--fg-muted); }
+.pg-sec &gt; h2 ~ :is(.cards, .agents, .md, .tw, form, dl, img, .codeblock) { margin-top: var(--s4); }
+.pg-sub { padding: var(--s5) 0 var(--s2); color: var(--fg-muted); font-weight: 400; }             /* h3.t-meta: a small label above a group */
+.pg-form { display: flex; flex-direction: column; gap: var(--s3); max-width: var(--login-w); }
+.pg-form &gt; .btn { align-self: flex-start; }
+.pg-form-msg { min-height: var(--lh-ui); color: var(--fg-muted); }                                 /* always there, so nothing jumps; add .danger for an error */
+.pg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s7); padding-top: var(--s5); border-top: var(--line) solid var(--border); color: var(--fg-muted); }
+.pg-img { border-radius: var(--r); background: var(--bg-surface); }
+@media (max-width: 767px) { .pg-wide-only { display: none; } }
+```
+
+| you need | use |
+|---|---|
+| the page's title (one per page) | `h1.t-display`, centred, balanced |
+| a sentence under the title | `p.t-body`, muted, 12 below |
+| the main action | ONE `.btn.primary` per screenful: the hero's main action; a form's submit further down may be primary too (never two in sight together). Everything else `.btn.ghost`; inline `.btn.link` |
+| a section | `section.pg-sec`: `h2.t-body` (500) + one muted `p.t-ui`; sections 48 apart |
+| a small label above a group | `h3.pg-sub.t-meta`, or `h2.group-h.t-meta` above rows |
+| features, products, links, plans | `.cards &gt; .agent`: title + ONE muted line; an 18px icon only if the set has the right one |
+| things with details, FAQ, steps | `.agents &gt; .agent` with a disclosure head; a FAQ: wrapping title, no line 2, the answer as `p.t-ui.muted` in `.job-detail` |
+| a list of items, files, links | `.row` list under a `.group-h` |
+| facts, specs, prices, key / value | `dl.job-lines.t-ui`, or a `table.t-ui` in `.md &gt; .tw` |
+| paragraphs, an article, a quote | `div.t-reply.md` (testimonial = its `blockquote`) |
+| a form | `form.pg-form` (below): `input.field.t-body` 12 apart, placeholder + `aria-label`, the button under them, one reserved message line |
+| a picture, a screenshot | `img.pg-img`, full column width at most; no shadow, no frame |
+| a number, a status, a tag | plain text: `.t-ui` or `.t-meta`, muted, joined with " · ". No badges, no pills, no big stats, no status colours (`.danger` only for a failure: "Not running"). One exception: the status of a claim in an article is a claim pill (section 7, Prose) |
+| tags or facts of one item | `dl.job-lines.t-ui`: `&lt;dt&gt;Tags&lt;/dt&gt;&lt;dd&gt;calm · serif · landing page&lt;/dd&gt;`; a filter by tag is a menu of `menuitemcheckbox` rows |
+| progress of a long job (an upload) | the working label + the number: `&lt;span data-shimmer&gt;Uploading…&lt;/span&gt; &lt;span class="t-ui muted"&gt;&lt;span&gt;2&lt;/span&gt; of 5 · &lt;span&gt;56%&lt;/span&gt;&lt;/span&gt;`, each number in its own span, changed with `Atelier.swap(span, '57%')` (one number per span rolls); a failure in place as `.danger` text, or `Atelier.toast(text, true)` when it has no place. No progress bar |
+| numbered steps (how to do something) | `dl.job-lines.t-ui` with `&lt;dt&gt;1&lt;/dt&gt;&lt;dd&gt;Open WhatsApp…&lt;/dd&gt;`, or an `ol` inside `.md` |
+| a picture, video, PDF or page opened big | the viewer (section 7) |
+| a video or a sound anywhere (a voice note, a clip on a page) | the player: `&lt;video data-player&gt;` / `&lt;audio data-player&gt;` (section 7, Viewer). Never the browser's `controls` |
+| a notice | `.banner.t-ui` at the top, or `p.state-note.t-ui` in place |
+| navigation | 1–3 ghost links in the bar (hide extras on phones with `.pg-wide-only`); more than that needs skeleton B |
+| the brand | the name as `a.title.t-ui` in the bar. The ring-and-letter mark is per product and comes from the owner |
+
+A form on such a page (sign-up, contact):
+```html
+&lt;form class="pg-form" novalidate&gt;
+  &lt;input class="field t-body" type="email" placeholder="you@example.com" aria-label="Email address" /&gt;
+  &lt;button type="submit" class="btn primary t-ui"&gt;&lt;span class="label-swap"&gt;&lt;span&gt;Join the waitlist&lt;/span&gt;&lt;span aria-hidden="true"&gt;Joining…&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;p class="t-ui pg-form-msg" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/form&gt;
+```
+- Pending: `disabled` + `aria-busy="true"` on the button and move `aria-hidden` to the other label (the button keeps its width), for at least 400ms. Error: the message line gets `.danger` and says what is wrong and what to do. Success: say it in the same line; no toast, no modal.
+
+**B. App, tool, dashboard** (sidebar; tab bar on phones)
+```html
+&lt;div class="app has-tabs"&gt;
+  &lt;aside class="sidebar" aria-label="Navigation"&gt;
+    &lt;div class="sidebar-top"&gt;&lt;span class="sel-hl" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;a class="btn ghost t-ui side-nav" href="#" aria-current="page"&gt;&lt;i data-icon="chats"&gt;&lt;/i&gt;Chats&lt;/a&gt;
+      &lt;a class="btn ghost t-ui side-nav" href="#"&gt;&lt;i data-icon="folder"&gt;&lt;/i&gt;Projects&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;nav class="sidebar-list" aria-label="Recent"&gt;&lt;span class="sel-hl" aria-hidden="true"&gt;&lt;/span&gt;…rows (section 7)…&lt;/nav&gt;
+    &lt;div class="sidebar-foot"&gt;&lt;button type="button" class="btn ghost brand-btn" aria-label="Account"&gt;&lt;span data-logo&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;/aside&gt;
+  &lt;div class="pane"&gt;&lt;main class="main"&gt;
+    &lt;header class="header"&gt;&lt;div class="header-in"&gt;&lt;button type="button" class="title t-ui"&gt;Page or item name&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+    &lt;div class="scroller"&gt;&lt;div class="col"&gt;…content…&lt;/div&gt;&lt;/div&gt;
+    &lt;!-- optional dock: &lt;div class="composer-wrap"&gt;…composer…&lt;/div&gt; --&gt;
+  &lt;/main&gt;&lt;/div&gt;
+  &lt;nav class="tabbar" aria-label="Main"&gt;…tabs (section 7)…&lt;/nav&gt;
+&lt;/div&gt;
+```
+- Sidebar 240, paper, 1px right border, hidden ≤767px (the tab bar takes over). The bar is 48 tall and floats: content scrolls under it. `.col` = the 768 column with padding 72 / 24 / 32.
+- **List page** (Tasks, Projects): no bar title. Inside `.scroller`:
+  ```html
+  &lt;div class="greeting-box tasks-box list-head"&gt;&lt;h1 class="greeting t-display"&gt;Projects&lt;/h1&gt;&lt;/div&gt;
+  &lt;div class="col page-lists"&gt;&lt;div class="jobs"&gt;
+    &lt;section&gt;&lt;h2 class="group-h t-meta"&gt;Today · 2 of 4 done&lt;/h2&gt;&lt;div class="agents"&gt;…cards…&lt;/div&gt;&lt;/section&gt;
+  &lt;/div&gt;&lt;/div&gt;
+  ```
+  The label is optional (then the cards go straight into `.col.page-lists`, as `.agents` or `.cards`); either way the first card sits 60 under the title.
+- **Start page**: a big serif greeting + a 3-line composer, the pair vertically centred, 40 between them (`--title-gap`).
+- **Detail page**: the bar's left holds only the name (`button.title.t-ui`, renames in place); in a parent: `button.title.crumb.t-ui` + `span.crumb-sep.t-ui` "/" + the name.
+- **Viewer** (file, image, video, page): section 7. Full window on `--bg`, a 48 bar (name muted, Download, Close), Esc closes, focus returns to the opener. Video and sound play in the kit's player (`data-player`), never with the browser's controls.
+
+**C. One centred task** (sign-in, confirm, 404): `div.onboard &gt; div.onboard-col` from section 7, alone in `&lt;body&gt;`.
+
+The shell scrolls inside `.scroller` (the page itself never scrolls). In-page links (`href="#id"`) work. A print-style document that must scroll as a whole: `html, body { height: auto }` and no `.app`.
+
+## 9. Phone and touch
+
+- **Phone details**: the tab bar sits `--tabbar-foot` (home-indicator inset + 8) up from the edge; the logo is 28 (`--logo`); on touch every menu's rows read 16 (`--fs-field`), one menu look everywhere.
+- **Bottom sheet** (Atelier `Sheet.tsx`; phones only, e.g. a step group's steps): what expands in place on desktop opens as a sheet on a phone. `.sheet-wrap` (fixed, `--z-sheet`) holds `.sheet-scrim` (`--scrim`: warm black 32% light / black 56% dark, fades in) and `.sheet` at the bottom edge: `--bg-raised`, `--r-input` top corners, content-sized up to `--sheet-max-h` (visible height less 48), `env(safe-area-inset-bottom)` under it. Inside: `.sheet-grip` (36 × 4 pill, `--bg-selected`), `.sheet-head` (48: `.sheet-title` t-body 500 `--fg`, centred, no close button), `.sheet-body` (gutter sides, scrolls, `overscroll-behavior: contain`; content at `--fs-body`). Slides up via `@starting-style` (`--dur-in`, `--ease-soft`), out on close (`--dur`). Closes on a scrim tap, Esc, system back, or a drag down (1:1, `.dragging` = no transition; past 25% of its height or a flick closes, less springs back). `role="dialog"` `aria-modal`, `aria-labelledby` the title, focus in and back to the opener, the page behind `inert`.
+
+- ≤767px: no sidebar; `nav.tabbar` with icon-only tabs (20px, muted; current `--fg` on a 56 × 36 `--bg-surface` pill that slides), 56 tall + safe area, `--bg`, no line. A detail page has no tab bar: a boxed Back button (control height, `--bg-raised`, 1px border, `chevron-left`) top left.
+- `pointer: coarse`: **one control size**: buttons, menu rows, header title = 36. Smaller controls get an invisible 44 hit area (`::after { inset: var(--hit) }`), never a bigger box; neighbours' areas meet at the seam, never overlap. Sidebar and main list rows 44; step rows stay 24; cards keep 8 gaps.
+- Risky pairs sit further apart on touch: Allow / Deny and Cancel / Send 12, a menu's Cancel / Delete 8.
+- Side margin 16 (the input box keeps 24). A list page's big title (`.greeting-box.list-head`) sits in the middle of the free space above its list: 80 above, 80 below.
+- Never focus a field automatically on touch (the keyboard must not pop up). Return makes a new line; the Send button sends.
+- `touch-action: manipulation` everywhere; no tap highlight; safe-area insets on the tab bar, sidebar foot and dock.
+
+## 10. Copy
+
+- Sentence case, short, verbs: "New chat", "Sign in", "Copy", "Try again". One verb per action across the app.
+- Failure = what failed, then what to do: "Couldn’t delete the chat. You’re offline." Empty = what is missing + the next step.
+- Pending = one word + `…` (the single character): "Sending…", "Saving…".
+- Confirm names the thing: Delete “Title”? → Cancel / Delete.
+- Times: "Today 14:05", "Tomorrow 09:00", "Sun 19:00", "in 12 min"; durations "2m 14s". Meta joins with " · ".
+- Placeholders are conversational. Icon-only buttons have an `aria-label`. Typographic quotes and apostrophes (“ ” ’).
+
+## 11. Before you say done
+
+- [ ] `atelier.css` and `atelier.js` untouched; the kit folder is in the project, nothing loads from and4az.github.io/atelier-design.
+- [ ] No raw values in your CSS or inline styles: every colour, size, radius, time is a token; every text has one `.t-*` class.
+- [ ] Built from the classes above; anything new is composed from tokens and named to the owner.
+- [ ] One primary button at most; no emoji, tooltip, uppercase label, badge, extra shadow, new colour, new font weight or size.
+- [ ] Sans never above weight 500; serif only for `.t-display` and `.t-reply`.
+- [ ] Hover, pressed, focus-visible, disabled, pending, empty, failed and loading states exist where the thing can be in them.
+- [ ] State changes animate with the tokens; nothing moves on first paint; reduced motion still works.
+- [ ] Looked at in light, dark and 390px wide: no sideways scroll, text fields 16px on touch, finger targets ≥ 44 through hit areas.
+- [ ] Measured, not eyeballed: gaps and sizes read with `getBoundingClientRect` match the tokens.
+- [ ] Icons: only the set in section 4, through `data-icon`. A missing icon means no icon.
+</pre>
+      </div>
+    </main>
+  </div>
+</div>
+
+<template id="phone-demo">
+  <div class="app has-tabs">
+    <div class="pane"><main class="main">
+      <div class="scroller">
+        <div class="greeting-box list-head"><h1 class="greeting t-display" id="phone-title">Chats</h1></div>
+        <div class="col page-lists">
+          <div class="agents" style="margin-top:0">
+            <div class="agent"><button type="button" class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph"><i data-icon="folder"></i></span><span class="agent-goal t-body ellipsis">Website</span></span><span class="agent-line ellipsis">3 chats · Yesterday</span></button></div>
+            <div class="agent"><button type="button" class="agent-head t-ui"><span class="agent-top"><span class="agent-glyph"><i data-icon="folder"></i></span><span class="agent-goal t-body ellipsis">Brand refresh</span></span><span class="agent-line ellipsis">1 chat · 2 min ago</span></button></div>
+          </div>
+        </div>
+      </div>
+    </main></div>
+    <nav class="tabbar" aria-label="Main" style="--tab-i:1;--tabs:5"><span class="tab-glide" aria-hidden="true"></span>
+      <button type="button" class="tab" aria-label="New chat"><span class="tab-pill"><i data-icon="plus"></i></span></button>
+      <button type="button" class="tab" aria-label="Chats" aria-current="page"><span class="tab-pill"><i data-icon="chats"></i></span></button>
+      <button type="button" class="tab" aria-label="Projects"><span class="tab-pill"><i data-icon="folder"></i><span class="row-dot"></span></span></button>
+      <button type="button" class="tab" aria-label="Tasks"><span class="tab-pill"><i data-icon="tasks"></i></span></button>
+      <button type="button" class="tab" aria-label="Kanban"><span class="tab-pill"><i data-icon="kanban"></i></span></button>
+    </nav>
+  </div>
+</template>
+
+<script src="atelier.js"></script>
+<script>
+(() => {
+  const A = Atelier
+  const $ = (s, r = document) => r.querySelector(s)
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)]
+  const params = new URLSearchParams(location.search)
+  const tpl = $('#phone-demo')
+  if (params.get('theme')) document.documentElement.dataset.theme = params.get('theme') // the phone frame takes the page's forced theme
+
+  if (params.has('phone')) {
+    document.body.replaceChildren(tpl.content.cloneNode(true))
+    A.wire(document.body)
+    const bar = $('.tabbar'), names = ['New chat', 'Chats', 'Projects', 'Tasks', 'Kanban']
+    $$('.tab', bar).forEach((t, i) => t.addEventListener('click', () => { A.tab(bar, i); $('#phone-title').textContent = names[i] }))
+    return
+  }
+
+  // ---- generated specimens ----
+  const COLOURS = [
+    ['Surfaces: a ladder, lightest to darkest in light mode', [
+      ['--bg-raised', 'Inputs: composer, fields, the tray'], ['--bg', 'Paper: canvas, sidebar, menus; the text of an inverted fill'],
+      ['--bg-card', 'Every card’s fill, under a 1px --border; hover on paper points here'],
+      ['--bg-surface', 'Your bubble, the selection highlight, code, prompt card, banner'], ['--bg-selected', 'Pressed, an open trigger, a picked choice, text selection'],
+    ]],
+    ['Text', [['--fg', 'Text; the inverted fill, focus ring, logo, unread dot'], ['--fg-muted', 'Meta, steps, placeholders, icons']]],
+    ['Lines', [['--border', 'Every 1px border and divider']]],
+    ['Signals: one job each', [
+      ['--accent', 'Links, the drop zone, memory and skill events, the marked-for-later dot'], ['--danger', 'Destructive labels and error text'],
+      ['--done', 'A finished helper’s tick'], ['--claude', 'A working Claude Code loader'],
+    ]],
+  ]
+  const hex = (theme, name) => {
+    const probe = Object.assign(document.createElement('i'), { hidden: true })
+    probe.dataset.theme = theme
+    probe.style.color = `var(${name})`
+    document.body.appendChild(probe)
+    const c = getComputedStyle(probe).color
+    probe.remove()
+    const n = c.match(/[\d.]+/g).map(Number)
+    const rgb = c.startsWith('color(') ? n.slice(0, 3).map((v) => Math.round(v * 255)) : n.slice(0, 3)
+    return '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase()
+  }
+  $('#swatches').innerHTML = COLOURS.map(([group, list]) => `<h3 class="ds-sub t-meta">${group}</h3><div class="ds-swatches">` + list.map(([name, use]) => `<div class="ds-swatch"><i style="background: var(${name})"></i><span class="t-ui">${name}</span><span class="t-code muted">${hex('light', name)} / ${hex('dark', name)}</span><span class="t-meta muted">${use}</span></div>`).join('') + '</div>').join('')
+
+  const TYPES = [
+    ['t-display', 'Good evening, Andraž', 'Serif. The big page title and the greeting. Nothing else'],
+    ['t-reply', 'The agent’s reply, set in the serif voice.', 'Serif. Replies and the question on a prompt card. Bold and headings 600'],
+    ['t-body', 'Your message, the composer, a card’s title.', 'Sans. Messages, the composer, card titles, sign-in'],
+    ['t-ui', 'Rows, menus, buttons, steps, notes.', 'Sans. The interface. 500 for buttons, titles and the selected row'],
+    ['t-meta', 'Section labels, counters, times', 'Sans. Text that steps back; never something you must read to decide'],
+    ['t-code', 'const calm = true', 'System mono. Code blocks, inline code, tool output'],
+  ]
+  $('#types').innerHTML = TYPES.map(([cls, sample, use]) => `<div class="ds-type"><span class="${cls}">${sample}</span><span class="t-ui muted" data-type="${cls}">${use}</span></div>`).join('')
+  const typeSpecs = () => $$('[data-type]').forEach((el) => {
+    const s = getComputedStyle(el.previousElementSibling)
+    el.innerHTML = `<span class="t-code">.${el.dataset.type} · ${parseFloat(s.fontSize)} / ${parseFloat(s.lineHeight)}</span><br />${TYPES.find((t) => t[0] === el.dataset.type)[2]}`
+  })
+  typeSpecs()
+  addEventListener('resize', typeSpecs)
+
+  $('#scale').innerHTML = [1, 2, 3, 4, 5, 6, 7].map((n) => `<span class="t-code">--s${n}</span><span class="muted">${A.tokenPx(`--s${n}`)}</span><span class="ds-bar" style="width: var(--s${n})"></span>`).join('')
+  $('#icon-grid').innerHTML = Object.keys(A.ICONS).map((n) => `<div class="ds-icon"><span>${A.icon(n)}</span><span>${n}<br />${A.ICONS[n][0]} px</span></div>`).join('')
+
+  const MOTION = [
+    ['--dur-fast', '--ease', 'Hover and press coming in'], ['--dur', '--ease', 'Hover going out, every exit, a menu opening'],
+    ['--dur-in', '--ease-soft', 'Every entrance, move, glide, disclosure'], ['--dur-word', '--ease-soft', 'A streamed word fading in'], ['--loop', '--ease-loop', 'The one working tempo'],
+  ]
+  $('#motion-tokens').innerHTML = MOTION.map(([d, e, use]) => `<span><span class="t-code">${d}</span> <span class="muted" data-ms="${d}"></span></span><span class="t-code muted">${e}</span><div><span class="ds-track" data-track="${d}|${e}"><span class="ds-puck"></span></span><span class="t-meta muted">${use}</span></div>`).join('')
+  const msLabels = () => $$('[data-ms]').forEach((el) => { el.textContent = `${A.tokenMs(el.dataset.ms)} ms` })
+  msLabels()
+  $('#motion-play').addEventListener('click', () => $$('[data-track]').forEach((t) => {
+    const [d, e] = t.dataset.track.split('|'), puck = t.firstElementChild
+    puck.animate([{ transform: 'none' }, { transform: `translateX(${t.offsetWidth - puck.offsetWidth}px)` }], { duration: A.tokenMs(d), easing: A.token(e), fill: 'forwards' })
+  }))
+
+  $$('[data-loader]').forEach((el) => { el.innerHTML = A.loader(el.dataset.loader, el.dataset.tone) })
+  $('#flow-demo').innerHTML = A.flow()
+  $('#tray-glyph').innerHTML = A.flow() + `<span class="loader-blend">${A.loader('done')}</span>`
+  $$('[data-shimmer]').forEach((el) => A.shimmer(el))
+  $('#logo-plain').innerHTML = A.logo()
+  $('#logo-meter').innerHTML = A.logo(35)
+  $('#brand').innerHTML = A.logo(35)
+  $('#meter-play').addEventListener('click', () => { const p = Math.round(Math.random() * 100); A.meter($('#logo-meter svg'), p); A.meter($('#brand svg'), p) })
+  const frameSrc = () => `${location.pathname.split('/').pop() || ''}?phone${document.documentElement.dataset.theme ? `&theme=${document.documentElement.dataset.theme}` : ''}`
+  $('#phone-frame').src = frameSrc()
+
+  // ---- the page's own sidebar: one row per section, the highlight follows the scroll ----
+  const nav = $('#nav'), scroller = $('#scroller')
+  // The machine version: the same system as plain text, one block per section of the text.
+  const machineText = $('#machine-src').textContent
+  $('#machine-src').remove()
+  const slug = (t) => 'm-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const parts = machineText.split(/\n(?=## )/)
+  for (const [i, part] of parts.entries()) {
+    const title = i === 0 ? 'What this is' : part.slice(3, part.indexOf('\n')).replace(/^\d+\.\s*/, '').replace(/\s*\(.*$/, '')
+    const sec = Object.assign(document.createElement('section'), { className: 'ds-sec ds-m', id: slug(title) })
+    sec.dataset.group = 'Machine version'
+    sec.dataset.title = title
+    const pre = Object.assign(document.createElement('pre'), { className: 't-code ds-machine', textContent: part.trim() })
+    sec.appendChild(pre)
+    $('#machine-secs').appendChild(sec)
+  }
+  $('#machine-size').textContent = `${Math.round(machineText.length / 1024)} KB · about ${(Math.round(machineText.length / 400) * 100).toLocaleString('en')} tokens`
+  if (location.protocol === 'file:') $('#machine-raw').hidden = true
+  let machine = params.has('machine')
+  const secs = () => $$('.ds-sec', machine ? $('#machine') : $('#doc'))
+  const buildNav = () => {
+    $$(':scope > :not(.sel-hl)', nav).forEach((el) => el.remove())
+    let group = ''
+    for (const sec of secs()) {
+      if (sec.dataset.group !== group) { group = sec.dataset.group; nav.insertAdjacentHTML('beforeend', `<h2 class="group-h t-meta">${group}</h2>`) }
+      nav.insertAdjacentHTML('beforeend', `<div class="row" data-for="${sec.id}"><a class="row-main t-ui" href="#${sec.id}"><span class="ellipsis">${sec.dataset.title ?? $('h2', sec).textContent}</span></a></div>`)
+    }
+  }
+  const select = (id, cut) => {
+    for (const r of $$('.row', nav)) r.classList.toggle('selected', r.dataset.for === id)
+    A.highlight(nav, { cut })
+  }
+  const current = () => {
+    const all = secs()
+    const top = scroller.getBoundingClientRect().top + A.tokenPx('--header-h') + A.tokenPx('--s7')
+    let id = all[0].id
+    for (const sec of all) if (sec.getBoundingClientRect().top <= top) id = sec.id
+    if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) id = all.at(-1).id
+    return id
+  }
+  let shown = ''
+  const follow = (cut) => { const id = current(); if (id !== shown) select((shown = id), cut) }
+  scroller.addEventListener('scroll', () => follow(false), { passive: true })
+  const setMode = (on, first) => {
+    machine = on
+    $('#doc').hidden = on
+    $('#machine').hidden = !on
+    $('#mode').setAttribute('aria-pressed', String(on))
+    $('#mode').setAttribute('aria-expanded', String(on)) // the pressed look of an open trigger
+    $('#slow').hidden = on
+    buildNav()
+    shown = ''
+    if (!first) {
+      scroller.scrollTop = 0
+      A.fadeIn(on ? $('#machine') : $('#doc'))
+      history.replaceState(null, '', on ? '?machine' : location.pathname)
+      follow(true)
+    }
+  }
+  $('#mode').addEventListener('click', () => setMode(!machine))
+  $('#machine-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(machineText) } catch { return A.toast('Couldn’t copy', true) }
+    const label = $('span', $('#machine-copy'))
+    A.swap(label, 'Copied')
+    setTimeout(() => A.swap(label, 'Copy all'), 1500)
+  })
+  setMode(machine, true)
+
+  // ---- rows demo: selection glide + list motion ----
+  const side = $('#side'), rows = $('#side-rows')
+  const rowHtml = (id, title) => `<div class="row" data-flip="${id}"><button type="button" class="row-main t-ui"><span class="ellipsis">${title}</span></button><span class="menu-wrap"><button type="button" class="btn ghost t-ui icon more" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for ${title}" data-align="end"><i data-icon="more-horizontal"></i></button><div class="menu" aria-label="Actions"><button type="button" class="menu-item t-ui" role="menuitem"><span class="ellipsis">Rename</span></button><button type="button" class="menu-item t-ui danger" role="menuitem"><span class="ellipsis">Delete</span></button></div></span></div>`
+  rows.innerHTML = [['a', 'Landing page ideas'], ['b', 'Pricing table review'], ['c', 'Onboarding copy']].map(([id, t]) => rowHtml(id, t)).join('')
+  rows.firstElementChild.classList.add('selected')
+  const pick = (el) => {
+    $$('.row.selected', side).forEach((r) => r.classList.remove('selected'))
+    $$('[aria-current]', side).forEach((r) => r.removeAttribute('aria-current'))
+    if (el.matches('[data-nav]')) el.setAttribute('aria-current', 'page')
+    else el.closest('.row').classList.add('selected')
+    $$('.sel-hl', side).forEach((m) => A.highlight(m.parentElement))
+  }
+  side.addEventListener('click', (e) => { const el = e.target.closest('.row-main, [data-nav]'); if (el) pick(el) })
+  const list = $('.sidebar-list', side)
+  let made = 0
+  $('#flip-bump').addEventListener('click', () => A.flip(list, () => rows.prepend(rows.lastElementChild)))
+  $('#flip-add').addEventListener('click', () => { if (rows.children.length < 6) A.flip(list, () => { rows.insertAdjacentHTML('afterbegin', rowHtml(`n${++made}`, `New chat ${made}`)); A.wire(rows) }) })
+  $('#flip-del').addEventListener('click', () => { if (rows.children.length > 2) A.flip(list, () => rows.children[1].remove()) })
+  $('#flip-work').addEventListener('click', () => { const t = $('.ellipsis', rows.firstElementChild); A.shimmer(t, t.dataset.plain ?? (t.dataset.plain = t.textContent), !t.classList.contains('shimmer')) })
+  $('#flip-dot').addEventListener('click', () => {
+    const main = $('.row-main', rows.lastElementChild), dot = $('.row-dot', main)
+    if (!dot) return main.insertAdjacentHTML('beforeend', '<span class="row-dot" role="img" aria-label="Unread"></span>')
+    dot.classList.add('out')
+    setTimeout(() => dot.remove(), A.tokenMs('--dur'))
+  })
+
+  // ---- small demos ----
+  $('#choices').addEventListener('click', (e) => {
+    const c = e.target.closest('.choice')
+    if (!c) return
+    for (const o of $$('.choice', $('#choices'))) { o.classList.toggle('on', o === c); if (o.hasAttribute('aria-checked')) o.setAttribute('aria-checked', String(o === c)) }
+  })
+  // A placeholder picture drawn in the palette's own greys, and a long message's Show more / Show less.
+  $('#thumb-demo').src = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="${hex('light', '--bg-surface')}"/><rect width="80" height="200" fill="${hex('light', '--bg-selected')}"/><rect x="100" y="24" width="120" height="10" rx="3" fill="${hex('light', '--fg-muted')}"/><rect x="100" y="48" width="190" height="8" rx="3" fill="${hex('light', '--bg-selected')}"/><rect x="100" y="66" width="170" height="8" rx="3" fill="${hex('light', '--bg-selected')}"/><rect x="100" y="120" width="190" height="56" rx="6" fill="${hex('light', '--bg-selected')}"/></svg>`)
+  $('#viewer-pic').src = $('#thumb-demo').src
+  // Both players start a little way in, so the specimens show a played part (a real player starts at 0:00).
+  for (const [id, t] of [['#viewer-video', 2.4], ['#viewer-audio', 2.6]]) $(id).addEventListener('loadedmetadata', (e) => { e.target.currentTime = t }, { once: true })
+  // A 7 s "voice note", synthesised (a voice-like buzz in syllables and pauses) so the player has a real waveform to draw.
+  $('#viewer-audio').src = URL.createObjectURL((() => {
+    const rate = 16000, n = rate * 7, d = new DataView(new ArrayBuffer(44 + n * 2))
+    const w = (o, t) => [...t].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)))
+    w(0, 'RIFF'); d.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true)
+    d.setUint32(24, rate, true); d.setUint32(28, rate * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, n * 2, true)
+    let seed = 7
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+    const syl = Array.from({ length: 30 }, () => [0.25 + rnd() * 0.75, rnd() < 0.18 ? 0 : 1]) // loudness, voiced or a pause
+    for (let i = 0, ph = 0; i < n; i++) {
+      const t = i / rate, k = Math.floor(t * 4.3), x = (t * 4.3) % 1, [amp, on] = syl[k % syl.length]
+      ph += (2 * Math.PI * (120 + 30 * Math.sin(t * 1.7))) / rate
+      const env = on * amp * Math.sin(Math.PI * x) ** 2 * Math.min(1, t * 4, (7 - t) * 4)
+      d.setInt16(44 + i * 2, 9000 * env * (Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.25 * Math.sin(3 * ph)), true)
+    }
+    return new Blob([d], { type: 'audio/wav' })
+  })())
+  $('#viewer-page').srcdoc = '<!doctype html><meta name="color-scheme" content="light dark"><body style="margin:0;padding:24px;font:14px/20px system-ui,sans-serif;color:GrayText;background:transparent">A PDF or a live web page, drawn by the browser.</body>'
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.user-fold')
+    if (!b) return
+    const open = b.getAttribute('aria-expanded') !== 'true'
+    b.setAttribute('aria-expanded', String(open))
+    b.textContent = open ? 'Show less' : 'Show more'
+    document.getElementById(b.getAttribute('aria-controls')).classList.toggle('folded', !open)
+  })
+  const chips = $('#chips')
+  chips.addEventListener('click', (e) => { const c = e.target.closest('.kb-chip'); if (c) A.chip(chips, c) })
+  $('#toast-ok').addEventListener('click', () => A.toast('Saved to Downloads'))
+  $('#toast-fail').addEventListener('click', () => A.toast('Couldn’t delete the chat. You’re offline.', true))
+  const WORDS = ['Landing page ideas', 'A calmer hero for the website']
+  let helpers = 2, word = 0, stop = () => {}
+  const replay = (el, cls) => { el.classList.remove(...cls.split(' ')); void el.offsetWidth; el.classList.add(...cls.split(' ')) }
+  const PLAY = {
+    rise: () => A.rise($('#rise-host').firstElementChild),
+    exit: () => A.exit($('#rise-host').firstElementChild, { lift: true, keep: true }),
+    fade: () => A.fadeIn($('#page-host')),
+    dot: () => {
+      const d = $('#dot-demo')
+      if (d.classList.contains('out')) return replay(d.classList.remove('out') || d, 'row-dot')
+      d.classList.add('out')
+    },
+    swap: () => A.swap($('#swap-demo'), WORDS[(word = 1 - word)]),
+    'roll-up': () => { A.swap($('#roll-demo'), `${++helpers} helpers working`); A.swap($('#tray-lead'), `${helpers} helpers working`) },
+    'roll-down': () => { if (helpers > 2) { A.swap($('#roll-demo'), `${--helpers} helpers working`); A.swap($('#tray-lead'), `${helpers} helpers working`) } },
+    write: () => { stop(); const el = $('#write-demo'); stop = A.write(el, el.dataset.text ?? (el.dataset.text = el.textContent)) },
+    drop: () => {
+      const z = Object.assign(document.createElement('div'), { className: 'drop-zone' })
+      $('#app').appendChild(z)
+      setTimeout(() => { z.classList.add('out'); setTimeout(() => z.remove(), A.tokenMs('--dur') + 50) }, 1500)
+    },
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-play]'); if (b) PLAY[b.dataset.play]() })
+  // Working → finished: the two grids cross-fade, the tick's squares grow in (the Loader's blend).
+  let done = false
+  const blend = $('#blend')
+  blend.innerHTML = A.loader('working')
+  $('#blend-play').addEventListener('click', () => {
+    const old = blend.lastElementChild
+    done = !done
+    old.classList.add('out')
+    blend.insertAdjacentHTML('beforeend', A.loader(done ? 'done' : 'working'))
+    blend.lastElementChild.classList.add('in')
+    $('#blend-play').lastChild.textContent = done ? 'Back to work' : 'Finish it'
+    setTimeout(() => { old.remove(); blend.lastElementChild.classList.remove('in') }, A.tokenMs('--dur-in'))
+  })
+
+  // ---- header: theme pick, slow motion ----
+  const themeNow = () => document.documentElement.dataset.theme || 'auto'
+  const themeUi = () => {
+    $('#theme-label').textContent = `Theme: ${themeNow()[0].toUpperCase()}${themeNow().slice(1)}`
+    for (const b of $$('[data-theme-pick]')) {
+      const on = b.dataset.themePick === themeNow()
+      b.setAttribute('aria-checked', String(on))
+      $('.icon', b)?.remove()
+      if (on) b.insertAdjacentHTML('beforeend', A.icon('check'))
+    }
+  }
+  $('#theme-menu').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-theme-pick]')
+    if (!b) return
+    if (b.dataset.themePick === 'auto') document.documentElement.removeAttribute('data-theme')
+    else document.documentElement.dataset.theme = b.dataset.themePick
+    themeUi()
+    $('#phone-frame').src = frameSrc() // the phone frame follows (reloaded: it is another document, and from a file another origin)
+  })
+  const SLOW = { '--dur-fast': 400, '--dur': 600, '--dur-in': 1100, '--dur-word': 2500 }
+  $('#slow').addEventListener('click', () => {
+    const on = $('#slow').getAttribute('aria-pressed') !== 'true'
+    $('#slow').setAttribute('aria-pressed', String(on))
+    $('#slow').setAttribute('aria-expanded', String(on)) // the pressed look of an open trigger
+    $('.ellipsis', $('#slow')).textContent = on ? 'Slow motion ×5' : 'Slow motion'
+    for (const [k, v] of Object.entries(SLOW)) on ? document.documentElement.style.setProperty(k, `${v}ms`) : document.documentElement.style.removeProperty(k)
+    msLabels()
+  })
+
+  $('#built').textContent = `Atelier design system · ${Object.keys(A.ICONS).length} icons · 15 colours · 6 text styles · built from ${document.querySelector('meta[name=atelier-build]')?.content ?? 'the live app'}`
+  A.wire(document)
+  themeUi()
+  A.chip(chips, $('.kb-chip', chips), { cut: true })
+  follow(true)
+  document.fonts?.ready.then(() => { follow(true); select(shown, true); $$('.sel-hl', side).forEach((m) => A.highlight(m.parentElement, { cut: true })); A.chip(chips, $('.kb-chip[aria-current]', chips), { cut: true }) })
+})()
+</script>
+</body>
+</html>

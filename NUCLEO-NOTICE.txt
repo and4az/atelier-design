@@ -1,0 +1,11 @@
+Nucleo Icons
+
+https://nucleoapp.com/
+
+- Redistribution of icons is prohibited.
+- Icons are restricted for use only within the product they are bundled with.
+
+For more details: https://nucleoapp.com/license
+
+(The 30 interface icons inside atelier.js are Nucleo icons, used under Andraž Rudolf's Nucleo license.
+Use them only as part of this design system's UI. They are not a free icon set.)
