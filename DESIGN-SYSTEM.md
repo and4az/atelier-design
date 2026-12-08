@@ -1,14 +1,14 @@
 # Atelier design system (machine version)
 
-For an agent asked to build something "in the style of and4az.github.io/atelier-design" (Atelier's look). This file is the whole system: read it top to bottom once, then build. Do not design a look of your own; every decision is already made below. The same content for people, with every component live: https://and4az.github.io/atelier-design in a browser.
+For an agent asked to build something "in the style of design.andraz.co" (Atelier's look). This file is the whole system: read it top to bottom once, then build. Do not design a look of your own; every decision is already made below. The same content for people, with every component live: https://design.andraz.co in a browser.
 
-Read this file itself, never a summary of it: `curl -s https://and4az.github.io/atelier-design/llms.txt` (a fetch tool that summarises loses the markup you must copy).
+Read this file itself, never a summary of it: `curl -s https://design.andraz.co/llms.txt` (a fetch tool that summarises loses the markup you must copy).
 
 ## Start here
 
 1. **Get the kit** into a folder the page can load from (next to `index.html`, or the framework's static folder). Never hot-link it: the host is private, a deployed page could not reach it.
    ```sh
-   mkdir -p atelier && cd atelier && curl -fsSO https://and4az.github.io/atelier-design/atelier-kit.zip && unzip -oq atelier-kit.zip && rm atelier-kit.zip && cd ..
+   mkdir -p atelier && cd atelier && curl -fsSO https://design.andraz.co/atelier-kit.zip && unzip -oq atelier-kit.zip && rm atelier-kit.zip && cd ..
    ```
    (No `unzip`: `python3 -m zipfile -e atelier-kit.zip .`)
    An app on the owner's Pi does not download it: its `atelier/` folder is written by `~/apps/design/sync-apps.sh` after every build (register the app in `~/apps/design/apps.list`), git-ignored, and loaded from `/atelier/…`.
@@ -585,7 +585,7 @@ The shell scrolls inside `.scroller` (the page itself never scrolls). In-page li
 
 ## 11. Before you say done
 
-- [ ] `atelier.css` and `atelier.js` untouched; the kit folder is in the project, nothing loads from and4az.github.io/atelier-design.
+- [ ] `atelier.css` and `atelier.js` untouched; the kit folder is in the project, nothing loads from design.andraz.co.
 - [ ] No raw values in your CSS or inline styles: every colour, size, radius, time is a token; every text has one `.t-*` class.
 - [ ] Built from the classes above; anything new is composed from tokens and named to the owner.
 - [ ] One primary button at most; no emoji, tooltip, uppercase label, badge, extra shadow, new colour, new font weight or size.

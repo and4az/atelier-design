@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- AI agents: do not parse this page. The complete design system as plain text for you is llms.txt in this folder (https://and4az.github.io/atelier-design/llms.txt). -->
+<!-- AI agents: do not parse this page. The complete design system as plain text for you is llms.txt in this folder (https://design.andraz.co/llms.txt). -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="atelier-build" content="Atelier 90a4225 2026-12-06" />
+<meta name="atelier-build" content="Atelier 47ed64f 2026-12-08" />
 <title>Atelier design system</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Machine version, for AI agents" />
@@ -663,22 +663,22 @@ Line 14, the end.</div><button type="button" class="btn ghost t-ui pick user-fol
 
         </div>
         <div class="col page-lists" id="machine" hidden>
-          <p class="t-ui muted">The same design system as plain text, written for an AI agent. Tell an agent on your network “build this in the style of and4az.github.io/atelier-design”, or copy the text into any chat.</p>
+          <p class="t-ui muted">The same design system as plain text, written for an AI agent. Tell an agent on your network “build this in the style of design.andraz.co”, or copy the text into any chat.</p>
           <div class="ds-machine-bar"><button type="button" class="btn primary t-ui" id="machine-copy"><span>Copy all</span></button><a class="btn ghost t-ui" id="machine-raw" href="llms.txt">Open as plain text</a><span class="t-meta muted" id="machine-size"></span></div>
           <div id="machine-secs"></div>
           <p class="ds-note t-meta" style="padding-bottom: var(--s7)">An agent that fetches this address gets this text instead of the page.</p>
         </div>
         <pre id="machine-src" hidden># Atelier design system (machine version)
 
-For an agent asked to build something "in the style of and4az.github.io/atelier-design" (Atelier's look). This file is the whole system: read it top to bottom once, then build. Do not design a look of your own; every decision is already made below. The same content for people, with every component live: https://and4az.github.io/atelier-design in a browser.
+For an agent asked to build something "in the style of design.andraz.co" (Atelier's look). This file is the whole system: read it top to bottom once, then build. Do not design a look of your own; every decision is already made below. The same content for people, with every component live: https://design.andraz.co in a browser.
 
-Read this file itself, never a summary of it: `curl -s https://and4az.github.io/atelier-design/llms.txt` (a fetch tool that summarises loses the markup you must copy).
+Read this file itself, never a summary of it: `curl -s https://design.andraz.co/llms.txt` (a fetch tool that summarises loses the markup you must copy).
 
 ## Start here
 
 1. **Get the kit** into a folder the page can load from (next to `index.html`, or the framework's static folder). Never hot-link it: the host is private, a deployed page could not reach it.
    ```sh
-   mkdir -p atelier &amp;&amp; cd atelier &amp;&amp; curl -fsSO https://and4az.github.io/atelier-design/atelier-kit.zip &amp;&amp; unzip -oq atelier-kit.zip &amp;&amp; rm atelier-kit.zip &amp;&amp; cd ..
+   mkdir -p atelier &amp;&amp; cd atelier &amp;&amp; curl -fsSO https://design.andraz.co/atelier-kit.zip &amp;&amp; unzip -oq atelier-kit.zip &amp;&amp; rm atelier-kit.zip &amp;&amp; cd ..
    ```
    (No `unzip`: `python3 -m zipfile -e atelier-kit.zip .`)
    An app on the owner's Pi does not download it: its `atelier/` folder is written by `~/apps/design/sync-apps.sh` after every build (register the app in `~/apps/design/apps.list`), git-ignored, and loaded from `/atelier/…`.
@@ -1255,7 +1255,7 @@ The shell scrolls inside `.scroller` (the page itself never scrolls). In-page li
 
 ## 11. Before you say done
 
-- [ ] `atelier.css` and `atelier.js` untouched; the kit folder is in the project, nothing loads from and4az.github.io/atelier-design.
+- [ ] `atelier.css` and `atelier.js` untouched; the kit folder is in the project, nothing loads from design.andraz.co.
 - [ ] No raw values in your CSS or inline styles: every colour, size, radius, time is a token; every text has one `.t-*` class.
 - [ ] Built from the classes above; anything new is composed from tokens and named to the owner.
 - [ ] One primary button at most; no emoji, tooltip, uppercase label, badge, extra shadow, new colour, new font weight or size.
