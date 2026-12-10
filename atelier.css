@@ -492,7 +492,7 @@ body.resizing-x { cursor: col-resize; user-select: none; }
 .job-note { margin-top: var(--s3); }
 :is(.jobs, .board-sec) .agents { padding-left: 0; }
 .jobs .group-h { margin-left: calc(var(--rail-w) * -1); }
-.scroller:has(> .col.page-lists) { container-type: inline-size; }
+.scroller:has(.col.page-lists) { container-type: inline-size; }
 @container (max-width: 879px) {
   :is(.jobs, .board-sec) .agents { padding-left: var(--rail-w); }
   .jobs .group-h { margin-left: 0; }
