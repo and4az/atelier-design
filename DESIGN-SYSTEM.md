@@ -214,7 +214,7 @@ Declarative pieces, filled by `Atelier.wire()`: `<i data-icon="name"></i>` icon 
 <button type="button" class="btn danger t-ui">Delete</button>                <!-- ghost, red text -->
 <button type="button" class="btn ghost t-ui icon" aria-label="Copy"><i data-icon="copy"></i></button>   <!-- 32 × 32, muted glyph -->
 <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>  <!-- quiet trigger: 400, muted, max 160 -->
-<button type="button" class="btn link t-ui">Try again</button>               <!-- inline, --accent, no underline, no box -->
+Couldn’t load.<button type="button" class="btn ghost t-ui inline">Try again</button>  <!-- an action in a sentence: the ghost box hung over the line, no typed space (14 comes from the button) -->
 <button type="button" class="btn ghost t-ui">Show more</button>               <!-- a plain ghost -->
 <button type="button" class="btn ghost t-ui" aria-busy="true" disabled>Saving…</button>
 ```
@@ -310,7 +310,7 @@ Declarative pieces, filled by `Atelier.wire()`: `<i data-icon="name"></i>` icon 
 ```html
 <div class="agent state-card empty-state"><div class="state-text"><p class="state-title t-body">No tasks yet</p><p class="state-note t-ui">Ask Hermes to schedule a task.</p></div><div class="state-actions"><button type="button" class="btn primary t-ui">Schedule a task</button><button type="button" class="btn ghost t-ui">History</button></div></div>
 <p class="state-note t-ui">No files in this project yet.</p>
-<p class="state-note t-ui failed">Couldn’t load the files. <button type="button" class="btn link t-ui">Try again</button></p>
+<p class="state-note t-ui failed">Couldn’t load the files.<button type="button" class="btn ghost t-ui inline">Try again</button></p>
 <div class="agent skel-card"><span class="skel-line"><span class="skel-bar"></span></span><span class="skel-line"><span class="skel-bar"></span></span></div>
 ```
 - Empty state: title 500, muted sentence 4 below, buttons 16 below, centred, one grid card wide (full width on phones). Loading = the real shapes at real size (bars 12 tall, breathing), shown only after 150ms and for at least 400ms. Never a spinner.
@@ -348,7 +348,7 @@ Declarative pieces, filled by `Atelier.wire()`: `<i data-icon="name"></i>` icon 
 <div class="item"><div class="reply-wrap"><div class="reply t-reply md"><p>The reply, in the serif voice.</p></div>
   <div class="msg-actions"><button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="…"><i data-icon="copy"></i></button></div></div></div>
 ```
-- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.pick.user-fold` "Show more"). Status inside the bubble: `<div class="t-ui user-status">Queued</div>`; failed: `.danger` + `.btn.link` actions (queued: a red `.btn.link.danger` Cancel). Pictures above the bubble: `div.user-files > button.media.media-lg > img`.
+- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.pick.user-fold` "Show more"). Status inside the bubble: `<div class="t-ui user-status">Queued</div>`; failed: `.danger` + `.btn.ghost.inline` actions with `.inline-sep` (`·`) between; queued: `Queued<span class="inline-sep from-text">·</span>` + a `.btn.danger.inline` Cancel. Pictures above the bubble: `div.user-files > button.media.media-lg > img`.
 - Step row = everything that is not the reply: 24 tall, muted, detail indented 26 (`p.step-text.t-ui` or `pre.step-code.t-code`, max 240 tall). Failed = `.step-head.danger`. Consecutive steps fold into one group row "label · 2m 14s".
 - A question from the agent is an inline card, never a modal:
 ```html
@@ -467,7 +467,7 @@ Everything lives in ONE centred column, `--column-w` 768, inside the shell below
       <h2 class="t-body">Longer copy</h2>
       <div class="t-reply md"><p>Paragraphs, lists, quotes and tables in the serif voice.</p></div>
     </section>
-    <footer class="pg-foot t-meta"><span>© 2026 Name</span><a class="btn link t-meta" href="#">Privacy</a></footer>
+    <footer class="pg-foot t-meta"><span>© 2026 Name</span><a class="btn ghost t-meta" href="#">Privacy</a></footer>
   </div></div>
 </main></div></div>
 ```
@@ -496,7 +496,7 @@ Everything lives in ONE centred column, `--column-w` 768, inside the shell below
 |---|---|
 | the page's title (one per page) | `h1.t-display`, centred, balanced |
 | a sentence under the title | `p.t-body`, muted, 12 below |
-| the main action | ONE `.btn.primary` per screenful: the hero's main action; a form's submit further down may be primary too (never two in sight together). Everything else `.btn.ghost`; inline `.btn.link` (blue, no underline) |
+| the main action | ONE `.btn.primary` per screenful: the hero's main action; a form's submit further down may be primary too (never two in sight together). Everything else `.btn.ghost`; an action inside a sentence `.btn.ghost.inline` (no blue text-link buttons; blue is for links in text) |
 | a section | `section.pg-sec`: `h2.t-body` (500) + one muted `p.t-ui`; sections 48 apart |
 | a small label above a group | `h3.pg-sub.t-meta`, or `h2.group-h.t-meta` above rows |
 | features, products, links, plans | `.cards > .agent`: title + ONE muted line; an 18px icon only if the set has the right one |
