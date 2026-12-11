@@ -557,7 +557,7 @@ A form on such a page (sign-up, contact):
   The label is optional (then the cards go straight into `.col.page-lists`, as `.agents` or `.cards`); either way the first card sits 60 under the title.
 - **Start page**: a big serif greeting + a 3-line composer, the pair vertically centred, 40 between them (`--title-gap`).
 - **Detail page**: the bar's left holds only the name (`button.title.t-ui`, renames in place); in a parent: `button.title.crumb.t-ui` + `span.crumb-sep.t-ui` "/" + the name.
-- **Viewer** (file, image, video, page): section 7. Full window on `--bg`, a 48 bar (name muted, Download, Close), Esc closes, focus returns to the opener. Video and sound play in the kit's player (`data-player`), never with the browser's controls.
+- **Viewer** (file, image, video, page): section 7. Full window on `--bg`, a 48 bar (name muted, Download, Close), Esc closes, focus returns to the opener. Several pictures on the page: ← / → (and a sideways swipe on touch, at fit zoom) step through them in place, no wrap, no new controls; the neighbours are preloaded. Video and sound play in the kit's player (`data-player`), never with the browser's controls.
 
 **C. One centred task** (sign-in, confirm, 404): `div.onboard > div.onboard-col` from section 7, alone in `<body>`.
 
