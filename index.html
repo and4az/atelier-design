@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="atelier-build" content="Atelier 94ea51d 2026-12-11" />
+<meta name="atelier-build" content="Atelier f9c3fe5 2026-12-11" />
 <title>Atelier design system</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Machine version, for AI agents" />
@@ -198,7 +198,7 @@ html, body { overflow: hidden; }
 
 <section class="ds-sec" id="buttons" data-group="Components">
   <h2 class="t-body">Buttons</h2>
-  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost. Two buttons side by side are always <code>--btn-gap</code> apart (8, on touch 12). Show more, Try again, Edit and Cancel are this same ghost; inside a sentence it only adds <code>.inline</code>, which hangs the box over the line so the text keeps its height, and keeps its words 14 from the next word or action (see the messages below).</p>
+  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost. Two buttons side by side always touch: <code>--btn-gap</code> is 0, so their hover boxes meet exactly and their own padding is the space. Show more, Try again, Edit and Cancel are this same ghost; inside a sentence it only adds <code>.inline</code>, which hangs the box over the line so the text keeps its height, 14 from the words before it (see the messages below).</p>
   <div class="ds-stage" style="margin-top: var(--s4)">
     <button type="button" class="btn primary t-ui">Primary</button>
     <button type="button" class="btn ghost t-ui">Ghost</button>
@@ -1015,7 +1015,7 @@ Couldn’t load.&lt;button type="button" class="btn ghost t-ui inline"&gt;Try ag
 &lt;div class="item"&gt;&lt;div class="reply-wrap"&gt;&lt;div class="reply t-reply md"&gt;&lt;p&gt;The reply, in the serif voice.&lt;/p&gt;&lt;/div&gt;
   &lt;div class="msg-actions"&gt;&lt;button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="…"&gt;&lt;i data-icon="copy"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 ```
-- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.user-fold` "Show more"). Status inside the bubble: `&lt;div class="t-ui user-status"&gt;Queued&lt;/div&gt;`; failed: `.danger` + `.btn.ghost.inline` actions, their words 14 apart like the sentence's, no `·`; queued: `Queued` + a `.btn.danger.inline` Cancel. Pictures above the bubble: `div.user-files &gt; button.media.media-lg &gt; img`.
+- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.user-fold` "Show more"). Status inside the bubble: `&lt;div class="t-ui user-status"&gt;Queued&lt;/div&gt;`; failed: `.danger` + `.btn.ghost.inline` actions, their boxes touching (`--btn-gap` 0), no `·`; queued: `Queued` + a `.btn.danger.inline` Cancel. Pictures above the bubble: `div.user-files &gt; button.media.media-lg &gt; img`.
 - Step row = everything that is not the reply: 24 tall, muted, detail indented 26 (`p.step-text.t-ui` or `pre.step-code.t-code`, max 240 tall). Failed = `.step-head.danger`. Consecutive steps fold into one group row "label · 2m 14s".
 - A question from the agent is an inline card, never a modal:
 ```html
