@@ -198,7 +198,7 @@ html, body { overflow: hidden; }
 
 <section class="ds-sec" id="buttons" data-group="Components">
   <h2 class="t-body">Buttons</h2>
-  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost.</p>
+  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost. Two buttons side by side are always <code>--btn-gap</code> apart (8, on touch 12).</p>
   <div class="ds-stage" style="margin-top: var(--s4)">
     <button type="button" class="btn primary t-ui">Primary</button>
     <button type="button" class="btn ghost t-ui">Ghost</button>
@@ -224,7 +224,7 @@ html, body { overflow: hidden; }
     <tr><td><code>.btn.danger</code></td><td>Ghost with <code>--danger</code> text</td><td>as ghost</td></tr>
     <tr><td><code>.btn.icon</code></td><td>32 × 32, <code>--fg-muted</code> glyph</td><td><code>--fg</code> on <code>--hover-on</code> → scale .97</td></tr>
     <tr><td><code>.btn.pick</code></td><td>Quiet trigger: weight 400, muted, trailing 12 px chevron</td><td>text <code>--fg</code>; open: <code>--bg-selected</code></td></tr>
-    <tr><td><code>.btn.inline</code></td><td>An action inside a sentence (on a ghost or danger): the full ghost box (32, padding 10) hung over the 20 line; 14 from the words before it. <code>.inline-sep</code> is the <code>·</code> between two (<code>.from-text</code> after plain words)</td><td><code>--hover-on</code> (one step from the surface)</td></tr>
+    <tr><td><code>.btn.inline</code></td><td>An action inside a sentence (on a ghost or danger): the full ghost box (32, padding 10) hung over the 20 line; 14 from the words before it; two side by side are <code>--btn-gap</code> apart, no <code>·</code></td><td><code>--hover-on</code> (one step from the surface)</td></tr>
     
   </table></div></div>
   <p class="ds-note t-ui md">Disabled and pending (<code>aria-busy</code>) are opacity .5 with no hover. A pending label is one word and the single … character. A menu trigger keeps <code>--bg-selected</code> while its menu is open. With <code>href</code> the same classes go on an <code>&lt;a&gt;</code>.</p>
@@ -471,7 +471,7 @@ html, body { overflow: hidden; }
   <div class="ds-stage ds-stack ds-gap">
     <div class="user-wrap">
       <div class="user-files"><button type="button" class="media media-lg" aria-label="Open sidebar.png"><img alt="" id="thumb-demo" /></button></div>
-      <div class="user t-body"><div class="user-text">Can you tidy up this sidebar?</div><div class="t-ui user-status">Queued<span class="inline-sep from-text">·</span><button type="button" class="btn danger t-ui inline">Cancel</button></div></div>
+      <div class="user t-body"><div class="user-text">Can you tidy up this sidebar?</div><div class="t-ui user-status">Queued<button type="button" class="btn danger t-ui inline">Cancel</button></div></div>
     </div>
     <div class="user-wrap">
       <div class="user t-body"><div class="user-text folded" id="fold-demo">A long message folds to twelve lines.
@@ -490,7 +490,7 @@ Line 13 of the brief.
 Line 14, the end.</div><button type="button" class="btn ghost t-ui user-fold" aria-expanded="false" aria-controls="fold-demo">Show more</button></div>
     </div>
     <div class="user-wrap">
-      <div class="user t-body"><div class="user-text">Send the invoice to the client.</div><div class="t-ui danger user-status">Not sent.<button type="button" class="btn ghost t-ui inline">Try again</button><span class="inline-sep">·</span><button type="button" class="btn ghost t-ui inline">Edit</button></div></div>
+      <div class="user t-body"><div class="user-text">Send the invoice to the client.</div><div class="t-ui danger user-status">Not sent.<button type="button" class="btn ghost t-ui inline">Try again</button><button type="button" class="btn ghost t-ui inline">Edit</button></div></div>
     </div>
     <div class="side">
       <div class="user-wrap"><span class="t-ui side-label">By the way</span><div class="user t-body"><div class="user-text">Is the build still running?</div></div></div>
@@ -1017,7 +1017,7 @@ Couldn’t load.&lt;button type="button" class="btn ghost t-ui inline"&gt;Try ag
 &lt;div class="item"&gt;&lt;div class="reply-wrap"&gt;&lt;div class="reply t-reply md"&gt;&lt;p&gt;The reply, in the serif voice.&lt;/p&gt;&lt;/div&gt;
   &lt;div class="msg-actions"&gt;&lt;button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="…"&gt;&lt;i data-icon="copy"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 ```
-- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.pick.user-fold` "Show more"). Status inside the bubble: `&lt;div class="t-ui user-status"&gt;Queued&lt;/div&gt;`; failed: `.danger` + `.btn.ghost.inline` actions with `.inline-sep` (`·`) between; queued: `Queued&lt;span class="inline-sep from-text"&gt;·&lt;/span&gt;` + a `.btn.danger.inline` Cancel. Pictures above the bubble: `div.user-files &gt; button.media.media-lg &gt; img`.
+- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.user-fold` "Show more"). Status inside the bubble: `&lt;div class="t-ui user-status"&gt;Queued&lt;/div&gt;`; failed: `.danger` + `.btn.ghost.inline` actions, `--btn-gap` apart, no `·`; queued: `Queued` + a `.btn.danger.inline` Cancel. Pictures above the bubble: `div.user-files &gt; button.media.media-lg &gt; img`.
 - Step row = everything that is not the reply: 24 tall, muted, detail indented 26 (`p.step-text.t-ui` or `pre.step-code.t-code`, max 240 tall). Failed = `.step-head.danger`. Consecutive steps fold into one group row "label · 2m 14s".
 - A question from the agent is an inline card, never a modal:
 ```html
