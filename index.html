@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="atelier-build" content="Atelier f9c3fe5 2026-12-11" />
+<meta name="atelier-build" content="Atelier d0d3b3d 2026-12-11" />
 <title>Atelier design system</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Machine version, for AI agents" />
@@ -198,7 +198,7 @@ html, body { overflow: hidden; }
 
 <section class="ds-sec" id="buttons" data-group="Components">
   <h2 class="t-body">Buttons</h2>
-  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost. Two buttons side by side always touch: <code>--btn-gap</code> is 0, so their hover boxes meet exactly and their own padding is the space. Show more, Try again, Edit and Cancel are this same ghost; inside a sentence it only adds <code>.inline</code>, which hangs the box over the line so the text keeps its height, 14 from the words before it (see the messages below).</p>
+  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost. Two ghosts side by side touch: <code>--btn-gap</code> is 0, so their hover boxes meet exactly and their own padding is the space. Beside a filled primary they keep <code>--btn-gap-filled</code> (8). Show more, Try again, Edit and Cancel are this same ghost; inside a sentence it only adds <code>.inline</code>, which hangs the box over the line so the text keeps its height, 14 from the words before it (see the messages below).</p>
   <div class="ds-stage" style="margin-top: var(--s4)">
     <button type="button" class="btn primary t-ui">Primary</button>
     <button type="button" class="btn ghost t-ui">Ghost</button>
