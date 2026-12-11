@@ -198,7 +198,7 @@ html, body { overflow: hidden; }
 
 <section class="ds-sec" id="buttons" data-group="Components">
   <h2 class="t-body">Buttons</h2>
-  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost. Two buttons side by side are always <code>--btn-gap</code> apart (8, on touch 12).</p>
+  <p class="t-ui">One size (32, on touch 36). One black primary per view; everything else is a ghost. Two buttons side by side are always <code>--btn-gap</code> apart (8, on touch 12). Show more, Try again, Edit and Cancel are this same ghost; inside a sentence it only adds <code>.inline</code>, which hangs the box over the line so the text keeps its height (see the messages below).</p>
   <div class="ds-stage" style="margin-top: var(--s4)">
     <button type="button" class="btn primary t-ui">Primary</button>
     <button type="button" class="btn ghost t-ui">Ghost</button>
@@ -207,8 +207,6 @@ html, body { overflow: hidden; }
     <button type="button" class="btn ghost t-ui icon" aria-label="Copy"><i data-icon="copy"></i></button>
     <button type="button" class="btn ghost t-ui icon send" aria-label="Send"><i data-icon="enter"></i></button>
     <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>
-    <button type="button" class="btn ghost t-ui">Show more</button>
-    <span class="t-ui">Couldn’t load.<button type="button" class="btn ghost t-ui inline">Try again</button></span>
   </div>
   <div class="ds-stage">
     <button type="button" class="btn primary t-ui" disabled>Disabled</button>
@@ -224,7 +222,7 @@ html, body { overflow: hidden; }
     <tr><td><code>.btn.danger</code></td><td>Ghost with <code>--danger</code> text</td><td>as ghost</td></tr>
     <tr><td><code>.btn.icon</code></td><td>32 × 32, <code>--fg-muted</code> glyph</td><td><code>--fg</code> on <code>--hover-on</code> → scale .97</td></tr>
     <tr><td><code>.btn.pick</code></td><td>Quiet trigger: weight 400, muted, trailing 12 px chevron</td><td>text <code>--fg</code>; open: <code>--bg-selected</code></td></tr>
-    <tr><td><code>.btn.inline</code></td><td>An action inside a sentence (on a ghost or danger): the full ghost box (32, padding 10) hung over the 20 line; 14 from the words before it; two side by side are <code>--btn-gap</code> apart, no <code>·</code></td><td><code>--hover-on</code> (one step from the surface)</td></tr>
+    
     
   </table></div></div>
   <p class="ds-note t-ui md">Disabled and pending (<code>aria-busy</code>) are opacity .5 with no hover. A pending label is one word and the single … character. A menu trigger keeps <code>--bg-selected</code> while its menu is open. With <code>href</code> the same classes go on an <code>&lt;a&gt;</code>.</p>
