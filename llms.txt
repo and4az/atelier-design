@@ -348,7 +348,7 @@ Couldn’t load.<button type="button" class="btn ghost t-ui inline">Try again</b
 <div class="item"><div class="reply-wrap"><div class="reply t-reply md"><p>The reply, in the serif voice.</p></div>
   <div class="msg-actions"><button type="button" class="btn ghost t-ui icon" aria-label="Copy" data-copy="…"><i data-icon="copy"></i></button></div></div></div>
 ```
-- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.user-fold` "Show more"). Status inside the bubble: `<div class="t-ui user-status">Queued</div>`; failed: `.danger` + `.btn.ghost.inline` actions, `--btn-gap` apart, no `·`; queued: `Queued` + a `.btn.danger.inline` Cancel. Pictures above the bubble: `div.user-files > button.media.media-lg > img`.
+- User bubble: right-aligned `--bg-surface`, `--r`, padding 12 / 16, fits its text up to 85%; over 12 lines it folds (`.user-text.folded` + `button.btn.ghost.t-ui.user-fold` "Show more"). Status inside the bubble: `<div class="t-ui user-status">Queued</div>`; failed: `.danger` + `.btn.ghost.inline` actions, their words 14 apart like the sentence's, no `·`; queued: `Queued` + a `.btn.danger.inline` Cancel. Pictures above the bubble: `div.user-files > button.media.media-lg > img`.
 - Step row = everything that is not the reply: 24 tall, muted, detail indented 26 (`p.step-text.t-ui` or `pre.step-code.t-code`, max 240 tall). Failed = `.step-head.danger`. Consecutive steps fold into one group row "label · 2m 14s".
 - A question from the agent is an inline card, never a modal:
 ```html
