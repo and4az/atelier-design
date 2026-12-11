@@ -215,7 +215,7 @@ Declarative pieces, filled by `Atelier.wire()`: `<i data-icon="name"></i>` icon 
 <button type="button" class="btn ghost t-ui icon" aria-label="Copy"><i data-icon="copy"></i></button>   <!-- 32 × 32, muted glyph -->
 <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>  <!-- quiet trigger: 400, muted, max 160 -->
 <button type="button" class="btn link t-ui">Try again</button>               <!-- inline, --accent, no underline, no box -->
-<button type="button" class="btn text t-ui">Show more</button>               <!-- inline, the surrounding text's look -->
+<button type="button" class="btn ghost t-ui inline">Show more</button>      <!-- small ghost, 24 tall -->
 <button type="button" class="btn ghost t-ui" aria-busy="true" disabled>Saving…</button>
 ```
 
@@ -467,7 +467,7 @@ Everything lives in ONE centred column, `--column-w` 768, inside the shell below
       <h2 class="t-body">Longer copy</h2>
       <div class="t-reply md"><p>Paragraphs, lists, quotes and tables in the serif voice.</p></div>
     </section>
-    <footer class="pg-foot t-meta"><span>© 2026 Name</span><a class="btn text t-meta" href="#">Privacy</a></footer>
+    <footer class="pg-foot t-meta"><span>© 2026 Name</span><a class="btn link t-meta" href="#">Privacy</a></footer>
   </div></div>
 </main></div></div>
 ```
