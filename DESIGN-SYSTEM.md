@@ -215,7 +215,7 @@ Declarative pieces, filled by `Atelier.wire()`: `<i data-icon="name"></i>` icon 
 <button type="button" class="btn ghost t-ui icon" aria-label="Copy"><i data-icon="copy"></i></button>   <!-- 32 × 32, muted glyph -->
 <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>  <!-- quiet trigger: 400, muted, max 160 -->
 <button type="button" class="btn link t-ui">Try again</button>               <!-- inline, --accent, no underline, no box -->
-<button type="button" class="btn ghost t-ui inline">Show more</button>      <!-- small ghost, 24 tall -->
+<button type="button" class="btn ghost t-ui">Show more</button>               <!-- a plain ghost -->
 <button type="button" class="btn ghost t-ui" aria-busy="true" disabled>Saving…</button>
 ```
 

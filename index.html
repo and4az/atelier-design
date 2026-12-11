@@ -208,8 +208,7 @@ html, body { overflow: hidden; }
     <button type="button" class="btn ghost t-ui icon send" aria-label="Send"><i data-icon="enter"></i></button>
     <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>
     <button type="button" class="btn link t-ui">Try again</button>
-    <button type="button" class="btn ghost t-ui inline">Show more</button>
-    <button type="button" class="btn ghost t-meta meta">100%</button>
+    <button type="button" class="btn ghost t-ui">Show more</button>
   </div>
   <div class="ds-stage">
     <button type="button" class="btn primary t-ui" disabled>Disabled</button>
@@ -226,7 +225,7 @@ html, body { overflow: hidden; }
     <tr><td><code>.btn.icon</code></td><td>32 × 32, <code>--fg-muted</code> glyph</td><td><code>--fg</code> on <code>--hover-on</code> → scale .97</td></tr>
     <tr><td><code>.btn.pick</code></td><td>Quiet trigger: weight 400, muted, trailing 12 px chevron</td><td>text <code>--fg</code>; open: <code>--bg-selected</code></td></tr>
     <tr><td><code>.btn.link</code></td><td>Inline, <code>--accent</code>, no underline, no box</td><td>none</td></tr>
-    <tr><td><code>.btn.ghost.inline</code></td><td>Small ghost, 24 tall: Show more / Show less</td><td>one step from its surface</td></tr>
+    
   </table></div></div>
   <p class="ds-note t-ui md">Disabled and pending (<code>aria-busy</code>) are opacity .5 with no hover. A pending label is one word and the single … character. A menu trigger keeps <code>--bg-selected</code> while its menu is open. With <code>href</code> the same classes go on an <code>&lt;a&gt;</code>.</p>
 </section>
@@ -488,7 +487,7 @@ Line 10 of the brief.
 Line 11: these last two lines dissolve.
 Line 12: until you open it.
 Line 13 of the brief.
-Line 14, the end.</div><button type="button" class="btn ghost t-ui inline user-fold" aria-expanded="false" aria-controls="fold-demo">Show more</button></div>
+Line 14, the end.</div><button type="button" class="btn ghost t-ui user-fold" aria-expanded="false" aria-controls="fold-demo">Show more</button></div>
     </div>
     <div class="user-wrap">
       <div class="user t-body"><div class="user-text">Send the invoice to the client.</div><div class="t-ui danger user-status">Not sent. <button type="button" class="btn link t-ui">Try again</button><span class="user-sep"> · </span><button type="button" class="btn link t-ui">Edit</button></div></div>
@@ -885,7 +884,7 @@ Declarative pieces, filled by `Atelier.wire()`: `&lt;i data-icon="name"&gt;&lt;/
 &lt;button type="button" class="btn ghost t-ui icon" aria-label="Copy"&gt;&lt;i data-icon="copy"&gt;&lt;/i&gt;&lt;/button&gt;   &lt;!-- 32 × 32, muted glyph --&gt;
 &lt;button type="button" class="btn ghost t-ui pick"&gt;&lt;span class="ellipsis"&gt;Opus 5.5&lt;/span&gt;&lt;i data-icon="chevron-down"&gt;&lt;/i&gt;&lt;/button&gt;  &lt;!-- quiet trigger: 400, muted, max 160 --&gt;
 &lt;button type="button" class="btn link t-ui"&gt;Try again&lt;/button&gt;               &lt;!-- inline, --accent, no underline, no box --&gt;
-&lt;button type="button" class="btn ghost t-ui inline"&gt;Show more&lt;/button&gt;      &lt;!-- small ghost, 24 tall --&gt;
+&lt;button type="button" class="btn ghost t-ui"&gt;Show more&lt;/button&gt;               &lt;!-- a plain ghost --&gt;
 &lt;button type="button" class="btn ghost t-ui" aria-busy="true" disabled&gt;Saving…&lt;/button&gt;
 ```
 
