@@ -120,7 +120,7 @@ Read this file itself, never a summary of it: `curl -s https://design.andraz.co/
 ## 3. Space, size, shape
 
 - **Spacing** `--s1…--s7` = 4 · 8 · 12 · 16 · 24 · 32 · 48. Common uses: icon↔label gap 8 · card padding 12 / 16 · cards in a stack 8, in a grid 12 · list sections 24 apart · blocks in a conversation 32 (consecutive steps 12) · big title → its content 40 (`--title-gap`).
-- **Controls**: `--control-h-sm` 24 (step rows, small icon buttons, a card's first line, letter key) · `--control-h` 32 (buttons, menu rows, header title, file chips) · `--row-h` 36 (list rows, text fields, choices, banner) · `--target` 44 (minimum finger area). `--pad-x` 10 = inner side padding of ghost buttons, rows, titles (10 + 18 icon + 8 gap puts row text at 36); primary button and toast pad 14.
+- **Controls**: `--control-h-sm` 24 (step rows, small icon buttons, a card's first line, letter key) · `--control-h` 32 (buttons, menu rows, header title, file chips) · `--row-h` 36 (list rows, text fields, choices, banner) · `--target` 44 (minimum finger area) · `--inline-h` 32 (an action inside a sentence, hung over the line) · `--btn-gap` 0 (two buttons side by side touch: their hover boxes meet) · `--btn-gap-filled` 8 (beside a filled primary). `--pad-x` 10 = inner side padding of ghost buttons, rows, titles (10 + 18 icon + 8 gap puts row text at 36); primary button and toast pad 14.
 - **Icons**: `--icon` 18 · `--icon-sm` 12 (in an 18 slot) · `--icon-tab` 20 (phone tab bar only) · `--logo` 24 · `--dot` 4 · `--rail-dot` 8.
 - **Radius**: `--r` 8 for everything (buttons, inputs, rows, menus, cards, toasts, code, images) · `--r-input` 12 only for the composer box, its tray, the drop zone and a bottom sheet's top corners · `--r-sm` 4 only for inline code, the letter key, skeleton bars, `<mark>` · `--r-pill` for dots, pills, scrollbar thumbs.
 - **Lines**: `--line` 1px (all borders, dividers) · `--rule` 2px (blockquote rule) · `--drop-rule` 1.5px (drop-zone outline) · focus ring `2px solid --fg` at 2px offset, keyboard only (`:focus-visible`). Text fields show no ring or border change: the caret is the signal.
@@ -216,6 +216,7 @@ Declarative pieces, filled by `Atelier.wire()`: `<i data-icon="name"></i>` icon 
 <button type="button" class="btn ghost t-ui pick"><span class="ellipsis">Opus 5.5</span><i data-icon="chevron-down"></i></button>  <!-- quiet trigger: 400, muted, max 160 -->
 Couldn’t load.<button type="button" class="btn ghost t-ui inline">Try again</button>  <!-- an action in a sentence: the ghost box hung over the line, no typed space (14 comes from the button) -->
 <button type="button" class="btn ghost t-ui">Show more</button>               <!-- a plain ghost -->
+<div class="prompt-actions"><button type="button" class="btn primary t-ui">Allow once</button><button type="button" class="btn ghost t-ui">Always allow</button><button type="button" class="btn danger t-ui">Deny</button></div>  <!-- a row: ghosts touch (--btn-gap 0), 8 beside the filled one (--btn-gap-filled) -->
 <button type="button" class="btn ghost t-ui" aria-busy="true" disabled>Saving…</button>
 ```
 
