@@ -880,7 +880,7 @@ a.path-link { text-decoration: none; color: inherit; }
 /* ---- phone ---- */
 @media (max-width: 767px) {
   .sidebar-resize { display: none; }
-  .scroller :is(.step-head, .step-text) { font: 400 var(--fs-body)/var(--lh-body) var(--font-sans); }
+  .chat .scroller :is(.step-head, .step-text) { font: 400 var(--fs-body)/var(--lh-body) var(--font-sans); }
   .drop-zone { left: var(--s4); }
   .header-in { padding: 0 var(--gutter); }
   .greeting-box { min-height: 0; padding-top: calc(var(--header-h) + var(--s6)); }
