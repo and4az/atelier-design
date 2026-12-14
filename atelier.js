@@ -316,10 +316,10 @@ const Atelier = (() => {
     bar.style.setProperty('--tab-i', i)
     tabs.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')))
   }
-  /** A chip row's one pill (.kb-chip-glide, the row's first child) slides and resizes to `chip`. */
+  /** A Segmented row's one pill (.segmented-glide, the row's first child) slides and resizes to `chip` (a .segmented-opt). */
   function chip(row, target, { cut = false } = {}) {
-    const pill = row.querySelector('.kb-chip-glide')
-    row.querySelectorAll('.kb-chip').forEach((c) => (c === target ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')))
+    const pill = row.querySelector('.segmented-glide')
+    row.querySelectorAll('.segmented-opt').forEach((c) => (c === target ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')))
     pill.classList.toggle('cut', cut)
     Object.assign(pill.style, { transform: `translateX(${target.offsetLeft}px)`, width: `${target.offsetWidth}px` })
     if (cut) { void pill.offsetWidth; pill.classList.remove('cut') }

@@ -65,9 +65,11 @@ Read this file itself, never a summary of it: `curl -s https://design.andraz.co/
 8. **Never**: emoji in UI, tooltips, uppercase labels, gradients (except scroll fades), blur (except the ✕ over a photo), spinners, modals for questions, focus rings on text fields, sans weight above 500, new breakpoints.
 9. **Motion says what changed and where it went.** 80 / 120 / 220 ms, transform and opacity, nothing loops while idle (section 6).
 10. **Light and dark both, phone first.** Check every screen in light, dark and at 390px. Hover styles only inside `@media (hover: hover)`.
-11. **Your defaults are wrong here.** Do not reach for: bold sans headings (600+), a hero larger than 36px, coloured or gradient buttons, pill buttons, card shadows, hover lift, `transition: all`, badges / pills / "New" tags, icon tiles, emoji bullets, stat rows in display type, full-width colour bands, alternating section backgrounds, centred body copy, lucide / heroicons / Font Awesome, Google Fonts, Tailwind classes, a second accent colour, dark-mode toggles (the OS decides), cookie-cutter "Features / Testimonials / CTA" filler the owner did not ask for.
+11. **Your defaults are wrong here.** Do not reach for: bold sans headings (600+), a hero larger than 36px, coloured or gradient buttons, pill buttons, card shadows, hover lift, `transition: all`, badges / pills / "New" tags, icon tiles, emoji bullets, stat rows in display type, full-width colour bands, alternating section backgrounds, centred body copy, lucide / heroicons / Font Awesome, Google Fonts, Tailwind classes, a second accent colour, dark-mode toggles in the page chrome (the OS decides; Atelier's one theme pick lives in its Settings → Appearance), cookie-cutter "Features / Testimonials / CTA" filler the owner did not ask for.
 
 ## 1. Colour (light / dark follow the OS; `data-theme="light|dark"` on any element forces one)
+
+Atelier itself: its tokens hold dark once, as `:root[data-theme="dark"]`; a small `<head>` script sets `data-theme` before the first paint from the device's pick in Settings → Appearance (System · Light · Dark, System by default; localStorage `atelier:theme`). The kit adds the OS-following block, so a kit page without `data-theme` still follows the OS.
 
 12 role colours in four groups. Surfaces are a ladder, lightest to darkest in light mode (in dark `--bg` is the darkest, the rest keep their order).
 
@@ -186,7 +188,7 @@ Hover-revealed controls (a row's "…", message actions, the ✕ on an attachmen
 | expand / collapse | grid row 0fr → 1fr, content fades (out faster), chevron turns 90° or 180° | 220 · soft | `.disclose > div` · `Atelier.disclose()` |
 | list reorder (FLIP) | moved rows glide; a jumping row passes over the others (`z` raised); new row rises; removed row fades in place | 220 · soft (leave 120) | `[data-flip]` · `Atelier.flip(root, mutate)` |
 | selection | one highlight glides (transform + size); fades in place when it reappears | 220 · soft | `.sel-hl` · `Atelier.highlight(host)` |
-| tab pill, chip pill | one pill slides (chips also resize) | 220 · soft | `.tab-glide`, `.kb-chip-glide` |
+| tab pill, Segmented pill | one pill slides (Segmented's also resizes) | 220 · soft | `.tab-glide`, `.segmented-glide` · `Atelier.chip(row, option)` |
 | height of open content changes | the box glides to the new height (the one animated height) | 220 · soft | WAAPI `height` |
 | loader → tick | grids cross-fade, tick squares grow in | 220 | `.loader-blend` |
 | working label | a soft light (60% wide) sweeps left → right. The ONE working-label effect: never write another (no gradient text, no pulsing text) | 1.4s linear loop | `.shimmer` · `Atelier.shimmer(el)`; the label must be a box of its own, so the helper makes an inline `<span>` `inline-block` (in a framework, give the label `display: inline-block` yourself) |
@@ -218,6 +220,11 @@ Couldn’t load.<button type="button" class="btn ghost t-ui inline">Try again</b
 <button type="button" class="btn ghost t-ui">Show more</button>               <!-- a plain ghost -->
 <div class="prompt-actions"><button type="button" class="btn primary t-ui">Allow once</button><button type="button" class="btn ghost t-ui">Always allow</button><button type="button" class="btn danger t-ui">Deny</button></div>  <!-- a row: ghosts touch (--btn-gap 0), 8 beside the filled one (--btn-gap-filled) -->
 <button type="button" class="btn ghost t-ui" aria-busy="true" disabled>Saving…</button>
+```
+
+**Segmented** (pick one of a few) · a row of `.t-ui` labels, each 44 tall (`--target`) padded 14 (`--pad-x` + 4); the pick sits on ONE grey pill (`--bg-surface`, 32 tall, `--r-pill`) that slides and resizes to it (`Atelier.chip(row, option)`; `.cut` = placed at once on the first paint). No track, no border, no hover fill. Atelier uses it for the Kanban phone chips (buttons with `aria-current`) and the Settings → Appearance theme switch (a radio group: `role="radiogroup"` + `role="radio"` `aria-checked`, one tab stop, arrow keys move and pick).
+```html
+<div class="segmented" role="radiogroup" aria-label="Theme"><span class="segmented-glide cut" aria-hidden="true"></span><button type="button" class="segmented-opt t-ui" role="radio" aria-checked="true">System</button><button type="button" class="segmented-opt t-ui" role="radio" aria-checked="false" tabindex="-1">Light</button><button type="button" class="segmented-opt t-ui" role="radio" aria-checked="false" tabindex="-1">Dark</button></div>
 ```
 
 **Text field** · 36 tall, `--bg-raised`, 1px `--border`, `--r`, padding 12, no focus style (the caret is the signal). Placeholder + `aria-label`, no floating labels.
