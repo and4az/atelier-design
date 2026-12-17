@@ -396,16 +396,16 @@ h1[tabindex='-1']:focus-visible { outline: none; }
 .group-h { margin: 0; padding: var(--s3) var(--pad-x) var(--s1); color: var(--fg-muted); font-weight: 400; }
 .group-toggle { display: inline-flex; align-items: center; gap: var(--s1); color: inherit; border-radius: var(--r); }
 .group-toggle .icon { opacity: 0; color: var(--fg-muted); transition: opacity var(--dur) var(--ease), transform var(--dur-in) var(--ease-soft); }
-.group-toggle[aria-expanded='true'] .icon { transform: rotate(90deg); }
 .group-toggle:focus-visible { color: var(--fg); }
 @media (hover: hover) { .group-toggle:hover { color: var(--fg); } }
-.group-toggle:focus-visible .icon { opacity: 1; }
-@media (hover: hover) { .group-toggle:hover .icon { opacity: 1; } }
 .group-toggle.back .icon { opacity: 1; }
 .more-toggle { display: flex; align-items: center; gap: var(--s1); width: 100%; height: var(--row-h); padding: 0 var(--pad-x); border-radius: var(--r); color: var(--fg-muted); }
 .more-toggle .icon { color: var(--fg-muted); }
 .more-toggle[aria-expanded='true'] .icon { transform: rotate(180deg); }
 @media (hover: hover) { .more-toggle:hover { background: var(--bg-hover); color: var(--fg); } }
+.more-stick { position: sticky; bottom: 0; z-index: var(--z-sticky); pointer-events: none; }
+.more-stick .more-toggle { pointer-events: auto; }
+.sidebar-list.stuck .more-stick { margin-top: calc(var(--fade) * -1); padding-top: var(--fade); background: linear-gradient(transparent, var(--bg) var(--fade)); }
 .sidebar-resize { position: absolute; top: 0; bottom: 0; right: calc(var(--s1) * -1); width: var(--s2); cursor: col-resize; z-index: var(--z-handle); }
 .sidebar.resizing { border-right-color: var(--fg-muted); }
 .sidebar-resize:focus-visible { outline-offset: calc(var(--s2) / -2); }
@@ -832,7 +832,6 @@ a.path-link { text-decoration: none; color: inherit; }
 @media (hover: hover) {
   :is(.btn, .row, .settings-row, .menu-item, .more-toggle, .group-toggle, .title, .step-head, .agent-head, .tray-head, .file-link):hover, a.path-link:hover code { transition-duration: var(--dur-fast); }
   .tray-head:hover .chev, .new-project .agent-head:hover .agent-goal { transition-duration: var(--dur-fast); }
-  .group-toggle:hover .icon { transition-duration: var(--dur-fast), var(--dur-in); }
 }
 :is(.btn, .row, .settings-row, .menu-item, .more-toggle, .group-toggle, .title, .step-head, .agent-head, .tray-head, .file-link, .media):active, .tab:active .tab-pill { transition-duration: var(--dur-fast); }
 .menu:has(.menu-item:focus-visible) .menu-item, .menu.slash .menu-item { transition: none; }
@@ -928,7 +927,7 @@ a.path-link { text-decoration: none; color: inherit; }
   .typing .app.has-tabs .composer-wrap { padding-bottom: max(var(--s2), env(safe-area-inset-bottom)); }
 }
 @media (pointer: coarse) {
-  .row .more, .group-toggle .icon { opacity: 1; }
+  .row .more { opacity: 1; }
   .thumb-x { opacity: 1; }
   .msg-actions { opacity: 1; }
   .main { --sb: 0px; }

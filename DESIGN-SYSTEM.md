@@ -285,6 +285,7 @@ Couldn’t load.<button type="button" class="btn ghost t-ui inline">Try again</b
 ```
 - After changing which row is `.selected` (or which link has `aria-current="page"`): `Atelier.highlight(box)`. Reordering, adding, removing rows: give each `data-flip="key"` and wrap the change in `Atelier.flip(box, () => { … })`.
 - `.row-children`: indent 24 with a 1px guide line. Lists show 3 recent then "Show N more" / "Show less".
+- A sidebar list taller than its scroll box keeps "Show less" at the box's bottom edge: the button in a `.more-stick` wrapper (sticky, bottom 0, `--z-sticky`, `pointer-events: none` with `auto` on the button); while the list continues past it (`.stuck` on the scroll box) the wrapper takes the composer's fade (`margin-top: -var(--fade)` + `padding-top: var(--fade)`, `linear-gradient(transparent, var(--bg) var(--fade))`) instead of the box's bottom mask.
 
 **Card** · `--bg-card`, 1px `--border`, `--r`, head padding 12 / 16. Line 1 (24 tall): an 18px glyph slot (icon, chevron or loader) + title + muted meta right. Line 2: one muted `.t-ui` line. Hover inside a card = `--bg-surface`.
 ```html
