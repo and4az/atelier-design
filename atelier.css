@@ -190,21 +190,21 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   /* Surfaces (--bg-card follows: halfway paper → surface) */
-  --bg-raised: #121211;
-  --bg: #090908;
-  --bg-surface: #1c1c1a;
-  --bg-selected: #272725;
+  --bg-raised: #1e1e1d;
+  --bg: #0f0f0e;
+  --bg-surface: #272725;
+  --bg-selected: #333331;
   --tray-hover: var(--bg-surface); /* dark: the card fill equals the tray's, so the hover keeps the surface step */
   /* Text */
-  --fg: #e3e3e1;
-  --fg-muted: #858582;
+  --fg: #e7e7e5;
+  --fg-muted: #8d8e8a;
   /* Lines */
-  --border: #1e1e1c;
+  --border: #2f2f2d;
   /* Signals */
-  --accent: #78a1f5;      /* same hue, lifted for dark: 7.8:1 on --bg (the pure blue is 1.9:1 there) */
-  --danger: #ec7469;      /* lifted with the accent: 6.9:1 on --bg */
-  --done: #63c57b;        /* the same green, lifted for dark: 9.2:1 */
-  --claude: #ef8553;      /* the same orange, lifted for dark: 7.7:1 on --bg */
+  --accent: #7ca4f9;      /* same hue, lifted for dark: 7.8:1 on --bg (the pure blue is 1.9:1 there) */
+  --danger: #ef776b;      /* lifted with the accent: 6.9:1 on --bg */
+  --done: #66c87e;        /* the same green, lifted for dark: 9.2:1 */
+  --claude: #f38856;      /* the same orange, lifted for dark: 7.7:1 on --bg */
   /* Helper values */
   --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); /* the lighter blue needs a little more to read on dark paper */
   --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.56);
@@ -253,9 +253,9 @@
 /* ==== 2 · theme override ==== */
 /* Kit only: data-theme="light" or "dark" on <html> (or on any element, for a themed part of a page) forces that theme.
    Without it the page follows the OS (Atelier's System setting). */
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg-raised: #121211; --bg: #090908; --bg-surface: #1c1c1a; --bg-selected: #272725; --tray-hover: var(--bg-surface); --fg: #e3e3e1; --fg-muted: #858582; --border: #1e1e1c; --accent: #78a1f5; --danger: #ec7469; --done: #63c57b; --claude: #ef8553; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.56); --scrim: rgba(0, 0, 0, 0.68); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg-raised: #1e1e1d; --bg: #0f0f0e; --bg-surface: #272725; --bg-selected: #333331; --tray-hover: var(--bg-surface); --fg: #e7e7e5; --fg-muted: #8d8e8a; --border: #2f2f2d; --accent: #7ca4f9; --danger: #ef776b; --done: #66c87e; --claude: #f38856; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.56); --scrim: rgba(0, 0, 0, 0.68); } }
 [data-theme="light"] { color-scheme: light; --bg-raised: #ffffff; --bg: #f8f8f7; --bg-surface: #ededeb; --bg-selected: #e4e4e1; --tray-hover: var(--bg-card); --fg: #1a1a19; --fg-muted: #7e7e7b; --border: #e9e9e6; --accent: #0023f5; --danger: #c91c1f; --done: #1d994a; --claude: #d45d18; --drop-wash: color-mix(in srgb, var(--accent) 6%, transparent); --shadow-popover: 0 4px 16px rgba(22, 22, 21, 0.08); --scrim: rgba(22, 22, 21, 0.32); --bg-card: color-mix(in srgb, var(--bg) 50%, var(--bg-surface)); --focus-ring: 2px solid var(--fg); --bg-hover: var(--bg-card); --hover-on: var(--bg-surface); }
-[data-theme="dark"] { color-scheme: dark; --bg-raised: #121211; --bg: #090908; --bg-surface: #1c1c1a; --bg-selected: #272725; --tray-hover: var(--bg-surface); --fg: #e3e3e1; --fg-muted: #858582; --border: #1e1e1c; --accent: #78a1f5; --danger: #ec7469; --done: #63c57b; --claude: #ef8553; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.56); --scrim: rgba(0, 0, 0, 0.68); --bg-card: color-mix(in srgb, var(--bg) 50%, var(--bg-surface)); --focus-ring: 2px solid var(--fg); --bg-hover: var(--bg-card); --hover-on: var(--bg-surface); }
+[data-theme="dark"] { color-scheme: dark; --bg-raised: #1e1e1d; --bg: #0f0f0e; --bg-surface: #272725; --bg-selected: #333331; --tray-hover: var(--bg-surface); --fg: #e7e7e5; --fg-muted: #8d8e8a; --border: #2f2f2d; --accent: #7ca4f9; --danger: #ef776b; --done: #66c87e; --claude: #f38856; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.56); --scrim: rgba(0, 0, 0, 0.68); --bg-card: color-mix(in srgb, var(--bg) 50%, var(--bg-surface)); --focus-ring: 2px solid var(--fg); --bg-hover: var(--bg-card); --hover-on: var(--bg-surface); }
 
 /* ==== 3 · fonts (self-hosted woff2 in fonts/) ==== */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-sl-400-normal.woff2") format("woff2"); unicode-range: U+0106-0107,U+010C-010D,U+0110-0111,U+0160-0161,U+017D-017E; }
@@ -1132,9 +1132,9 @@ a:is(.agent-head, .title):active { background: var(--bg-selected); }
    Verified / Unverified / Contested / Fast. A tinted chip: the word in its colour on a 14% wash of it, --r-sm corners
    (the inline code chip's shape). --caution is the kit's one added colour, for Unverified only. */
 :root { --caution: #a85a12; --caution-wash: color-mix(in srgb, #ff9a1f 16%, transparent); }
-@media (prefers-color-scheme: dark) { :root { --caution: #d79c5b; --caution-wash: color-mix(in srgb, #ff9a1f 12%, transparent); } }
+@media (prefers-color-scheme: dark) { :root { --caution: #db9f5e; --caution-wash: color-mix(in srgb, #ff9a1f 12%, transparent); } }
 [data-theme="light"] { --caution: #a85a12; --caution-wash: color-mix(in srgb, #ff9a1f 16%, transparent); }
-[data-theme="dark"] { --caution: #d79c5b; --caution-wash: color-mix(in srgb, #ff9a1f 12%, transparent); }
+[data-theme="dark"] { --caution: #db9f5e; --caution-wash: color-mix(in srgb, #ff9a1f 12%, transparent); }
 .claim { --c: var(--fg-muted); display: inline-flex; align-items: center; vertical-align: var(--line); margin-left: var(--s1); padding: 0 var(--s1); border-radius: var(--r-sm); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); font-weight: 500; white-space: nowrap; }
 .claim.verified { --c: var(--done); }
 .claim.unverified { --c: var(--caution); background: var(--caution-wash); }
