@@ -85,7 +85,8 @@ Atelier itself: its tokens hold dark once, as `:root[data-theme="dark"]`; a smal
 | `--fg` | `#1A1A19` | `#e7e7e5` | text; the inverted fill, focus ring, logo, unread dot |
 | `--fg-muted` | `#7E7E7B` | `#8d8e8a` | meta, steps, placeholders, icons beside labels |
 | **Lines** | | | |
-| `--border` | `#E9E9E6` | `#222220` | every 1px border and divider |
+| `--border` | `#E9E9E6` | `#262624` | every 1px border and divider |
+| `--border-edge` | = `--border` | `#222220` | a long app-edge line (the sidebar's right edge): a step quieter in dark |
 | **Signals, one job each** | | | |
 | `--accent` | `#0023F5` | `#7ca4f9` | links, the drop zone, memory/skill events, the marked-for-later dot. Nothing else |
 | `--danger` | `#C91C1F` | `#ef776b` | destructive labels and error text; the Contested claim pill. Never a fill behind text (the pill's 14% wash is the one exception) |
