@@ -696,7 +696,7 @@ Read this file itself, never a summary of it: `curl -s https://design.andraz.co/
    &lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /&gt;
    &lt;meta name="color-scheme" content="light dark" /&gt;
    &lt;meta name="theme-color" content="#f8f8f7" media="(prefers-color-scheme: light)" /&gt;
-   &lt;meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)" /&gt;
+   &lt;meta name="theme-color" content="#090908" media="(prefers-color-scheme: dark)" /&gt;
    &lt;title&gt;Page title&lt;/title&gt;
    &lt;link rel="preload" as="font" type="font/woff2" crossorigin href="atelier/fonts/inter-latin-400-normal.woff2" /&gt;
    &lt;link rel="preload" as="font" type="font/woff2" crossorigin href="atelier/fonts/inter-latin-500-normal.woff2" /&gt;
@@ -743,22 +743,22 @@ Atelier itself: its tokens hold dark once, as `:root[data-theme="dark"]`; a smal
 | token | light | dark | use |
 |---|---|---|---|
 | **Surfaces** | | | |
-| `--bg-raised` | `#FFFFFF` | `#1F1F1E` | 1 · inputs only: composer, text fields, the tray |
-| `--bg` | `#F8F8F7` | `#161615` | 2 · paper: canvas, sidebar, menus; the text of an inverted fill |
+| `--bg-raised` | `#FFFFFF` | `#121211` | 1 · inputs only: composer, text fields, the tray |
+| `--bg` | `#F8F8F7` | `#090908` | 2 · paper: canvas, sidebar, menus; the text of an inverted fill |
 | `--bg-card` | ≈`#F2F2F1` | ≈`#20201E` | 3 · every card's fill, under 1px `--border`; hover on paper points here. Derived: `color-mix(--bg 50%, --bg-surface)` |
-| `--bg-surface` | `#EDEDEB` | `#292927` | 4 · user bubble, selection highlight, tab pill, code block, inline code, prompt card, banner, image placeholder |
-| `--bg-selected` | `#E4E4E1` | `#343432` | 5 · pressed; an open menu trigger; picked choice; text selection |
+| `--bg-surface` | `#e3e3e1` | `#1c1c1a` | 4 · user bubble, selection highlight, tab pill, code block, inline code, prompt card, banner, image placeholder |
+| `--bg-selected` | `#E4E4E1` | `#272725` | 5 · pressed; an open menu trigger; picked choice; text selection |
 | **Text** | | | |
-| `--fg` | `#1A1A19` | `#EDEDEB` | text; the inverted fill, focus ring, logo, unread dot |
-| `--fg-muted` | `#7E7E7B` | `#8C8C89` | meta, steps, placeholders, icons beside labels |
+| `--fg` | `#1A1A19` | `#e3e3e1` | text; the inverted fill, focus ring, logo, unread dot |
+| `--fg-muted` | `#7E7E7B` | `#858582` | meta, steps, placeholders, icons beside labels |
 | **Lines** | | | |
-| `--border` | `#E9E9E6` | `#2B2B29` | every 1px border and divider |
+| `--border` | `#E9E9E6` | `#1e1e1c` | every 1px border and divider |
 | **Signals, one job each** | | | |
-| `--accent` | `#0023F5` | `#80A9FE` | links, the drop zone, memory/skill events, the marked-for-later dot. Nothing else |
-| `--danger` | `#C91C1F` | `#F47C70` | destructive labels and error text; the Contested claim pill. Never a fill behind text (the pill's 14% wash is the one exception) |
-| `--done` | `#1D994A` | `#6CCD83` | the finished tick of the 3×3 loader; the Verified claim pill. Nothing else |
-| `--caution` | `#A85A12` | `#E0A463` | kit only: the Unverified claim pill (fill `--caution-wash` = `#FF9A1F` at 16% light / 12% dark). Nothing else |
-| `--claude` | `#D45D18` | `#F88D5B` | a working Claude Code loader. Nothing else |
+| `--accent` | `#0023F5` | `#78a1f5` | links, the drop zone, memory/skill events, the marked-for-later dot. Nothing else |
+| `--danger` | `#C91C1F` | `#ec7469` | destructive labels and error text; the Contested claim pill. Never a fill behind text (the pill's 14% wash is the one exception) |
+| `--done` | `#1D994A` | `#63c57b` | the finished tick of the 3×3 loader; the Verified claim pill. Nothing else |
+| `--caution` | `#A85A12` | `#d79c5b` | kit only: the Unverified claim pill (fill `--caution-wash` = `#FF9A1F` at 16% light / 12% dark). Nothing else |
+| `--claude` | `#D45D18` | `#ef8553` | a working Claude Code loader. Nothing else |
 
 - Paper at 40 %: every neutral sits on `--bg`'s warm hue with the chroma cut to 0.4 of the original paper (same lightness) — a hint of warm off-white, never full cream. No cool or pure greys, and no stronger tint than this: he reads a creamy canvas as AI-generated ("paper looks vibecoded", 5 Dec 2026).
 - **Inverted** = `--fg` as the fill with `--bg` as the text: primary button, toast, a picked key. There is no separate "ink" colour.
@@ -767,7 +767,7 @@ Atelier itself: its tokens hold dark once, as `:root[data-theme="dark"]`; a smal
   - `--hover-on` (icon buttons) = one step stronger on paper (`--bg-surface`); `--bg-selected` on any grey surface (bubble, code block, prompt card, banner).
   - The code block, prompt card and banner set only `--hover-on`, so a text button or choice row in them still takes paper's `--bg-hover`.
 - Helpers: `--shadow-popover` (menus only: `0 4px 16px`, 8% black / 40% black), `--on-media` (55% black + 8px blur, the ✕ over a photo), `--drop-wash` (`--accent` at 6% / 9%), `--mask`.
-- `&lt;meta name="theme-color"&gt;` = `--bg` (`#f8f8f7` light, `#161615` dark). `::selection` = `--bg-selected`.
+- `&lt;meta name="theme-color"&gt;` = `--bg` (`#f8f8f7` light, `#090908` dark). `::selection` = `--bg-selected`.
 
 ## 2. Type (six styles; nothing else sets `font-size`)
 
