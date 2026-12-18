@@ -79,8 +79,8 @@ Atelier itself: its tokens hold dark once, as `:root[data-theme="dark"]`; a smal
 | `--bg-raised` | `#FFFFFF` | `#1e1e1d` | 1 · inputs only: composer, text fields, the tray |
 | `--bg` | `#F8F8F7` | `#0f0f0e` | 2 · paper: canvas, sidebar, menus; the text of an inverted fill |
 | `--bg-card` | ≈`#F2F2F1` | ≈`#20201E` | 3 · every card's fill, under 1px `--border`; hover on paper points here. Derived: `color-mix(--bg 50%, --bg-surface)` |
-| `--bg-surface` | `#ededeb` | `#272725` | 4 · user bubble, selection highlight, tab pill, code block, inline code, prompt card, banner, image placeholder |
-| `--bg-selected` | `#E4E4E1` | `#333331` | 5 · pressed; an open menu trigger; picked choice; text selection |
+| `--bg-surface` | `#ededeb` | `#20201e` | 4 · user bubble, selection highlight, tab pill, code block, inline code, prompt card, banner, image placeholder |
+| `--bg-selected` | `#E4E4E1` | `#2a2a28` | 5 · pressed; an open menu trigger; picked choice; text selection |
 | **Text** | | | |
 | `--fg` | `#1A1A19` | `#e7e7e5` | text; the inverted fill, focus ring, logo, unread dot |
 | `--fg-muted` | `#7E7E7B` | `#8d8e8a` | meta, steps, placeholders, icons beside labels |
