@@ -185,7 +185,7 @@
    before the first paint, src/ui/theme.ts keeps it live). The one copy of the dark values; light is :root above.
    Darker paper (17 Dec 2026, the owner's pick after two rounds): --bg went a step darker and EVERYTHING moved with it, never
    --bg alone: same hue and tint; text and signals keep their WCAG contrast on --bg (they dim a touch instead of glowing); the
-   surfaces step up MORE than before (raised/inputs ×1.6, border ×1.1 (×1.5 too loud, ×0.9 too subtle; one value for every line), surface ×1.25, selected ×1.2 of the old OKLCH steps), since
+   surfaces step up MORE than before (raised/inputs ×1.6, border ×1.0 (×1.5 too loud, ×1.1 a touch loud, ×0.9 too subtle; one value for every line), surface ×1.25, selected ×1.2 of the old OKLCH steps), since
    on darker paper the old steps read too flat (the owner: the input didn't stand out); --fg-muted lifted to keep 4.5:1 on
    --bg-surface; shadow and scrim deepen. */
 :root[data-theme="dark"] {
@@ -200,7 +200,7 @@
   --fg: #e7e7e5;
   --fg-muted: #8d8e8a;
   /* Lines */
-  --border: #262624;
+  --border: #242422;
   /* Signals */
   --accent: #7ca4f9;      /* same hue, lifted for dark: 7.8:1 on --bg (the pure blue is 1.9:1 there) */
   --danger: #ef776b;      /* lifted with the accent: 6.9:1 on --bg */
@@ -254,9 +254,9 @@
 /* ==== 2 · theme override ==== */
 /* Kit only: data-theme="light" or "dark" on <html> (or on any element, for a themed part of a page) forces that theme.
    Without it the page follows the OS (Atelier's System setting). */
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg-raised: #1e1e1d; --bg: #0f0f0e; --bg-surface: #272725; --bg-selected: #333331; --tray-hover: var(--bg-surface); --fg: #e7e7e5; --fg-muted: #8d8e8a; --border: #262624; --accent: #7ca4f9; --danger: #ef776b; --done: #66c87e; --claude: #f38856; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.48); --scrim: rgba(0, 0, 0, 0.62); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg-raised: #1e1e1d; --bg: #0f0f0e; --bg-surface: #272725; --bg-selected: #333331; --tray-hover: var(--bg-surface); --fg: #e7e7e5; --fg-muted: #8d8e8a; --border: #242422; --accent: #7ca4f9; --danger: #ef776b; --done: #66c87e; --claude: #f38856; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.48); --scrim: rgba(0, 0, 0, 0.62); } }
 [data-theme="light"] { color-scheme: light; --bg-raised: #ffffff; --bg: #f8f8f7; --bg-surface: #ededeb; --bg-selected: #e4e4e1; --tray-hover: var(--bg-card); --fg: #1a1a19; --fg-muted: #7e7e7b; --border: #e9e9e6; --accent: #0023f5; --danger: #c91c1f; --done: #1d994a; --claude: #d45d18; --drop-wash: color-mix(in srgb, var(--accent) 6%, transparent); --shadow-popover: 0 4px 16px rgba(22, 22, 21, 0.08); --scrim: rgba(22, 22, 21, 0.32); --bg-card: color-mix(in srgb, var(--bg) 50%, var(--bg-surface)); --focus-ring: 2px solid var(--fg); --bg-hover: var(--bg-card); --hover-on: var(--bg-surface); }
-[data-theme="dark"] { color-scheme: dark; --bg-raised: #1e1e1d; --bg: #0f0f0e; --bg-surface: #272725; --bg-selected: #333331; --tray-hover: var(--bg-surface); --fg: #e7e7e5; --fg-muted: #8d8e8a; --border: #262624; --accent: #7ca4f9; --danger: #ef776b; --done: #66c87e; --claude: #f38856; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.48); --scrim: rgba(0, 0, 0, 0.62); --bg-card: color-mix(in srgb, var(--bg) 50%, var(--bg-surface)); --focus-ring: 2px solid var(--fg); --bg-hover: var(--bg-card); --hover-on: var(--bg-surface); }
+[data-theme="dark"] { color-scheme: dark; --bg-raised: #1e1e1d; --bg: #0f0f0e; --bg-surface: #272725; --bg-selected: #333331; --tray-hover: var(--bg-surface); --fg: #e7e7e5; --fg-muted: #8d8e8a; --border: #242422; --accent: #7ca4f9; --danger: #ef776b; --done: #66c87e; --claude: #f38856; --drop-wash: color-mix(in srgb, var(--accent) 9%, transparent); --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.48); --scrim: rgba(0, 0, 0, 0.62); --bg-card: color-mix(in srgb, var(--bg) 50%, var(--bg-surface)); --focus-ring: 2px solid var(--fg); --bg-hover: var(--bg-card); --hover-on: var(--bg-surface); }
 
 /* ==== 3 · fonts (self-hosted woff2 in fonts/) ==== */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-sl-400-normal.woff2") format("woff2"); unicode-range: U+0106-0107,U+010C-010D,U+0110-0111,U+0160-0161,U+017D-017E; }
