@@ -54,8 +54,8 @@
   --dur: 120ms;          /* hover going out, every exit (a label leaving, a menu closing, a dot fading), menus opening */
   --ease: ease-out;      /* colour changes and exits */
   --dur-in: 220ms;       /* every entrance and move: a new message, a row gliding to its new place, the selection highlight, a step opening, a rolling count */
-  --dur-more: 240ms;     /* the sidebar Chats list closing (Show less; the owner picked 240); same --ease-soft */
-  --dur-more-in: 400ms;  /* the same list opening (Show more): its visible part falls in --ease-soft's fast start, so it needs longer to feel as calm */
+  --dur-more: 192ms;     /* the sidebar Chats list closing (Show less; the owner picked 240, then asked for it a bit faster: both times x0.8); same --ease-soft */
+  --dur-more-in: 320ms;  /* the same list opening (Show more): its visible part falls in --ease-soft's fast start, so it needs longer to feel as calm */
   --ease-more-in: cubic-bezier(0.4, 0, 0.2, 1); /* the sidebar Chats list opening only (Show more): gentle in-out, so the part you see (the start) isn't over in a flash */
   --ease-soft: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out: fast start, long settle (movement and entrances) */
   --rise: var(--s1);     /* how far something new rises as it fades in (a message, a title, a toast); digits roll twice this */
